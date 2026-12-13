@@ -1,0 +1,23 @@
+// PLANIFICATOR 3000 : garde l'appli en mémoire pour qu'elle marche sans connexion.
+// Change VERSION à chaque mise en ligne : c'est ce qui déclenche « Nouvelle version disponible ».
+const VERSION = 'p3000-1.0';
+const FICHIERS = ['./', './index.html', './manifest.webmanifest', './fonts/montserrat.woff',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon.png'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FICHIERS)));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+self.addEventListener('message', e => { if (e.data && e.data.type === 'skip') self.skipWaiting(); });
+self.addEventListener('fetch', e => {
+  const r = e.request;
+  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  if (r.mode === 'navigate') {
+    e.respondWith(caches.match('./index.html').then(m => m || fetch(r)));
+    return;
+  }
+  e.respondWith(caches.match(r).then(m => m || fetch(r)));
+});

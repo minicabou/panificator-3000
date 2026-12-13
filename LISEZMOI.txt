@@ -1,0 +1,11 @@
+PLANIFICATOR 3000, version 1.0
+
+Pour mettre en ligne ou mettre à jour : glisser tout ce dossier sur Netlify
+(onglet Deploys du site, zone « Drag and drop your site output folder here »).
+
+Contenu :
+- index.html : l'appli
+- sw.js : fonctionnement hors connexion et mises à jour (son numéro de version change à chaque mise en ligne)
+- manifest.webmanifest et icons/ : installation sur l'écran d'accueil
+- fonts/ : police Montserrat (licence libre OFL, voir fonts/OFL.txt)
+- _headers : réglage Netlify pour que les mises à jour arrivent tout de suite
