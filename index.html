@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PLANIFICATOR 3000</title>
 <meta name="theme-color" content="#3c1f6a">
-<style>@font-face{font-family:Montserrat;src:url(fonts/montserrat.woff) format("woff");font-weight:100 900;font-display:swap}</style>
+<style>@font-face{font-family:Montserrat;src:url(montserrat.woff) format("woff");font-weight:100 900;font-display:swap}</style>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/favicon.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Planificator">
@@ -444,7 +444,7 @@ const fs=n=>fd(n,{weekday:'short',day:'numeric',month:'short'});
 const uid=()=>Math.random().toString(36).slice(2,10);
 const JOURS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 
-const APP_V='1.0';let installEvt=null;
+const APP_V='1.0.1';let installEvt=null;
 let theme='auto';try{theme=localStorage.getItem('planificator3000:theme')||'auto'}catch(e){}
 const applyTheme=()=>{const m=document.querySelector('meta[name=theme-color]');if(theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme};applyTheme();
 const lundiVu=()=>{const T=TODAY();return mondayOf_(T)+(weekday_(T)===0||weekday_(T)===6?7:0)};
