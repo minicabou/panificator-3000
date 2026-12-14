@@ -444,7 +444,7 @@ const fs=n=>fd(n,{weekday:'short',day:'numeric',month:'short'});
 const uid=()=>Math.random().toString(36).slice(2,10);
 const JOURS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 
-const APP_V='1.0.1';let installEvt=null;
+const APP_V='1.1.0';let installEvt=null;
 let theme='auto';try{theme=localStorage.getItem('planificator3000:theme')||'auto'}catch(e){}
 const applyTheme=()=>{const m=document.querySelector('meta[name=theme-color]');if(theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme};applyTheme();
 const lundiVu=()=>{const T=TODAY();return mondayOf_(T)+(weekday_(T)===0||weekday_(T)===6?7:0)};
@@ -454,7 +454,7 @@ const DUR0={J0:60,R:30,S:30,P:90,D:120,M:60};
 function vierge(){return{debut:'',fin:'',heures:[2,2,2,2,2,0,0],dur:Object.assign({},DUR0),sprint:5,inter:[1,3,7,14,30,60],off:[],cours:[],rendus:[],taches:[],notes:[],disc:{}}}
 function load(){try{const r=localStorage.getItem(K);if(r)return JSON.parse(r)}catch(e){stockOK=false}return null}
 let hist=[],prevJ=null;
-function persist(j){try{localStorage.setItem(K,j)}catch(e){stockOK=false}}
+function persist(j,fromCloud){try{localStorage.setItem(K,j);if(!fromCloud)localStorage.setItem(K+':maj',String(Date.now()))}catch(e){stockOK=false}if(!fromCloud&&typeof gPlan==='function')gPlan()}
 function save(){const j=JSON.stringify(S);if(prevJ!==null&&prevJ!==j){hist.push(prevJ);if(hist.length>30)hist.shift()}prevJ=j;persist(j);majUndo()}
 function majUndo(){const b=$('#undoB');if(b)b.hidden=!hist.length}
 function annuler(){if(!hist.length)return;const j=hist.pop();S=JSON.parse(j);prevJ=j;persist(j);majUndo();keep();toast('Dernière action annulée.')}
@@ -553,7 +553,7 @@ V.jour=()=>{
  let h=`<div class="dnav"><button class="btn" data-act="dprev" aria-label="Jour précédent">‹</button><h2>${D===T?'Aujourd\'hui':esc(up(fd(D)))}</h2><button class="btn" data-act="dnext" aria-label="Jour suivant">›</button></div>`;
  if(D===T)h+=`<p class="mut" style="text-align:center;margin:-6px 0 12px">${esc(up(fd(D)))}</p>`;
  else h+=`<p style="text-align:center;margin:-6px 0 12px"><button class="btn sm" data-act="dtoday">Revenir à aujourd'hui</button></p>`;
- h+=dirtyB();
+ h+=dirtyB()+gBarre();
  if(!S.taches.length)return h+`<div class="card empty"><b>Pas encore de planning</b>Remplis tes Réglages, puis touche « Générer ».<div class="acts"><button class="btn go" data-tab="reglages">Aller aux réglages</button></div></div>`;
  if(tot)h+=`<div class="card"><div class="bar"><div class="h"><span>${nf} sur ${tot} fait${nf>1?'es':''}</span><span>${fmtD(mf)} / ${fmtD(mt)}</span></div><div class="prog"><i style="width:${mt?mf/mt*100:0}%"></i></div></div></div>`;
  h+=du.length?du.map(cardT).join(''):`<div class="card empty"><b>Rien de prévu</b>${capOf(D)?'':'Jour sans travail : profite !'}</div>`;
@@ -640,7 +640,7 @@ V.aide=()=>`<div class="card" style="background:var(--vi);color:#fff"><h2 style=
 <p style="margin-bottom:0">Une tâche passée laissée sans rien reste en rouge : c'est toi qui décides quoi en faire.</p></div>
 <div class="sec">Les couleurs</div><div class="card">${[['var(--ok)','Tâche faite'],['var(--ko)','Tâche passée, pas faite'],['var(--or)','Tâche rattrapée ou finie plus tard'],['var(--pa)','Tâche commencée, à reprendre'],['var(--gr)','Tâche sautée ou reportée']].map(([c,l])=>`<div style="display:flex;gap:10px;align-items:center;margin:6px 0"><span style="width:22px;height:22px;border-radius:7px;background:${c};border:1px solid var(--line);flex:none"></span>${l}</div>`).join('')}</div>
 <div class="sec">Installer l'appli</div><div class="card"><p style="margin-top:0">Pour l'avoir sur ton écran d'accueil, comme une vraie appli (elle marche aussi sans connexion) :</p><p><b>iPhone</b> (avec Safari) : bouton Partager, puis « Sur l'écran d'accueil ».</p><p style="margin-bottom:0"><b>Android</b> (avec Chrome) : menu ⋮, puis « Installer l'application ».</p>${installEvt?'<button class="btn go" style="width:100%;margin-top:12px" data-act="install">Installer maintenant</button>':''}</div>
-<div class="sec">Tes données</div><div class="card"><p style="margin:0">Elles restent sur cet appareil, rien n'est envoyé ailleurs. Pense à faire une sauvegarde de temps en temps (Réglages › Sauvegarder), et pour passer sur un autre appareil.</p></div>
+<div class="sec">Tes données</div><div class="card"><p style="margin:0">Elles restent sur cet appareil, rien n'est envoyé ailleurs. Pense à faire une sauvegarde de temps en temps (Réglages › Sauvegarder), et pour passer sur un autre appareil.${GCLIENT?' Tu peux aussi connecter ton compte Google (Réglages › Mes données) : ton planning est alors copié dans un dossier caché de ton Drive, et tu le retrouves sur tous tes appareils. Le planner n\'a pas accès à tes autres fichiers.':''}</p></div>
 <div class="sec">Participation libre</div><div class="card" style="background:var(--lav)"><p style="margin:0">Ce planner est gratuit. S'il t'aide à tenir ton semestre, tu peux participer du montant que tu veux sur <a href="https://www.paypal.com/qrcodes/managed/edfd8cdc-e8af-4407-8e5f-46e913c7b54d" style="color:var(--fu);font-weight:700">PayPal (clique ici)</a>. Merci !</p></div>
 <div class="sec">Contact</div><div class="card"><p style="margin:0">Une question, un bug, une idée ? Écris à <b>caboucabou@proton.me</b>, ou contacte <b>minicabou</b> sur le Discord de l'IED.</p></div>
 <button class="btn go" style="width:100%;margin-top:6px" data-tab="jour">C'est parti !</button><p class="mut" style="text-align:center;font-size:13px">Version ${APP_V}</p>`;
@@ -648,7 +648,7 @@ V.bienvenue=()=>`<div class="card" style="background:var(--hd);color:#fff;text-a
 <div class="logo" style="font-size:30px">PLANIFICATOR 3000</div>
 <p style="color:#e6dcff;margin:14px 0 0">Ton planning de révisions, calculé pour toi : les chapitres à découvrir, les révisions au bon moment selon la courbe de l'oubli, tes rendus et tes devoirs blancs, jusqu'à tes partiels.</p></div>
 <button class="btn go" style="width:100%;min-height:58px;font-size:18px;margin:6px 0 12px" data-act="wstart">Créer mon planning</button>
-<button class="btn" style="width:100%;margin-bottom:12px" data-act="ex2">Voir d'abord un exemple</button>
+<button class="btn" style="width:100%;margin-bottom:12px" data-act="ex2">Voir d'abord un exemple</button>${GCLIENT?'<button class="btn" style="width:100%;margin-bottom:12px" data-act="gcon">J\'ai déjà un planning sauvegardé sur Google</button>':''}
 <p class="mut" style="text-align:center">Ça prend environ 3 minutes. Tu pourras tout modifier ensuite dans Réglages.</p>`;
 const WT=['Tes dates','Tes jours de travail','Tes cours','Tes rendus','Tes jours sans travail','C\'est prêt !'];
 V.wiz=()=>{
@@ -692,7 +692,7 @@ V.reglages=()=>{
   <details class="help"><summary>Pourquoi ces intervalles ?</summary>Sans révision, on oublie très vite ce qu'on vient d'apprendre : c'est la courbe de l'oubli, décrite par Ebbinghaus. Chaque révision ralentit cet oubli, ce qui permet d'espacer davantage la suivante. Les révisions passent avant les nouveaux chapitres.</details></div>`;
  h+=`<button class="btn go" style="width:100%;font-size:18px;min-height:56px" data-act="gen">Générer mon planning</button>`;
  h+=`<div class="sec">Affichage</div><div class="card"><div class="tabs" role="group" aria-label="Thème" style="margin:0">${[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button data-act="theme" data-k="${k}" aria-pressed="${theme===k}">${l}</button>`).join('')}</div><p class="mut" style="margin:8px 0 0">Automatique suit le réglage de ton téléphone.</p></div>`;
- h+=`<div class="sec">Mes données</div><div class="card"><p class="mut" style="margin-top:0">Tes données restent sur cet appareil. Pense à faire une sauvegarde de temps en temps, et pour passer sur un autre appareil.</p>${stockOK?'':'<p style="color:#d0342c;font-weight:700">Ce navigateur ne permet pas d\'enregistrer : fais une sauvegarde avant de fermer.</p>'}
+ h+=`<div class="sec">Mes données</div>${gCarte()}<div class="card"><p class="mut" style="margin-top:0">${G.on?'Tes données sont gardées sur cet appareil et copiées sur ton Google Drive. Tu peux aussi faire une sauvegarde à la main.':'Tes données restent sur cet appareil. Pense à faire une sauvegarde de temps en temps, et pour passer sur un autre appareil.'}</p>${stockOK?'':'<p style="color:#d0342c;font-weight:700">Ce navigateur ne permet pas d\'enregistrer : fais une sauvegarde avant de fermer.</p>'}
   <div class="acts"><button class="btn" data-act="exp">Sauvegarder</button><button class="btn" data-act="imp">Restaurer</button></div><div class="acts"><button class="btn" data-act="ex">Charger l'exemple</button><button class="btn" data-act="zero">Repartir de zéro</button></div></div>
   <button class="btn" style="width:100%" data-tab="aide">Commencer ici : mode d'emploi et contact</button>`;
  return h};
@@ -780,6 +780,9 @@ document.addEventListener('click',e=>{
  const R=()=>{save();keep()};
  switch(a){
   case'gen':generer();break;
+  case'gcon':gConnecter();break;
+  case'gsync':gSync(true);break;
+  case'gdeco':gDeco();break;
   case'undo':annuler();break;
   case'yes':{const c=close;close=null;hide();c&&c(true);break}
   case'no':hide();break;
@@ -829,12 +832,76 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on'))hide()});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')hide()});
 
+
+/* ---------- sauvegarde Google Drive ---------- */
+/* Colle ici l'« ID client » de ton projet Google Cloud (il finit par .apps.googleusercontent.com). Vide = option cachée. */
+const GCLIENT='';
+const GSCOPE='https://www.googleapis.com/auth/drive.appdata',GFILE='planificator3000.json',GK='planificator3000:google';
+const G={on:false,tok:null,exp:0,id:null,busy:false,t:null,etat:'',last:null,lib:null,client:null};
+try{const g=JSON.parse(localStorage.getItem(GK)||'null');if(g&&g.on){G.on=true;G.id=g.id||null;G.last=g.last||null}}catch(e){}
+const gSaveCfg=()=>{try{localStorage.setItem(GK,JSON.stringify({on:G.on,id:G.id,last:G.last}))}catch(e){}};
+const majLoc=()=>{try{return +localStorage.getItem(K+':maj')||0}catch(e){return 0}};
+const gOk=()=>G.tok&&Date.now()<G.exp-60000;
+const hm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+function gLib(){if(G.lib)return G.lib;G.lib=new Promise((ok,ko)=>{if(window.google&&google.accounts)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>ok();s.onerror=()=>{G.lib=null;ko(new Error('lib'))};document.head.appendChild(s)});return G.lib}
+function gToken(consent){return gLib().then(()=>new Promise((ok,ko)=>{
+ if(!G.client)G.client=google.accounts.oauth2.initTokenClient({client_id:GCLIENT,scope:GSCOPE,callback:()=>{}});
+ G.client.callback=r=>{if(r&&r.access_token){G.tok=r.access_token;G.exp=Date.now()+((+r.expires_in||3600)*1000);ok()}else ko(new Error((r&&r.error)||'refus'))};
+ G.client.error_callback=e=>ko(new Error((e&&e.type)||'popup'));
+ G.client.requestAccessToken({prompt:consent?'consent':''})}))}
+async function gApi(url,opt){opt=opt||{};opt.headers=Object.assign({Authorization:'Bearer '+G.tok},opt.headers||{});const r=await fetch(url,opt);if(r.status===401){G.tok=null;throw new Error('jeton')}if(!r.ok)throw new Error('http '+r.status);return r}
+async function gTrouve(){const q=encodeURIComponent("name='"+GFILE+"'");const r=await gApi('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+q+'&fields=files(id)');const j=await r.json();G.id=j.files&&j.files[0]?j.files[0].id:null;return G.id}
+async function gLire(){if(!G.id&&!(await gTrouve()))return null;try{const r=await gApi('https://www.googleapis.com/drive/v3/files/'+G.id+'?alt=media');return await r.json()}catch(e){if(/404/.test(e.message)){G.id=null;return null}throw e}}
+async function gEcrire(){const corps=JSON.stringify({maj:majLoc(),S:JSON.parse(localStorage.getItem(K)||'null')});
+ if(G.id){await gApi('https://www.googleapis.com/upload/drive/v3/files/'+G.id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:corps});return}
+ const b='p3000'+Date.now(),meta=JSON.stringify({name:GFILE,parents:['appDataFolder']});
+ const r=await gApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:'--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+meta+'\r\n--'+b+'\r\nContent-Type: application/json\r\n\r\n'+corps+'\r\n--'+b+'--'});
+ G.id=(await r.json()).id}
+function gPrendre(d){S=Object.assign(vierge(),d.S);S.dur=Object.assign({},DUR0,S.dur||{});const j=JSON.stringify(S);hist=[];prevJ=j;persist(j,true);try{localStorage.setItem(K+':maj',String(d.maj||Date.now()))}catch(e){}majUndo()}
+function gEtat(m){G.etat=m;const e=$('#gstat');if(e)e.textContent=m;const b=$('#gbar');if(b)b.hidden=!(G.on&&!gOk())}
+async function gSync(geste){
+ if(!GCLIENT||!G.on||G.busy)return;
+ if(!navigator.onLine){gEtat('Hors connexion : ce sera synchronisé plus tard.');return}
+ G.busy=true;
+ try{
+  if(!gOk()){if(!geste){gEtat('Touche « Synchroniser » pour reprendre la sauvegarde.');return}gEtat('Connexion à Google…');await gToken(false)}
+  gEtat('Synchronisation…');
+  const d=await gLire(),loc=majLoc();
+  if(d&&d.S&&(d.maj||0)>loc){
+   const vide=!S.taches.length&&!S.cours.some(c=>c.nom);
+   const touche=G.last&&loc>G.last;
+   let prendre=true;
+   if((touche||!G.last)&&!vide)prendre=await ask('Deux versions de ton planning','Il y a un planning sur cet appareil <b>et</b> un autre sur ton Google Drive.<br><br>Version de Google Drive : '+esc(new Date(d.maj).toLocaleString('fr-FR'))+'<br>Version de cet appareil : '+esc(new Date(loc).toLocaleString('fr-FR'))+'<br><br>Laquelle garder ? L\'autre sera remplacée.','Garder celle de Google Drive');
+   if(prendre){gPrendre(d);G.last=d.maj||Date.now();gSaveCfg();keep();toast('Planning récupéré depuis Google Drive.')}
+   else{await gEcrire();G.last=majLoc();gSaveCfg()}
+  }else if(!d||(d.maj||0)<loc){await gEcrire();G.last=loc;gSaveCfg()}
+  gEtat('Sauvegardé sur Google Drive à '+hm(Date.now())+'.');
+ }catch(e){
+  if(/jeton/.test(e.message)){gEtat('Connexion expirée : touche « Synchroniser ».')}
+  else if(/popup|refus|access_denied/.test(e.message)){gEtat('Connexion à Google annulée.')}
+  else gEtat('La synchronisation n\'a pas marché. Réessaie plus tard.');
+ }finally{G.busy=false;const b=$('#gbar');if(b)b.hidden=!(G.on&&!gOk())}}
+function gPlan(){if(!GCLIENT||!G.on)return;clearTimeout(G.t);G.t=setTimeout(()=>{if(gOk())gSync(false);else gEtat('Modifications pas encore sauvegardées : touche « Synchroniser ».')},2500)}
+async function gConnecter(){
+ if(!navigator.onLine){toast('Il faut être connecté à internet.');return}
+ try{gEtat('Connexion à Google…');await gToken(true);G.on=true;G.last=null;gSaveCfg();keep();await gSync(true);if(tab==='bienvenue'){if(S.taches.length||S.cours.some(c=>c.nom))go('jour');else{toast('Aucun planning trouvé sur ce compte Google : crée le tien !');keep()}}else keep()}
+ catch(e){G.on=false;gSaveCfg();gEtat('');keep();toast(/lib/.test(e.message)?'Impossible de joindre Google. Vérifie ta connexion.':'Connexion à Google annulée.')}}
+function gDeco(){ask('Se déconnecter de Google ?','Ton planning reste sur cet appareil. La copie de Google Drive n\'est plus mise à jour, et tu pourras la retrouver en te reconnectant.','Se déconnecter').then(ok=>{if(!ok)return;
+ try{if(G.tok&&window.google)google.accounts.oauth2.revoke(G.tok,()=>{})}catch(e){}
+ G.on=false;G.tok=null;G.exp=0;G.last=null;gSaveCfg();gEtat('');keep();toast('Déconnectée de Google. Tes données restent ici.')})}
+addEventListener('online',()=>{if(G.on&&gOk())gSync(false)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&G.on&&gOk())gSync(false)});
+const gCarte=()=>!GCLIENT?'':G.on?`<div class="card" style="background:var(--lav)"><b>☁️ Sauvegarde Google Drive activée</b><p class="mut" id="gstat" style="margin:6px 0 0">${esc(G.etat||(G.last?'Dernière synchronisation : '+new Date(G.last).toLocaleString('fr-FR')+'.':'Pas encore synchronisé.'))}</p><div class="acts"><button class="btn go" data-act="gsync">Synchroniser</button><button class="btn" data-act="gdeco">Se déconnecter</button></div></div>`
+ :`<div class="card" style="background:var(--lav)"><b>☁️ Sauvegarde Google Drive</b><p class="mut" style="margin:6px 0 0">Connecte ton compte Google pour sauvegarder ton planning et le retrouver sur ton téléphone comme sur ton ordinateur. Le planner range son fichier dans un dossier caché de ton Drive et n'a pas accès à tes autres documents.</p><p class="mut" id="gstat" style="margin:6px 0 0">${esc(G.etat)}</p><div class="acts"><button class="btn go" data-act="gcon">Se connecter avec Google</button></div></div>`;
+const gBarre=()=>!GCLIENT||!G.on?'':`<div class="card" id="gbar" ${gOk()?'hidden':''} style="background:var(--lav);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>☁️ Synchronise avec Google Drive pour récupérer tes dernières modifications.</span><button class="btn go sm" data-act="gsync">Synchroniser</button></div>`;
+
 /* ---------- démarrage ---------- */
 S=load();
 if(!S){S=vierge();tab='bienvenue'}else{const v=vierge();if(!S.heures&&Array.isArray(S.par))S.heures=S.par.map(n=>+n||0);S=Object.assign(v,S);S.dur=Object.assign({},DUR0,S.dur||{})}
 prevJ=JSON.stringify(S);
 const h=location.hash.slice(1);if(V[h])tab=h;
 render();majUndo();
+if(GCLIENT&&G.on)gEtat(G.last?'Dernière synchronisation : '+new Date(G.last).toLocaleString('fr-FR')+'.':'Pas encore synchronisé.');
 /* ---------- appli installable : hors connexion et mises à jour ---------- */
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(tab==='aide')keep()});
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&self===top){

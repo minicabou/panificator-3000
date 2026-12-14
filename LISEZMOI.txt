@@ -1,11 +1,20 @@
-PLANIFICATOR 3000, version 1.0
+PLANIFICATOR 3000, version 1.1
 
-Pour mettre en ligne ou mettre à jour : glisser tout ce dossier sur Netlify
-(onglet Deploys du site, zone « Drag and drop your site output folder here »).
+Mettre en ligne ou mettre à jour (GitHub Pages)
+Sur github.com/minicabou/panificator-3000 : « Add file » > « Upload files »,
+glisser les fichiers modifiés, puis « Commit changes ». La mise en ligne prend une ou deux minutes.
+À chaque mise en ligne, change le numéro VERSION dans sw.js : c'est ce qui affiche
+« Nouvelle version disponible » sur les téléphones déjà installés.
+
+Sauvegarde Google Drive
+L'option n'apparaît que si l'identifiant client Google est rempli dans index.html
+(ligne « const GCLIENT='' »). Le planner range un seul fichier, planificator3000.json,
+dans le dossier caché de l'appli sur le Drive de chaque personne (autorisation drive.appdata) :
+il n'a accès à aucun autre fichier.
 
 Contenu :
 - index.html : l'appli
-- sw.js : fonctionnement hors connexion et mises à jour (son numéro de version change à chaque mise en ligne)
-- manifest.webmanifest et icons/ : installation sur l'écran d'accueil
-- fonts/ : police Montserrat (licence libre OFL, voir fonts/OFL.txt)
-- _headers : réglage Netlify pour que les mises à jour arrivent tout de suite
+- sw.js : fonctionnement hors connexion et mises à jour
+- manifest.webmanifest et les icônes : installation sur l'écran d'accueil
+- montserrat.woff : police Montserrat (licence libre OFL, voir OFL.txt)
+- _headers : réglage pour que les mises à jour arrivent tout de suite (utile sur Netlify)
