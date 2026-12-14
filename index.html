@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PLANIFICATOR 3000</title>
 <meta name="theme-color" content="#3c1f6a">
+<script>try{var pp=localStorage.getItem('planificator3000:pal');if(pp&&pp!=='pop')document.documentElement.dataset.pal=pp}catch(e){}</script>
 <style>@font-face{font-family:Montserrat;src:url(montserrat.woff) format("woff");font-weight:100 900;font-display:swap}</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -15,8 +16,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Ton planning de révisions, calculé pour toi selon la courbe de l'oubli.">
 <style>
-:root{color-scheme:light dark;--vi:#3c1f6a;--fu:#e8358a;--ye:#ffd400;--bg:light-dark(#f6f1ff,#150b27);--card:light-dark(#fff,#221540);--ink:light-dark(#21133b,#f5f0ff);--mut:light-dark(#6b5b85,#b6a6d8);--line:light-dark(#e4daf6,#36255f);--fill:light-dark(#fff3bf,#463a10);--ok:light-dark(#d4edd4,#1c4630);--ko:light-dark(#f6cfcf,#552033);--pa:light-dark(#d2e3f5,#1d3466);--or:light-dark(#fbe2cb,#553317);--gr:light-dark(#ececec,rgba(255,255,255,.06));--lav:light-dark(#efe7ff,#2f1f57);--hd:light-dark(#3c1f6a,#241045);--nav:light-dark(#fff,#1b0f33);--inp:light-dark(#fff,#1b0f33)}
+:root{color-scheme:light dark;--fud:#9c1f5c;--yi:#21133b;--sub:#d9ccf5;--secd:#cdb8ff;--vi:#3c1f6a;--fu:#e8358a;--ye:#ffd400;--bg:light-dark(#f6f1ff,#150b27);--card:light-dark(#fff,#221540);--ink:light-dark(#21133b,#f5f0ff);--mut:light-dark(#6b5b85,#b6a6d8);--line:light-dark(#e4daf6,#36255f);--fill:light-dark(#fff3bf,#463a10);--ok:light-dark(#d4edd4,#1c4630);--ko:light-dark(#f6cfcf,#552033);--pa:light-dark(#d2e3f5,#1d3466);--or:light-dark(#fbe2cb,#553317);--gr:light-dark(#ececec,rgba(255,255,255,.06));--lav:light-dark(#efe7ff,#2f1f57);--hd:light-dark(#3c1f6a,#241045);--nav:light-dark(#fff,#1b0f33);--inp:light-dark(#fff,#1b0f33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-pal=royal]{--vi:#3b46a0;--fu:#d9597e;--fud:#a33a5a;--ye:#ffc8d6;--yi:#1f2560;--sub:#d6dbff;--secd:#ffb6c8;--bg:light-dark(#f4f5ff,#0d0f24);--card:light-dark(#fff,#191c3a);--ink:light-dark(#1f2560,#eef0ff);--mut:light-dark(#5c6191,#a9addb);--line:light-dark(#dfe2f7,#2b3061);--lav:light-dark(#e6e8fb,#232857);--hd:light-dark(#3b46a0,#1a1f4d);--nav:light-dark(#fff,#12152e);--inp:light-dark(#fff,#12152e)}
+:root[data-pal=moutarde]{--vi:#8e2f45;--fu:#b8691f;--fud:#86480f;--ye:#f2d16b;--yi:#3a1a12;--sub:#f5d9cf;--secd:#f2b8a8;--bg:light-dark(#fbf4e6,#1c140c);--card:light-dark(#fff,#2a1f14);--ink:light-dark(#3a1a12,#f8efe2);--mut:light-dark(#86675a,#cbb19c);--line:light-dark(#f0e0c4,#4a3624);--lav:light-dark(#f6e8d2,#3a2a1b);--hd:light-dark(#8e2f45,#3a1520);--nav:light-dark(#fff,#20170e);--inp:light-dark(#fff,#20170e)}
+:root[data-pal=jungle]{--vi:#1c5246;--fu:#c9677b;--fud:#96465a;--ye:#f6dcdc;--yi:#123a31;--sub:#f6dcdc;--secd:#f3c1c8;--bg:light-dark(#f7f3f1,#0c1a16);--card:light-dark(#fff,#152a24);--ink:light-dark(#123a31,#eef6f2);--mut:light-dark(#5f7a72,#a6c2b9);--line:light-dark(#e6dfdb,#24443b);--lav:light-dark(#efe6e3,#1d3a32);--hd:light-dark(#1c5246,#10302a);--nav:light-dark(#fff,#0f211c);--inp:light-dark(#fff,#0f211c)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -24,11 +28,16 @@ h1,h2,h3{line-height:1.1;margin:0}
 .card{background:var(--card);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 1px 0 var(--line)}
 .mut{color:var(--mut);font-size:14px}
 .btn{border:0;border-radius:14px;min-height:44px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--lav);color:var(--ink)}
-.btn.go{background:var(--fu);color:#fff;box-shadow:0 4px 0 #9c1f5c}.btn.go:active{transform:translateY(3px);box-shadow:0 1px 0 #9c1f5c}
-.btn.ye{background:var(--ye);color:#21133b}
+.btn.go{background:var(--fu);color:#fff;box-shadow:0 4px 0 var(--fud)}.btn.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--fud)}
+.btn.ye{background:var(--ye);color:var(--yi)}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
 :focus-visible{outline:3px solid var(--fu);outline-offset:2px}
 input,select,textarea{font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--inp);width:100%;min-height:44px}
+/* couleurs */
+.pals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0}
+.pal{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 6px;min-height:64px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer}
+.pal[aria-pressed=true]{border-color:var(--fu);box-shadow:0 0 0 2px var(--fu)}
+.pal .sw{display:flex;gap:3px}.pal .sw i{width:18px;height:18px;border-radius:50%;border:1px solid #0002}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -38,7 +47,7 @@ input,select,textarea{font-size:16px;border:1.5px solid var(--line);border-radiu
 header{background:var(--hd);border-bottom:3px solid var(--fu);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 18px;border-radius:0 0 26px 26px}
 header .row{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto}
 .logo{font-weight:800;font-size:clamp(17px,5vw,28px);line-height:1.1;letter-spacing:.5px;color:var(--ye);text-shadow:2px 2px 0 var(--fu)}
-.logo small{display:block;font-size:12px;color:#d9ccf5;text-shadow:none;font-weight:500;letter-spacing:0}
+.logo small{display:block;font-size:12px;color:var(--sub);text-shadow:none;font-weight:500;letter-spacing:0}
 main{max-width:760px;margin:0 auto;padding:16px 14px}
 </style>
 <header><div class="row"><div class="logo">PLANIFICATOR 3000<small id="hdate">Ton planning de révisions</small></div><div style="display:flex;gap:6px;flex:none"><button class="btn sm" id="undoB" hidden data-act="undo" aria-label="Annuler la dernière action" title="Annuler" style="background:#ffffff22;color:#fff;width:40px;padding:0;font-size:20px">↶</button><button class="btn sm" data-tab="aide" aria-label="Commencer ici" style="background:#ffffff22;color:#fff;width:40px;padding:0;font-size:18px">?</button><button class="btn ye sm" data-act="gen" style="padding:6px 10px">Générer</button></div></div></header>
@@ -71,11 +80,11 @@ nav button[aria-current=page]{color:var(--fu);font-weight:700}
 </style>
 <div id="ov"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
-<div id="maj" hidden style="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:30;background:var(--ye);color:#21133b;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px #0005"><b>Nouvelle version disponible !</b><button class="btn go sm" data-act="maj">Mettre à jour</button></div>
+<div id="maj" hidden style="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:30;background:var(--ye);color:var(--yi);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px #0005"><b>Nouvelle version disponible !</b><button class="btn go sm" data-act="maj">Mettre à jour</button></div>
 
 <style>
 .sec{font-size:20px;font-weight:800;margin:22px 0 10px;color:var(--vi)}
-:root:not([data-theme=light]) .sec{color:light-dark(var(--vi),#cdb8ff)}
+:root:not([data-theme=light]) .sec{color:light-dark(var(--vi),var(--secd))}
 .dnav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .dnav h2{flex:1;font-size:22px;text-align:center}
 .dnav .btn{width:44px;padding:0}
@@ -445,8 +454,12 @@ const fs=n=>fd(n,{weekday:'short',day:'numeric',month:'short'});
 const uid=()=>Math.random().toString(36).slice(2,10);
 const JOURS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 
-const APP_V='1.1.2';let installEvt=null;
+const APP_V='1.2.3';let installEvt=null;
 let theme='auto';try{theme=localStorage.getItem('planificator3000:theme')||'auto'}catch(e){}
+const PALS=[['pop','Pop','#3c1f6a','#e8358a','#ffd400'],['royal','Royal','#3b46a0','#d9597e','#ffc8d6'],['moutarde','Moutarde','#8e2f45','#f2d16b','#b8691f'],['jungle','Jungle','#1c5246','#f6dcdc','#c9677b']];
+let pal='pop';try{pal=localStorage.getItem('planificator3000:pal')||'pop'}catch(e){}
+if(!['pop','royal','moutarde','jungle'].includes(pal))pal='pop';
+const applyPal=()=>{if(pal==='pop')delete document.documentElement.dataset.pal;else document.documentElement.dataset.pal=pal;const m=document.querySelector('meta[name=theme-color]');const P=PALS.find(x=>x[0]===pal)||PALS[0];if(m)m.content=P[2]};applyPal();
 const applyTheme=()=>{const m=document.querySelector('meta[name=theme-color]');if(theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme};applyTheme();
 const lundiVu=()=>{const T=TODAY();return mondayOf_(T)+(weekday_(T)===0||weekday_(T)===6?7:0)};
 let pview='semaine',pmat='',wk=lundiVu(),wstep=0,ouvert=false,S=null,stockOK=true,tab='jour',day=TODAY(),pfil='avenir';
@@ -554,7 +567,7 @@ V.jour=()=>{
  let h=`<div class="dnav"><button class="btn" data-act="dprev" aria-label="Jour précédent">‹</button><h2>${D===T?'Aujourd\'hui':esc(up(fd(D)))}</h2><button class="btn" data-act="dnext" aria-label="Jour suivant">›</button></div>`;
  if(D===T)h+=`<p class="mut" style="text-align:center;margin:-6px 0 12px">${esc(up(fd(D)))}</p>`;
  else h+=`<p style="text-align:center;margin:-6px 0 12px"><button class="btn sm" data-act="dtoday">Revenir à aujourd'hui</button></p>`;
- h+=dirtyB()+gBarre();
+ h+=inappCarte()+dirtyB()+(INAPP?'':gBarre());
  if(!S.taches.length)return h+`<div class="card empty"><b>Pas encore de planning</b>Remplis tes Réglages, puis touche « Générer ».<div class="acts"><button class="btn go" data-tab="reglages">Aller aux réglages</button></div></div>`;
  if(tot)h+=`<div class="card"><div class="bar"><div class="h"><span>${nf} sur ${tot} fait${nf>1?'es':''}</span><span>${fmtD(mf)} / ${fmtD(mt)}</span></div><div class="prog"><i style="width:${mt?mf/mt*100:0}%"></i></div></div></div>`;
  h+=du.length?du.map(cardT).join(''):`<div class="card empty"><b>Rien de prévu</b>${capOf(D)?'':'Jour sans travail : profite !'}</div>`;
@@ -625,7 +638,7 @@ V.bilan=()=>{
   return`<div class="bar"><div class="h"><span>${esc(m)}</span><span>${f}/${p}</span></div><div class="prog"><i style="width:${p?f/p*100:0}%"></i></div><div class="mut">${pf?`<span style="color:#d0342c;font-weight:700">${pf} pas faite${pf>1?'s':''}</span> · `:''}${nx?'prochaine séance '+esc(fs(nx)):'plus rien de prévu'}</div></div>`}).join('')+`</div>`}
  return h};
 
-V.aide=()=>`<div class="card" style="background:var(--vi);color:#fff"><h2 style="font-size:26px;color:var(--ye)">Commencer ici</h2><p style="margin:8px 0 0;color:#e6dcff">Tu indiques ce que tu peux faire chaque jour, tes cours et tes rendus. Le planner répartit les chapitres à découvrir, les révisions espacées, les séances de tes rendus et tes devoirs blancs jusqu'à tes examens, te dit si tout rentre à temps, puis s'adapte quand tu prends du retard.</p></div>
+V.aide=()=>`<div class="card" style="background:var(--vi);color:#fff"><h2 style="font-size:26px;color:var(--ye)">Commencer ici</h2><p style="margin:8px 0 0;color:var(--sub)">Tu indiques ce que tu peux faire chaque jour, tes cours et tes rendus. Le planner répartit les chapitres à découvrir, les révisions espacées, les séances de tes rendus et tes devoirs blancs jusqu'à tes examens, te dit si tout rentre à temps, puis s'adapte quand tu prends du retard.</p></div>
 <div class="sec">Pour démarrer</div><div class="card">
 <p style="margin-top:0"><b>1.</b> Au premier lancement, « Créer mon planning » te guide pas à pas. Tu peux aussi charger un exemple pour voir comment ça marche (Réglages › Charger l'exemple), puis tout effacer avec Repartir de zéro.</p>
 <p><b>2.</b> Dans Réglages, remplis les six blocs : les dates de début et de fin (ton dernier examen), le temps que tu peux réviser chaque jour (0 = repos) et la durée des tâches, tes cours avec leurs chapitres et la date du partiel, tes jours sans travail, tes rendus avec le nombre de séances par semaine et la date de rendu, et l'espacement des révisions (les valeurs par défaut conviennent très bien).</p>
@@ -645,11 +658,11 @@ V.aide=()=>`<div class="card" style="background:var(--vi);color:#fff"><h2 style=
 <div class="sec">Participation libre</div><div class="card" style="background:var(--lav)"><p style="margin:0">Ce planner est gratuit. S'il t'aide à tenir ton semestre, tu peux participer du montant que tu veux sur <a href="https://www.paypal.com/qrcodes/managed/edfd8cdc-e8af-4407-8e5f-46e913c7b54d" style="color:var(--fu);font-weight:700">PayPal (clique ici)</a>. Merci !</p></div>
 <div class="sec">Contact</div><div class="card"><p style="margin:0">Une question, un bug, une idée ? Écris à <b>caboucabou@proton.me</b>, ou contacte <b>minicabou</b> sur le Discord de l'IED.</p></div>
 <button class="btn go" style="width:100%;margin-top:6px" data-tab="jour">C'est parti !</button><p class="mut" style="text-align:center;font-size:13px">Version ${APP_V}</p>`;
-V.bienvenue=()=>`<div class="card" style="background:var(--hd);color:#fff;text-align:center;padding:28px 18px">
+V.bienvenue=()=>inappCarte()+`<div class="card" style="background:var(--hd);color:#fff;text-align:center;padding:28px 18px">
 <div class="logo" style="font-size:30px">PLANIFICATOR 3000</div>
-<p style="color:#e6dcff;margin:14px 0 0">Ton planning de révisions, calculé pour toi : les chapitres à découvrir, les révisions au bon moment selon la courbe de l'oubli, tes rendus et tes devoirs blancs, jusqu'à tes partiels.</p></div>
+<p style="color:var(--sub);margin:14px 0 0">Ton planning de révisions, calculé pour toi : les chapitres à découvrir, les révisions au bon moment selon la courbe de l'oubli, tes rendus et tes devoirs blancs, jusqu'à tes partiels.</p></div>
 <button class="btn go" style="width:100%;min-height:58px;font-size:18px;margin:6px 0 12px" data-act="wstart">Créer mon planning</button>
-<button class="btn" style="width:100%;margin-bottom:12px" data-act="ex2">Voir d'abord un exemple</button>${GCLIENT?'<button class="btn" style="width:100%;margin-bottom:12px" data-act="gcon">J\'ai déjà un planning sauvegardé sur Google</button>':''}
+<button class="btn" style="width:100%;margin-bottom:12px" data-act="ex2">Voir d'abord un exemple</button>${GCLIENT&&!INAPP?'<button class="btn" style="width:100%;margin-bottom:12px" data-act="gcon">J\'ai déjà un planning sauvegardé sur Google</button>':''}
 <p class="mut" style="text-align:center">Ça prend environ 3 minutes. Tu pourras tout modifier ensuite dans Réglages.</p>`;
 const WT=['Tes dates','Tes jours de travail','Tes cours','Tes rendus','Tes jours sans travail','C\'est prêt !'];
 V.wiz=()=>{
@@ -692,7 +705,7 @@ V.reglages=()=>{
   <label class="f" style="margin-top:12px"><span>Sprint avant chaque partiel (jours)</span>${inp('sprint',S.sprint,'number','min="0" max="14" inputmode="numeric"')}</label><p class="mut" style="margin:-6px 0 0;font-size:13px">Les derniers jours avant un partiel, une révision express de chaque chapitre du cours, et plus de nouveau chapitre. 0 = pas de sprint.</p>
   <details class="help"><summary>Pourquoi ces intervalles ?</summary>Sans révision, on oublie très vite ce qu'on vient d'apprendre : c'est la courbe de l'oubli, décrite par Ebbinghaus. Chaque révision ralentit cet oubli, ce qui permet d'espacer davantage la suivante. Les révisions passent avant les nouveaux chapitres.</details></div>`;
  h+=`<button class="btn go" style="width:100%;font-size:18px;min-height:56px" data-act="gen">Générer mon planning</button>`;
- h+=`<div class="sec">Affichage</div><div class="card"><div class="tabs" role="group" aria-label="Thème" style="margin:0">${[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button data-act="theme" data-k="${k}" aria-pressed="${theme===k}">${l}</button>`).join('')}</div><p class="mut" style="margin:8px 0 0">Automatique suit le réglage de ton téléphone.</p></div>`;
+ h+=`<div class="sec">Affichage</div><div class="card"><b>Couleurs</b><div class="pals" role="group" aria-label="Couleurs">${PALS.map(([k,l,a,b,c])=>`<button class="pal" data-act="pal" data-k="${k}" aria-pressed="${pal===k}"><span class="sw"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${c}"></i></span>${l}</button>`).join('')}</div><b style="display:block;margin-top:14px">Mode</b><div class="tabs" role="group" aria-label="Thème" style="margin:0">${[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button data-act="theme" data-k="${k}" aria-pressed="${theme===k}">${l}</button>`).join('')}</div><p class="mut" style="margin:8px 0 0">Automatique suit le réglage de ton téléphone.</p></div>`;
  h+=`<div class="sec">Mes données</div>${gCarte()}<div class="card"><p class="mut" style="margin-top:0">${G.on?'Tes données sont gardées sur cet appareil et copiées sur ton Google Drive. Tu peux aussi faire une sauvegarde à la main.':'Tes données restent sur cet appareil. Pense à faire une sauvegarde de temps en temps, et pour passer sur un autre appareil.'}</p>${stockOK?'':'<p style="color:#d0342c;font-weight:700">Ce navigateur ne permet pas d\'enregistrer : fais une sauvegarde avant de fermer.</p>'}
   <div class="acts"><button class="btn" data-act="exp">Sauvegarder</button><button class="btn" data-act="imp">Restaurer</button></div><div class="acts"><button class="btn" data-act="ex">Charger l'exemple</button><button class="btn" data-act="zero">Repartir de zéro</button></div></div>
   <button class="btn" style="width:100%" data-tab="aide">Commencer ici : mode d'emploi et contact</button>`;
@@ -782,6 +795,7 @@ document.addEventListener('click',e=>{
  switch(a){
   case'gen':generer();break;
   case'gcon':gConnecter();break;
+  case'cplien':(navigator.clipboard?navigator.clipboard.writeText(URLAPP):Promise.reject()).then(()=>toast('Lien copié : colle-le dans Safari ou Chrome.'),()=>toast('Copie ce lien : '+URLAPP));break;
   case'gsync':gSync(true);break;
   case'gdeco':gDeco();break;
   case'undo':annuler();break;
@@ -810,6 +824,7 @@ document.addEventListener('click',e=>{
    if(ser(S.debut)&&ser(S.fin))planifie(T);S.dirty=false;R();toast(L.length+' tâche(s) replacée(s). Les révisions ont suivi.')});break;
   case'install':if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;keep()})}break;
   case'maj':{const w=window._swWaiting;if(w)w.postMessage({type:'skip'});break}
+  case'pal':pal=b.dataset.k;try{localStorage.setItem('planificator3000:pal',pal)}catch(x){}applyPal();keep();break;
   case'theme':theme=b.dataset.k;try{localStorage.setItem('planificator3000:theme',theme)}catch(x){}applyTheme();keep();break;
   case'edit':editT(S.taches.find(x=>x.id===b.dataset.id),false);break;
   case'add':editT(null,true);break;
@@ -833,6 +848,13 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on'))hide()});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')hide()});
 
+
+/* ---------- navigateur intégré (Instagram, Facebook, TikTok…) ---------- */
+const UA=navigator.userAgent||'';
+const INAPP=/Instagram|FBAN|FBAV|FB_IAB|Messenger|TikTok|musical_ly|Snapchat|LinkedInApp|Pinterest|Line\//i.test(UA);
+const ANDR=/Android/i.test(UA);
+const URLAPP='https://minicabou.github.io/panificator-3000/';
+const inappCarte=()=>!INAPP?'':`<div class="card" style="background:var(--ye);color:var(--yi)"><b>Ouvre le planner dans ton navigateur</b><p style="margin:6px 0 0">Tu es dans le navigateur d'Instagram (ou d'une autre appli). Ici, ton planning n'est pas celui de ton téléphone, la connexion Google est bloquée, et l'appli ne peut pas s'installer.</p>${ANDR?`<div class="acts"><a class="btn go" style="text-decoration:none;display:inline-flex;align-items:center" href="intent://minicabou.github.io/panificator-3000/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(URLAPP)};end">Ouvrir dans Chrome</a></div><p style="margin:8px 0 0;font-size:14px">Si rien ne se passe : touche ⋮ en haut à droite, puis « Ouvrir dans le navigateur ».</p>`:`<p style="margin:8px 0 0">Touche <b>⋯</b> en haut à droite, puis <b>« Ouvrir dans le navigateur externe »</b> (ou « Ouvrir dans Safari »).</p>`}<div class="acts"><button class="btn sm" data-act="cplien" style="background:#fff;color:#21133b">Copier le lien</button></div></div>`;
 
 /* ---------- sauvegarde Google Drive ---------- */
 /* Colle ici l'« ID client » de ton projet Google Cloud (il finit par .apps.googleusercontent.com). Vide = option cachée. */
@@ -900,7 +922,7 @@ function gDeco(){ask('Se déconnecter de Google ?','Ton planning reste sur cet a
 addEventListener('online',()=>{if(G.on&&gOk())gSync(false)});
 setInterval(()=>{if(document.visibilityState==='visible'&&G.on&&gOk()&&!$('#ov').classList.contains('on'))gSync(false)},45000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&G.on&&gOk())gSync(false)});
-const gCarte=()=>!GCLIENT?'':G.on?`<div class="card" style="background:var(--lav)"><b>☁️ Sauvegarde Google Drive activée</b><p class="mut" id="gstat" style="margin:6px 0 0">${esc(G.etat||(G.last?'Dernière synchronisation : '+new Date(G.last).toLocaleString('fr-FR')+'.':'Pas encore synchronisé.'))}</p><div class="acts"><button class="btn go" data-act="gsync">Synchroniser</button><button class="btn" data-act="gdeco">Se déconnecter</button></div></div>`
+const gCarte=()=>!GCLIENT?'':INAPP?inappCarte():G.on?`<div class="card" style="background:var(--lav)"><b>☁️ Sauvegarde Google Drive activée</b><p class="mut" id="gstat" style="margin:6px 0 0">${esc(G.etat||(G.last?'Dernière synchronisation : '+new Date(G.last).toLocaleString('fr-FR')+'.':'Pas encore synchronisé.'))}</p><div class="acts"><button class="btn go" data-act="gsync">Synchroniser</button><button class="btn" data-act="gdeco">Se déconnecter</button></div></div>`
  :`<div class="card" style="background:var(--lav)"><b>☁️ Sauvegarde Google Drive</b><p class="mut" style="margin:6px 0 0">Connecte ton compte Google pour sauvegarder ton planning et le retrouver sur ton téléphone comme sur ton ordinateur. Le planner range son fichier dans un dossier caché de ton Drive et n'a pas accès à tes autres documents.</p><p class="mut" id="gstat" style="margin:6px 0 0">${esc(G.etat)}</p><div class="acts"><button class="btn go" data-act="gcon">Se connecter avec Google</button></div></div>`;
 const gBarre=()=>!GCLIENT||!G.on?'':`<div class="card" id="gbar" ${gOk()?'hidden':''} style="background:var(--lav);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>☁️ Synchronise avec Google Drive pour récupérer tes dernières modifications.</span><button class="btn go sm" data-act="gsync">Synchroniser</button></div>`;
 
