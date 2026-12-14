@@ -44,6 +44,7 @@ main{max-width:760px;margin:0 auto;padding:16px 14px}
 <header><div class="row"><div class="logo">PLANIFICATOR 3000<small id="hdate">Ton planning de révisions</small></div><div style="display:flex;gap:6px;flex:none"><button class="btn sm" id="undoB" hidden data-act="undo" aria-label="Annuler la dernière action" title="Annuler" style="background:#ffffff22;color:#fff;width:40px;padding:0;font-size:20px">↶</button><button class="btn sm" data-tab="aide" aria-label="Commencer ici" style="background:#ffffff22;color:#fff;width:40px;padding:0;font-size:18px">?</button><button class="btn ye sm" data-act="gen" style="padding:6px 10px">Générer</button></div></div></header>
 
 <main id="app"><p class="mut">Chargement…</p></main>
+<p style="text-align:center;margin:4px 0 18px;font-size:13px"><a href="confidentialite.html" style="color:var(--mut)">Politique de confidentialité</a></p>
 
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
@@ -640,7 +641,7 @@ V.aide=()=>`<div class="card" style="background:var(--vi);color:#fff"><h2 style=
 <p style="margin-bottom:0">Une tâche passée laissée sans rien reste en rouge : c'est toi qui décides quoi en faire.</p></div>
 <div class="sec">Les couleurs</div><div class="card">${[['var(--ok)','Tâche faite'],['var(--ko)','Tâche passée, pas faite'],['var(--or)','Tâche rattrapée ou finie plus tard'],['var(--pa)','Tâche commencée, à reprendre'],['var(--gr)','Tâche sautée ou reportée']].map(([c,l])=>`<div style="display:flex;gap:10px;align-items:center;margin:6px 0"><span style="width:22px;height:22px;border-radius:7px;background:${c};border:1px solid var(--line);flex:none"></span>${l}</div>`).join('')}</div>
 <div class="sec">Installer l'appli</div><div class="card"><p style="margin-top:0">Pour l'avoir sur ton écran d'accueil, comme une vraie appli (elle marche aussi sans connexion) :</p><p><b>iPhone</b> (avec Safari) : bouton Partager, puis « Sur l'écran d'accueil ».</p><p style="margin-bottom:0"><b>Android</b> (avec Chrome) : menu ⋮, puis « Installer l'application ».</p>${installEvt?'<button class="btn go" style="width:100%;margin-top:12px" data-act="install">Installer maintenant</button>':''}</div>
-<div class="sec">Tes données</div><div class="card"><p style="margin:0">Elles restent sur cet appareil, rien n'est envoyé ailleurs. Pense à faire une sauvegarde de temps en temps (Réglages › Sauvegarder), et pour passer sur un autre appareil.${GCLIENT?' Tu peux aussi connecter ton compte Google (Réglages › Mes données) : ton planning est alors copié dans un dossier caché de ton Drive, et tu le retrouves sur tous tes appareils. Le planner n\'a pas accès à tes autres fichiers.':''}</p></div>
+<div class="sec">Tes données</div><div class="card"><p style="margin:0">Elles restent sur cet appareil, rien n'est envoyé ailleurs. Pense à faire une sauvegarde de temps en temps (Réglages › Sauvegarder), et pour passer sur un autre appareil.${GCLIENT?' Tu peux aussi connecter ton compte Google (Réglages › Mes données) : ton planning est alors copié dans un dossier caché de ton Drive, et tu le retrouves sur tous tes appareils. Le planner n\'a pas accès à tes autres fichiers.':''}</p><p style="margin:8px 0 0"><a href="confidentialite.html" style="color:var(--fu);font-weight:700">Politique de confidentialité</a></p></div>
 <div class="sec">Participation libre</div><div class="card" style="background:var(--lav)"><p style="margin:0">Ce planner est gratuit. S'il t'aide à tenir ton semestre, tu peux participer du montant que tu veux sur <a href="https://www.paypal.com/qrcodes/managed/edfd8cdc-e8af-4407-8e5f-46e913c7b54d" style="color:var(--fu);font-weight:700">PayPal (clique ici)</a>. Merci !</p></div>
 <div class="sec">Contact</div><div class="card"><p style="margin:0">Une question, un bug, une idée ? Écris à <b>caboucabou@proton.me</b>, ou contacte <b>minicabou</b> sur le Discord de l'IED.</p></div>
 <button class="btn go" style="width:100%;margin-top:6px" data-tab="jour">C'est parti !</button><p class="mut" style="text-align:center;font-size:13px">Version ${APP_V}</p>`;
@@ -835,7 +836,7 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')hide()});
 
 /* ---------- sauvegarde Google Drive ---------- */
 /* Colle ici l'« ID client » de ton projet Google Cloud (il finit par .apps.googleusercontent.com). Vide = option cachée. */
-const GCLIENT='';
+const GCLIENT='86693779019-h0c31e142uj6ckl47mum1ugbp64ohsau.apps.googleusercontent.com';
 const GSCOPE='https://www.googleapis.com/auth/drive.appdata',GFILE='planificator3000.json',GK='planificator3000:google';
 const G={on:false,tok:null,exp:0,id:null,busy:false,t:null,etat:'',last:null,lib:null,client:null};
 try{const g=JSON.parse(localStorage.getItem(GK)||'null');if(g&&g.on){G.on=true;G.id=g.id||null;G.last=g.last||null}}catch(e){}
