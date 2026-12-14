@@ -445,7 +445,7 @@ const fs=n=>fd(n,{weekday:'short',day:'numeric',month:'short'});
 const uid=()=>Math.random().toString(36).slice(2,10);
 const JOURS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 
-const APP_V='1.1.0';let installEvt=null;
+const APP_V='1.1.2';let installEvt=null;
 let theme='auto';try{theme=localStorage.getItem('planificator3000:theme')||'auto'}catch(e){}
 const applyTheme=()=>{const m=document.querySelector('meta[name=theme-color]');if(theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme};applyTheme();
 const lundiVu=()=>{const T=TODAY();return mondayOf_(T)+(weekday_(T)===0||weekday_(T)===6?7:0)};
@@ -867,15 +867,22 @@ async function gSync(geste){
  try{
   if(!gOk()){if(!geste){gEtat('Touche « Synchroniser » pour reprendre la sauvegarde.');return}gEtat('Connexion à Google…');await gToken(false)}
   gEtat('Synchronisation…');
-  const d=await gLire(),loc=majLoc();
-  if(d&&d.S&&(d.maj||0)>loc){
-   const vide=!S.taches.length&&!S.cours.some(c=>c.nom);
-   const touche=G.last&&loc>G.last;
-   let prendre=true;
-   if((touche||!G.last)&&!vide)prendre=await ask('Deux versions de ton planning','Il y a un planning sur cet appareil <b>et</b> un autre sur ton Google Drive.<br><br>Version de Google Drive : '+esc(new Date(d.maj).toLocaleString('fr-FR'))+'<br>Version de cet appareil : '+esc(new Date(loc).toLocaleString('fr-FR'))+'<br><br>Laquelle garder ? L\'autre sera remplacée.','Garder celle de Google Drive');
-   if(prendre){gPrendre(d);G.last=d.maj||Date.now();gSaveCfg();keep();toast('Planning récupéré depuis Google Drive.')}
+  const d=await gLire(),loc=majLoc(),rm=d&&d.S?(d.maj||0):0;
+  let ici=null;try{ici=localStorage.getItem(K)}catch(e){}
+  const pareil=d&&d.S&&JSON.stringify(d.S)===ici;
+  const vide=!S.taches.length&&!S.cours.some(c=>c.nom);
+  const videD=!d||!d.S||(!(d.S.taches||[]).length&&!(d.S.cours||[]).some(c=>c&&c.nom));
+  if(pareil){G.last=Math.max(rm,loc);gSaveCfg()}
+  else if(videD){await gEcrire();G.last=majLoc();gSaveCfg()}
+  else if(vide){gPrendre(d);G.last=rm||Date.now();gSaveCfg();keep();toast('Planning récupéré depuis Google Drive.')}
+  else{
+   const touche=!G.last||loc>G.last, change=!G.last||rm>G.last;
+   let prendre;
+   if(touche&&change)prendre=await ask('Deux versions de ton planning','Ton planning n\'est pas le même sur cet appareil et sur ton Google Drive.<br><br>Version de Google Drive : modifiée le '+esc(new Date(rm).toLocaleString('fr-FR'))+'<br>Version de cet appareil : modifiée le '+esc(new Date(loc).toLocaleString('fr-FR'))+'<br><br>Laquelle garder ? L\'autre sera remplacée.','Garder celle de Google Drive');
+   else prendre=!touche;
+   if(prendre){gPrendre(d);G.last=rm||Date.now();gSaveCfg();keep();toast('Planning mis à jour depuis Google Drive.')}
    else{await gEcrire();G.last=majLoc();gSaveCfg()}
-  }else if(!d||(d.maj||0)<loc){await gEcrire();G.last=loc;gSaveCfg()}
+  }
   gEtat('Sauvegardé sur Google Drive à '+hm(Date.now())+'.');
  }catch(e){
   if(/jeton/.test(e.message)){gEtat('Connexion expirée : touche « Synchroniser ».')}
@@ -891,6 +898,7 @@ function gDeco(){ask('Se déconnecter de Google ?','Ton planning reste sur cet a
  try{if(G.tok&&window.google)google.accounts.oauth2.revoke(G.tok,()=>{})}catch(e){}
  G.on=false;G.tok=null;G.exp=0;G.last=null;gSaveCfg();gEtat('');keep();toast('Déconnectée de Google. Tes données restent ici.')})}
 addEventListener('online',()=>{if(G.on&&gOk())gSync(false)});
+setInterval(()=>{if(document.visibilityState==='visible'&&G.on&&gOk()&&!$('#ov').classList.contains('on'))gSync(false)},45000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&G.on&&gOk())gSync(false)});
 const gCarte=()=>!GCLIENT?'':G.on?`<div class="card" style="background:var(--lav)"><b>☁️ Sauvegarde Google Drive activée</b><p class="mut" id="gstat" style="margin:6px 0 0">${esc(G.etat||(G.last?'Dernière synchronisation : '+new Date(G.last).toLocaleString('fr-FR')+'.':'Pas encore synchronisé.'))}</p><div class="acts"><button class="btn go" data-act="gsync">Synchroniser</button><button class="btn" data-act="gdeco">Se déconnecter</button></div></div>`
  :`<div class="card" style="background:var(--lav)"><b>☁️ Sauvegarde Google Drive</b><p class="mut" style="margin:6px 0 0">Connecte ton compte Google pour sauvegarder ton planning et le retrouver sur ton téléphone comme sur ton ordinateur. Le planner range son fichier dans un dossier caché de ton Drive et n'a pas accès à tes autres documents.</p><p class="mut" id="gstat" style="margin:6px 0 0">${esc(G.etat)}</p><div class="acts"><button class="btn go" data-act="gcon">Se connecter avec Google</button></div></div>`;
