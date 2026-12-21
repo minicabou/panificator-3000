@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PLANIFICATOR 3000</title>
 <meta name="theme-color" content="#3c1f6a">
-<script>try{var pp=localStorage.getItem('planificator3000:pal');if(pp&&pp!=='pop')document.documentElement.dataset.pal=pp}catch(e){}</script>
 <style>@font-face{font-family:Montserrat;src:url(montserrat.woff) format("woff");font-weight:100 900;font-display:swap}</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -16,11 +15,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Ton planning de révisions, calculé pour toi selon la courbe de l'oubli.">
 <style>
-:root{color-scheme:light dark;--fud:#9c1f5c;--yi:#21133b;--sub:#d9ccf5;--secd:#cdb8ff;--vi:#3c1f6a;--fu:#e8358a;--ye:#ffd400;--bg:light-dark(#f6f1ff,#150b27);--card:light-dark(#fff,#221540);--ink:light-dark(#21133b,#f5f0ff);--mut:light-dark(#6b5b85,#b6a6d8);--line:light-dark(#e4daf6,#36255f);--fill:light-dark(#fff3bf,#463a10);--ok:light-dark(#d4edd4,#1c4630);--ko:light-dark(#f6cfcf,#552033);--pa:light-dark(#d2e3f5,#1d3466);--or:light-dark(#fbe2cb,#553317);--gr:light-dark(#ececec,rgba(255,255,255,.06));--lav:light-dark(#efe7ff,#2f1f57);--hd:light-dark(#3c1f6a,#241045);--nav:light-dark(#fff,#1b0f33);--inp:light-dark(#fff,#1b0f33)}
+:root{color-scheme:light dark;--vi:#3c1f6a;--fu:#e8358a;--ye:#ffd400;--bg:light-dark(#f6f1ff,#150b27);--card:light-dark(#fff,#221540);--ink:light-dark(#21133b,#f5f0ff);--mut:light-dark(#6b5b85,#b6a6d8);--line:light-dark(#e4daf6,#36255f);--fill:light-dark(#fff3bf,#463a10);--ok:light-dark(#d4edd4,#1c4630);--ko:light-dark(#f6cfcf,#552033);--pa:light-dark(#d2e3f5,#1d3466);--or:light-dark(#fbe2cb,#553317);--gr:light-dark(#ececec,rgba(255,255,255,.06));--lav:light-dark(#efe7ff,#2f1f57);--hd:light-dark(#3c1f6a,#241045);--nav:light-dark(#fff,#1b0f33);--inp:light-dark(#fff,#1b0f33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root[data-pal=royal]{--vi:#3b46a0;--fu:#d9597e;--fud:#a33a5a;--ye:#ffc8d6;--yi:#1f2560;--sub:#d6dbff;--secd:#ffb6c8;--bg:light-dark(#f4f5ff,#0d0f24);--card:light-dark(#fff,#191c3a);--ink:light-dark(#1f2560,#eef0ff);--mut:light-dark(#5c6191,#a9addb);--line:light-dark(#dfe2f7,#2b3061);--lav:light-dark(#e6e8fb,#232857);--hd:light-dark(#3b46a0,#1a1f4d);--nav:light-dark(#fff,#12152e);--inp:light-dark(#fff,#12152e)}
-:root[data-pal=moutarde]{--vi:#8e2f45;--fu:#b8691f;--fud:#86480f;--ye:#f2d16b;--yi:#3a1a12;--sub:#f5d9cf;--secd:#f2b8a8;--bg:light-dark(#fbf4e6,#1c140c);--card:light-dark(#fff,#2a1f14);--ink:light-dark(#3a1a12,#f8efe2);--mut:light-dark(#86675a,#cbb19c);--line:light-dark(#f0e0c4,#4a3624);--lav:light-dark(#f6e8d2,#3a2a1b);--hd:light-dark(#8e2f45,#3a1520);--nav:light-dark(#fff,#20170e);--inp:light-dark(#fff,#20170e)}
-:root[data-pal=jungle]{--vi:#1c5246;--fu:#c9677b;--fud:#96465a;--ye:#f6dcdc;--yi:#123a31;--sub:#f6dcdc;--secd:#f3c1c8;--bg:light-dark(#f7f3f1,#0c1a16);--card:light-dark(#fff,#152a24);--ink:light-dark(#123a31,#eef6f2);--mut:light-dark(#5f7a72,#a6c2b9);--line:light-dark(#e6dfdb,#24443b);--lav:light-dark(#efe6e3,#1d3a32);--hd:light-dark(#1c5246,#10302a);--nav:light-dark(#fff,#0f211c);--inp:light-dark(#fff,#0f211c)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -28,19 +24,13 @@ h1,h2,h3{line-height:1.1;margin:0}
 .card{background:var(--card);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 1px 0 var(--line)}
 .mut{color:var(--mut);font-size:14px}
 .btn{border:0;border-radius:14px;min-height:44px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--lav);color:var(--ink)}
-.btn.go{background:var(--fu);color:#fff;box-shadow:0 4px 0 var(--fud)}.btn.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--fud)}
-.btn.ye{background:var(--ye);color:var(--yi)}
+.btn.go{background:var(--fu);color:#fff;box-shadow:0 4px 0 #9c1f5c}.btn.go:active{transform:translateY(3px);box-shadow:0 1px 0 #9c1f5c}
+.btn.ye{background:var(--ye);color:#21133b}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
 :focus-visible{outline:3px solid var(--fu);outline-offset:2px}
 input,select,textarea{font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--inp);width:100%;min-height:44px}
-/* couleurs */
-.pals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0}
-.pal{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 6px;min-height:64px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer}
-.pal[aria-pressed=true]{border-color:var(--fu);box-shadow:0 0 0 2px var(--fu)}
-.pal .sw{display:flex;gap:3px}.pal .sw i{width:18px;height:18px;border-radius:50%;border:1px solid #0002}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script data-goatcounter="https://minicabou.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -48,13 +38,12 @@ input,select,textarea{font-size:16px;border:1.5px solid var(--line);border-radiu
 header{background:var(--hd);border-bottom:3px solid var(--fu);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 18px;border-radius:0 0 26px 26px}
 header .row{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto}
 .logo{font-weight:800;font-size:clamp(17px,5vw,28px);line-height:1.1;letter-spacing:.5px;color:var(--ye);text-shadow:2px 2px 0 var(--fu)}
-.logo small{display:block;font-size:12px;color:var(--sub);text-shadow:none;font-weight:500;letter-spacing:0}
+.logo small{display:block;font-size:12px;color:#d9ccf5;text-shadow:none;font-weight:500;letter-spacing:0}
 main{max-width:760px;margin:0 auto;padding:16px 14px}
 </style>
 <header><div class="row"><div class="logo">PLANIFICATOR 3000<small id="hdate">Ton planning de révisions</small></div><div style="display:flex;gap:6px;flex:none"><button class="btn sm" id="undoB" hidden data-act="undo" aria-label="Annuler la dernière action" title="Annuler" style="background:#ffffff22;color:#fff;width:40px;padding:0;font-size:20px">↶</button><button class="btn sm" data-tab="aide" aria-label="Commencer ici" style="background:#ffffff22;color:#fff;width:40px;padding:0;font-size:18px">?</button><button class="btn ye sm" data-act="gen" style="padding:6px 10px">Générer</button></div></div></header>
 
 <main id="app"><p class="mut">Chargement…</p></main>
-<p style="text-align:center;margin:4px 0 18px;font-size:13px"><a href="confidentialite.html" style="color:var(--mut)">Politique de confidentialité</a></p>
 
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
@@ -75,23 +64,17 @@ nav button[aria-current=page]{color:var(--fu);font-weight:700}
 #ov.on{display:flex}
 #sheet{background:var(--card);width:100%;max-width:620px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
 #sheet h3{font-size:20px;margin-bottom:12px}
-#don{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;background:var(--card);color:var(--ink);border:2px solid var(--ye);border-radius:20px;padding:16px 16px 10px;z-index:19;box-shadow:0 10px 30px #0004;animation:donin .35s ease-out}
-#don b{display:block;font-size:17px;padding-right:34px}#don p{margin:6px 0 0;font-size:15px}#don .acts{margin-top:10px}
-#don .dx{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;border-radius:50%;background:var(--lav);font-size:20px;cursor:pointer}
-#don .dn{display:block;margin:6px auto 0;border:0;background:none;color:var(--mut);font-size:13px;text-decoration:underline;min-height:36px;cursor:pointer}
-@keyframes donin{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--vi);color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;max-width:92vw;display:none;z-index:20;box-shadow:0 6px 20px #0004}
 .f{display:grid;gap:4px;margin-bottom:12px}.f>span{font-size:14px;font-weight:600}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.acts .btn{flex:1 1 120px}
 </style>
 <div id="ov"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
-<div id="don" hidden role="dialog" aria-labelledby="don-t"><button class="dx" data-act="donx" aria-label="Fermer">×</button><b id="don-t">Le planner t'aide à tenir le rythme ?</b><p>Il est gratuit et le restera. Si tu veux soutenir son autrice, tu peux participer du montant que tu veux.</p><div class="acts"><a class="btn go" id="don-go" href="https://www.paypal.com/qrcodes/managed/edfd8cdc-e8af-4407-8e5f-46e913c7b54d" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Participer sur PayPal</a><button class="btn" data-act="donx">Plus tard</button></div><button class="dn" data-act="donnever">Ne plus me le proposer</button></div>
-<div id="maj" hidden style="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:30;background:var(--ye);color:var(--yi);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px #0005"><b>Nouvelle version disponible !</b><button class="btn go sm" data-act="maj">Mettre à jour</button></div>
+<div id="maj" hidden style="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:30;background:var(--ye);color:#21133b;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px #0005"><b>Nouvelle version disponible !</b><button class="btn go sm" data-act="maj">Mettre à jour</button></div>
 
 <style>
 .sec{font-size:20px;font-weight:800;margin:22px 0 10px;color:var(--vi)}
-:root:not([data-theme=light]) .sec{color:light-dark(var(--vi),var(--secd))}
+:root:not([data-theme=light]) .sec{color:light-dark(var(--vi),#cdb8ff)}
 .dnav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .dnav h2{flex:1;font-size:22px;text-align:center}
 .dnav .btn{width:44px;padding:0}
@@ -102,6 +85,20 @@ nav button[aria-current=page]{color:var(--fu);font-weight:700}
 .chk{appearance:none;width:30px;height:30px;min-height:0;border-radius:9px;border:2.5px solid var(--fu);background:var(--card);flex:none;padding:0;cursor:pointer;display:grid;place-content:center}
 .chk:checked{background:var(--fu)}.chk:checked::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-2px)}
 .tb{flex:1}.tt{font-weight:700;line-height:1.3}
+.task{border-left-width:1.5px}
+html.calme body{font-size:18px}html.calme .task .tc,html.calme .cal{display:none}html.calme .tt{font-size:18px}
+html.calme .task,html.calme .prow{border-left:8px solid var(--mc,var(--line))}
+html.calme *,html.calme *::before,html.calme *::after{animation:none!important;transition:none!important}
+.go2{display:grid;place-content:center;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:0;background:var(--fu);color:#fff;font-size:16px;flex:none;cursor:pointer}
+.chr{display:grid;place-items:center;margin:8px auto 4px;position:relative;width:min(240px,70vw);aspect-ratio:1}
+.chr svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.chr circle{fill:none;stroke-width:12}.chr .trk{stroke:var(--lav)}.chr .arc{stroke:var(--fu);stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.chr b{font-size:44px;font-variant-numeric:tabular-nums;position:relative}.chr b.over{color:var(--fu)}
+.jdopt{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer}.jdopt input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--fu)}
+.sw{display:flex;gap:12px;align-items:center;font-weight:600;margin:10px 0 2px;cursor:pointer}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#cf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:cf 1.4s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes cf{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
 .chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--lav);margin:0 4px 4px 0}
 .tc{font-size:14px;color:var(--mut);margin-top:4px}
 .more{border:0;background:none;color:var(--mut);font-size:22px;line-height:1;width:44px;height:44px;flex:none;cursor:pointer;border-radius:12px}
@@ -150,6 +147,8 @@ nav button[aria-current=page]{color:var(--fu);font-weight:700}
 .x{border:0;background:var(--lav);border-radius:10px;width:44px;height:44px;flex:none;cursor:pointer;font-size:18px}
 .chs{margin-top:8px;display:grid;gap:6px}
 .chs .c{display:flex;gap:6px;align-items:center}
+.chs .grip{flex:none;width:30px;height:44px;display:grid;place-content:center;font-size:20px;color:var(--mut);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:8px}
+.chs .grip:active{cursor:grabbing}.chs .c.drag{position:relative;z-index:5;opacity:.95;box-shadow:0 8px 20px #0003;border-radius:12px;background:var(--card)}
 .chs .n{font-size:13px;color:var(--mut);width:22px;flex:none;text-align:right}
 .off{display:flex;gap:6px;margin-top:6px}
 details.help{font-size:14px;color:var(--mut);margin-top:6px}
@@ -268,7 +267,7 @@ function planifier2_(input) {
   var kept = input.tasks.filter(function (t) {
     if (!t.key) return true;
     if (orpheline(t)) return false;
-    return t.date < planStart || t.fait || t.suite || t.nouvelle || t.ou;
+    return t.date < input.today || t.fait || t.suite || t.nouvelle || t.ou || t.garde;
   });
 
   // « Comment faire » modifié à la main : gardé quand la tâche est recalculée
@@ -461,13 +460,10 @@ const fs=n=>fd(n,{weekday:'short',day:'numeric',month:'short'});
 const uid=()=>Math.random().toString(36).slice(2,10);
 const JOURS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 
-const APP_V='1.3.1';const gc=(n,t)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:t,event:true})}catch(e){}};let installEvt=null;
+const APP_V='1.1.1';let installEvt=null;
 let theme='auto';try{theme=localStorage.getItem('planificator3000:theme')||'auto'}catch(e){}
-const PALS=[['pop','Pop','#3c1f6a','#e8358a','#ffd400'],['royal','Royal','#3b46a0','#d9597e','#ffc8d6'],['moutarde','Moutarde','#8e2f45','#f2d16b','#b8691f'],['jungle','Jungle','#1c5246','#f6dcdc','#c9677b']];
-let pal='pop';try{pal=localStorage.getItem('planificator3000:pal')||'pop'}catch(e){}
-if(!['pop','royal','moutarde','jungle'].includes(pal))pal='pop';
-const applyPal=()=>{if(pal==='pop')delete document.documentElement.dataset.pal;else document.documentElement.dataset.pal=pal;const m=document.querySelector('meta[name=theme-color]');const P=PALS.find(x=>x[0]===pal)||PALS[0];if(m)m.content=P[2]};applyPal();
-const applyTheme=()=>{const m=document.querySelector('meta[name=theme-color]');if(theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme};applyTheme();
+let calme=false,sons=true;try{calme=localStorage.getItem('planificator3000:calme')==='1';sons=localStorage.getItem('planificator3000:sons')!=='0'}catch(e){}
+const applyTheme=()=>{const m=document.querySelector('meta[name=theme-color]');if(theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme;document.documentElement.classList.toggle('calme',calme)};applyTheme();
 const lundiVu=()=>{const T=TODAY();return mondayOf_(T)+(weekday_(T)===0||weekday_(T)===6?7:0)};
 let pview='semaine',pmat='',wk=lundiVu(),wstep=0,ouvert=false,S=null,stockOK=true,tab='jour',day=TODAY(),pfil='avenir';
 
@@ -475,7 +471,7 @@ const DUR0={J0:60,R:30,S:30,P:90,D:120,M:60};
 function vierge(){return{debut:'',fin:'',heures:[2,2,2,2,2,0,0],dur:Object.assign({},DUR0),sprint:5,inter:[1,3,7,14,30,60],off:[],cours:[],rendus:[],taches:[],notes:[],disc:{}}}
 function load(){try{const r=localStorage.getItem(K);if(r)return JSON.parse(r)}catch(e){stockOK=false}return null}
 let hist=[],prevJ=null;
-function persist(j,fromCloud){try{localStorage.setItem(K,j);if(!fromCloud)localStorage.setItem(K+':maj',String(Date.now()))}catch(e){stockOK=false}if(!fromCloud&&typeof gPlan==='function')gPlan()}
+function persist(j){try{localStorage.setItem(K,j)}catch(e){stockOK=false}}
 function save(){const j=JSON.stringify(S);if(prevJ!==null&&prevJ!==j){hist.push(prevJ);if(hist.length>30)hist.shift()}prevJ=j;persist(j);majUndo()}
 function majUndo(){const b=$('#undoB');if(b)b.hidden=!hist.length}
 function annuler(){if(!hist.length)return;const j=hist.pop();S=JSON.parse(j);prevJ=j;persist(j);majUndo();keep();toast('Dernière action annulée.')}
@@ -488,14 +484,14 @@ function statut(t,T){T=T??TODAY();const d=ser(t.date);
  if(t.fait)return'fait';
  if(d!=null&&d<T)return'pasfait';
  return'avenir'}
-const LIB={saute:'sauté',reporte:'reporté',rattrape:'rattrapé',fini:'fini plus tard',partiel:'commencé',fait:'fait',pasfait:'pas fait',avenir:'à venir'};
+const LIB={saute:'sauté',reporte:'reporté',rattrape:'rattrapé',fini:'fini plus tard',partiel:'commencé',fait:'fait',pasfait:'à replacer',avenir:'à venir'};
 
 /* ---------- moteur ---------- */
 const capArr=()=>{const p=S.heures.map(x=>Math.round((+x||0)*60));return[p[6]].concat(p.slice(0,6))};
 const durs=()=>{const d=Object.assign({},DUR0);Object.keys(S.dur||{}).forEach(k=>{if(+S.dur[k]>0)d[k]=+S.dur[k]});d.S=d.R;return d};
 const dT=t=>dureeDe_(t,durs());
 const fmtD=m=>{m=Math.round(m);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+String(r).padStart(2,'0'):'')};
-const offSet=()=>{const o={};S.off.forEach(x=>{const s=ser(x.d);if(s)o[s]=1});return o};
+const offSet=()=>{const o={};S.off.forEach(x=>{const s=ser(x.d);if(s)o[s]=1});const j=ser(S.jd);if(j)o[j]=1;return o};
 const capOf=d=>{const o=offSet(),c=capArr();return o[d]?0:(c[weekday_(d)]||0)};
 const chapitres=()=>S.cours.flatMap(c=>c.chapitres.filter(x=>String(x).trim()).map(ch=>({matiere:c.nom,chapitre:String(ch).trim()})));
 const matieres=()=>S.cours.filter(c=>c.nom).map(c=>({name:c.nom,projet:0,devoir:ser(c.devoir),partiel:ser(c.partiel),diff:c.diff||'normal'})).concat(S.rendus.filter(r=>r.nom).map(r=>({name:r.nom,projet:Math.max(0,Math.floor(+r.seances||0)),fin:ser(r.date)})));
@@ -503,7 +499,7 @@ const matieres=()=>S.cours.filter(c=>c.nom).map(c=>({name:c.nom,projet:0,devoir:
 function planifie(T){
  const start=ser(S.debut),end=ser(S.fin);
  const chs=chapitres();
- const tasks=S.taches.map(t=>({date:ser(t.date)??start,matiere:t.matiere,tache:t.tache,comment:t.comment,fait:!!t.fait,suite:t.suite||'',nouvelle:ser(t.nouvelle),ou:t.ou||'',key:t.key||'',duree:t.duree||0,_id:t.id}));
+ const tasks=S.taches.map(t=>({date:ser(t.date)??start,matiere:t.matiere,tache:t.tache,comment:t.comment,fait:!!t.fait,suite:t.suite||'',nouvelle:ser(t.nouvelle),ou:t.ou||'',key:t.key||'',duree:t.duree||0,garde:!!t.garde,_id:t.id}));
  const res=planifier2_({today:T,start,end,capacity:capArr(),durees:durs(),sprint:+S.sprint||0,offsets:S.inter.map(Number),offDays:Object.keys(offSet()).map(Number),matieres:matieres(),chapters:chs,tasks});
  const lignes=res.kept.map(t=>{const o=S.taches.find(x=>x.id===t._id);const n=Object.assign({},o);if(t.nouvelleAuto)n.nouvelle=iso(t.nouvelle);return n})
   .concat(res.created.map(t=>({id:uid(),date:iso(t.date),matiere:t.matiere,tache:t.tache,comment:t.comment,fait:false,suite:'',nouvelle:'',ou:'',key:t.key,duree:t.duree})));
@@ -512,7 +508,7 @@ function planifie(T){
  chs.forEach((c,i)=>{if(res.discovery[i]!=null)S.disc[c.matiere+'|'+c.chapitre]=iso(res.discovery[i])});
  return res}
 
-function generer(direct){gc('planning-genere','Planning généré');
+function generer(direct){
  const start=ser(S.debut),end=ser(S.fin);
  if(!start||!end||end<start){toast('Indique une date de début et une date de fin dans Réglages.');go('reglages');return}
  if(!capArr().some(x=>x>0)){toast('Indique au moins un jour avec du temps de travail dans Réglages.');go('reglages');return}
@@ -570,23 +566,30 @@ V.jour=()=>{
  const du=S.taches.filter(t=>ser(t.date)===D);
  const rep=S.taches.filter(t=>!t.fait&&aReprendre_(t.suite)&&ser(t.nouvelle)===D);
  const ratt=D===T?S.taches.filter(t=>statut(t,T)==='pasfait'):[];
- const nf=du.filter(t=>t.fait).length,tot=du.filter(t=>t.suite!=='sauté').length,mt=du.filter(t=>t.suite!=='sauté').reduce((a,t)=>a+dT(t),0),mf=du.filter(t=>t.fait).reduce((a,t)=>a+dT(t),0);
+ const jd=D===T&&S.jd===iso(T);
+ const cpt=du.filter(t=>t.suite!=='sauté'&&!(t.suite==='reporté'&&!t.fait));
+ const nf=cpt.filter(t=>t.fait).length,tot=cpt.length,mt=cpt.reduce((a,t)=>a+dT(t),0),mf=cpt.filter(t=>t.fait).reduce((a,t)=>a+dT(t),0);
  let h=`<div class="dnav"><button class="btn" data-act="dprev" aria-label="Jour précédent">‹</button><h2>${D===T?'Aujourd\'hui':esc(up(fd(D)))}</h2><button class="btn" data-act="dnext" aria-label="Jour suivant">›</button></div>`;
  if(D===T)h+=`<p class="mut" style="text-align:center;margin:-6px 0 12px">${esc(up(fd(D)))}</p>`;
  else h+=`<p style="text-align:center;margin:-6px 0 12px"><button class="btn sm" data-act="dtoday">Revenir à aujourd'hui</button></p>`;
- h+=inappCarte()+dirtyB()+(INAPP?'':gBarre());
+ h+=dirtyB();
  if(!S.taches.length)return h+`<div class="card empty"><b>Pas encore de planning</b>Remplis tes Réglages, puis touche « Générer ».<div class="acts"><button class="btn go" data-tab="reglages">Aller aux réglages</button></div></div>`;
- if(tot)h+=`<div class="card"><div class="bar"><div class="h"><span>${nf} sur ${tot} fait${nf>1?'es':''}</span><span>${fmtD(mf)} / ${fmtD(mt)}</span></div><div class="prog"><i style="width:${mt?mf/mt*100:0}%"></i></div></div></div>`;
- h+=du.length?du.map(cardT).join(''):`<div class="card empty"><b>Rien de prévu</b>${capOf(D)?'':'Jour sans travail : profite !'}</div>`;
+ if(chrono){const ct=S.taches.find(x=>x.id===chrono.id);if(ct)h+=`<div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between"><span>⏱ <b id="chrmini">${chrTxt()}</b> · ${esc(ct.tache)}</span><button class="btn go sm" data-act="chrO">Ouvrir</button></div>`}
+ if(jd){const mv=du.filter(t=>t.suite==='reporté'&&!t.fait).length;h+=`<div class="card" style="background:var(--lav)"><b>🌿 Journée douce</b><p style="margin:4px 0 0">Une seule chose aujourd'hui, et c'est déjà bien. ${mv?mv+' tâche'+(mv>1?'s ont':' a')+' été replacée'+(mv>1?'s':'')+' dans les prochains jours.':''}</p></div>`}
+ if(tot)h+=`<div class="card"><div class="bar"><div class="h"><span>${nf} sur ${tot} fait${nf>1?'es':''}</span><span>${fmtD(mf)} / ${fmtD(mt)}</span></div><div class="prog"><i style="width:${mt?mf/mt*100:0}%"></i></div></div>${nf===tot?`<p style="margin:8px 0 0;font-weight:700">🎉 Journée terminée ! Tout est fait, repose-toi.</p>`:''}${D===T&&!jd&&tot-nf>=2?`<button class="btn sm cal2" style="margin-top:8px" data-act="jd">😮‍💨 Journée difficile ?</button>`:''}</div>`;
+ const vis=jd?du.filter(t=>!(t.suite==='reporté'&&!t.fait)):du;
+ h+=vis.length?vis.map(cardT).join(''):`<div class="card empty"><b>Rien de prévu</b>${capOf(D)?'':'Jour sans travail : profite !'}</div>`;
  if(rep.length)h+=`<div class="sec">À reprendre</div>`+rep.map(cardT).join('');
- if(ratt.length){h+=`<div class="sec">À rattraper</div><div class="card" style="background:var(--ko)"><b>${ratt.length} tâche${ratt.length>1?'s':''} en retard</b><p class="mut" style="margin:4px 0 0">Ce n'est pas grave. Tu peux tout replacer d'un coup dans les prochains jours libres (les révisions suivront), ou tout laisser tomber. Ou t'en occuper une par une.</p><div class="acts"><button class="btn go" data-act="replace">Tout replacer</button><button class="btn" data-act="skipall">Tout sauter</button><button class="btn" data-act="tgl">${ouvert?'Masquer la liste':'Voir la liste'}</button></div></div>`;
+ if(ratt.length&&!jd){h+=`<div class="sec">À replacer</div><div class="card" style="background:var(--ko)"><b>${ratt.length} tâche${ratt.length>1?'s':''} à replacer</b><p class="mut cal" style="margin:4px 0 0">Ce n'est pas grave. Tu peux tout replacer d'un coup dans les prochains jours libres (les révisions suivront), ou tout laisser tomber. Ou t'en occuper une par une.</p><div class="acts"><button class="btn go" data-act="replace">Tout replacer</button><button class="btn" data-act="skipall">Tout sauter</button><button class="btn" data-act="tgl">${ouvert?'Masquer la liste':'Voir la liste'}</button></div></div>`;
   if(ouvert)h+=ratt.map(cardT).join('')}
  h+=`<p style="margin-top:18px"><button class="btn" style="width:100%" data-act="add">+ Ajouter une tâche ce jour-là</button></p>`;
  return h};
+const PAL=['#e8358a','#f0a500','#3fa86a','#3f7fd0','#9b5de5','#e8703a','#16a3a3','#c0392b'];
+const mcol=m=>{if(!m)return'';const n=[...new Set(S.cours.map(c=>c.nom).concat(S.rendus.map(r=>r.nom)).filter(Boolean))];const i=n.indexOf(m);return'--mc:'+PAL[(i<0?n.length:i)%PAL.length]};
 function cardT(t){const st=statut(t);
  const extra=t.suite==='partiellement fait'&&t.ou?`<div class="tc">↪ ${esc(t.ou)}</div>`:'';
  const rd=aReprendre_(t.suite)&&!t.fait&&t.nouvelle?`<div class="tc">${t.suite==='reporté'?'Reporté':'À reprendre'} le ${esc(fs(ser(t.nouvelle)))}</div>`:'';
- return`<div class="task ${st}"><input type="checkbox" class="chk" data-act="fait" data-id="${t.id}" ${t.fait?'checked':''} aria-label="Fait"><div class="tb">${t.matiere?`<span class="chip">${esc(t.matiere)}</span>`:''}${st!=='avenir'&&st!=='fait'?`<span class="chip">${LIB[st]}</span>`:''}<span class="chip" style="background:none;border:1px solid var(--line)">${fmtD(dT(t))}</span><div class="tt">${esc(t.tache)}</div>${t.comment?`<div class="tc">${esc(t.comment)}</div>`:''}${extra}${rd}</div><button class="more" data-act="edit" data-id="${t.id}" aria-label="Modifier">⋯</button></div>`}
+ return`<div class="task ${st}" style="${mcol(t.matiere)}"><input type="checkbox" class="chk" data-act="fait" data-id="${t.id}" ${t.fait?'checked':''} aria-label="Fait"><div class="tb">${t.matiere?`<span class="chip">${esc(t.matiere)}</span>`:''}${st!=='avenir'&&st!=='fait'?`<span class="chip">${LIB[st]}</span>`:''}<span class="chip" style="background:none;border:1px solid var(--line)">${fmtD(dT(t))}</span><div class="tt">${esc(t.tache)}</div>${t.comment?`<div class="tc">${esc(t.comment)}</div>`:''}${extra}${rd}</div>${!t.fait&&st!=='saute'&&!(st==='reporte'&&ser(t.nouvelle)!==TODAY())?`<button class="go2" data-act="chr" data-id="${t.id}" aria-label="Lancer le minuteur" title="Minuteur">▶</button>`:''}<button class="more" data-act="edit" data-id="${t.id}" aria-label="Modifier">⋯</button></div>`}
 
 V.planning=()=>{
  const T=TODAY();
@@ -594,7 +597,7 @@ V.planning=()=>{
  if(pmat&&!noms.includes(pmat))pmat='';
  const ok=t=>!pmat||t.matiere===pmat;
  let h=`<div class="tabs" role="group" aria-label="Affichage">${[['semaine','Semaine'],['liste','Liste']].map(([k,l])=>`<button data-act="pview" data-k="${k}" aria-pressed="${pview===k}">${l}</button>`).join('')}</div>`;
- const row=t=>{const st=statut(t);return`<button class="prow" data-act="edit" data-id="${t.id}"><span class="dot ${st}"></span><span class="tb"><span class="tt">${esc(t.tache)}</span><br><span class="mut">${esc(t.matiere||'')} · ${fmtD(dT(t))}${st!=='avenir'?' · '+LIB[st]:''}</span></span></button>`};
+ const row=t=>{const st=statut(t);return`<button class="prow" style="${mcol(t.matiere)}" data-act="edit" data-id="${t.id}"><span class="dot ${st}"></span><span class="tb"><span class="tt">${esc(t.tache)}</span><br><span class="mut">${esc(t.matiere||'')} · ${fmtD(dT(t))}${st!=='avenir'?' · '+LIB[st]:''}</span></span></button>`};
  if(pview==='semaine'){
   const fin=wk+6;
   h+=`<div class="dnav" style="margin-top:8px"><button class="btn" data-act="wprev" aria-label="Semaine précédente">‹</button><h2 style="font-size:18px">${esc(fd(wk,{day:'numeric',month:'short'}))} – ${esc(fd(fin,{day:'numeric',month:'short'}))}</h2><button class="btn" data-act="wnext" aria-label="Semaine suivante">›</button></div>`;
@@ -632,20 +635,32 @@ V.bilan=()=>{
   <div class="big verd ${c}">${esc(v)}</div></div>`}
  const w=S.taches.filter(t=>{const d=ser(t.date);return d>=T-7&&d<T&&t.suite!=='sauté'});
  const wf=w.filter(t=>t.fait&&!t.suite).length;
- let serie=0;for(let d=T-1;d>=(ser(S.debut)||T-400);d--){const td=S.taches.filter(t=>ser(t.date)===d&&t.suite!=='sauté');if(!td.length)continue;if(td.every(t=>t.fait))serie++;else break}
+ const jt=[];for(let d=T-1;jt.length<10&&d>=Math.max(ser(S.debut)||0,T-60);d--)if(capOf(d)>0)jt.push(d);
+ const fl={};S.taches.forEach(t=>{if(t.fait){const d=ser(t.faitLe)??ser(t.date);fl[d]=1}});const act=jt.filter(d=>fl[d]).length;
  h+=`<div class="sec">Les 7 derniers jours</div><div class="kpis">
   <div class="kpi"><b>${w.length?Math.round(wf/w.length*100):0} %</b><span>faites le jour prévu (${wf}/${w.length})</span></div>
-  <div class="kpi"><b>${S.taches.filter(t=>statut(t)==='pasfait').length}</b><span>tâches passées pas faites</span></div>
-  <div class="kpi"><b>${serie}</b><span>🔥 jour${serie>1?'s':''} d'affilée où tout était fait</span></div>
+  <div class="kpi"><b>${S.taches.filter(t=>statut(t)==='pasfait').length}</b><span>tâches à replacer</span></div>
+  <div class="kpi"><b>${jt.length?act+' / '+jt.length:'—'}</b><span>🔥 jours actifs sur tes ${jt.length||10} derniers jours de travail</span></div>
   <div class="kpi"><b>${S.taches.filter(t=>t.fait).length}</b><span>tâches faites depuis le début</span></div></div>`;
+ h+=V.reel();
  const noms=[...new Set(S.cours.map(c=>c.nom).concat(S.rendus.map(r=>r.nom)).filter(Boolean))];
  if(noms.length){h+=`<div class="sec">Avancée par matière</div><div class="card">`+noms.map(m=>{const L=S.taches.filter(t=>t.matiere===m);
   const f=L.filter(t=>['fait','fini'].includes(statut(t))).length,p=f+L.filter(t=>['partiel','pasfait','avenir'].includes(statut(t))).length;
   const pf=L.filter(t=>statut(t)==='pasfait').length,nx=L.filter(t=>statut(t)==='avenir').map(t=>ser(t.date)).sort((a,b)=>a-b)[0];
-  return`<div class="bar"><div class="h"><span>${esc(m)}</span><span>${f}/${p}</span></div><div class="prog"><i style="width:${p?f/p*100:0}%"></i></div><div class="mut">${pf?`<span style="color:#d0342c;font-weight:700">${pf} pas faite${pf>1?'s':''}</span> · `:''}${nx?'prochaine séance '+esc(fs(nx)):'plus rien de prévu'}</div></div>`}).join('')+`</div>`}
+  return`<div class="bar"><div class="h"><span>${esc(m)}</span><span>${f}/${p}</span></div><div class="prog"><i style="width:${p?f/p*100:0}%"></i></div><div class="mut">${pf?`<span style="font-weight:700">${pf} à replacer</span> · `:''}${nx?'prochaine séance '+esc(fs(nx)):'plus rien de prévu'}</div></div>`}).join('')+`</div>`}
  return h};
 
-V.aide=()=>`<div class="card" style="background:var(--vi);color:#fff"><h2 style="font-size:26px;color:var(--ye)">Commencer ici</h2><p style="margin:8px 0 0;color:var(--sub)">Tu indiques ce que tu peux faire chaque jour, tes cours et tes rendus. Le planner répartit les chapitres à découvrir, les révisions espacées, les séances de tes rendus et tes devoirs blancs jusqu'à tes examens, te dit si tout rentre à temps, puis s'adapte quand tu prends du retard.</p></div>
+const TYL={J0:'Découvertes de chapitre',R:'Révisions et sprints',P:'Séances de rendu',D:'Devoirs blancs',M:'Tâches ajoutées à la main'};
+const typeDur=t=>{if(!t.key)return'M';const y=typeDe_(t.key);return y==='S'?'R':y};
+function mesures(){const m={};S.taches.forEach(t=>{if(!(+t.reel>0))return;const k=typeDur(t);(m[k]=m[k]||{n:0,r:0,p:0});m[k].n++;m[k].r+=+t.reel;m[k].p+=dT(t)});return m}
+V.reel=()=>{if(!S.taches.length)return'';const m=mesures(),ks=Object.keys(TYL).filter(k=>m[k]);
+ let h=`<div class="sec">Temps réel</div><div class="card">`;
+ if(!ks.length)return h+`<p class="mut" style="margin:0">Lance le minuteur ▶ sur une tâche (ou note le temps réel en la modifiant) : l'appli comparera le temps que ça te prend vraiment au temps prévu, pour que ton planning colle à ton rythme.</p></div>`;
+ h+=ks.map(k=>{const x=m[k],moy=x.r/x.n,cur=durs()[k],sug=Math.max(5,Math.round(cur*x.r/x.p/5)*5);
+  const prop=x.n>=3&&Math.abs(sug-cur)>=5&&Math.abs(x.r/x.p-1)>=.15;
+  return`<div class="bar"><div class="h"><span>${TYL[k]}</span><span>${x.n} mesure${x.n>1?'s':''}</span></div><div class="mut">Prévu ${fmtD(cur)} · en vrai ${fmtD(moy)} en moyenne</div>${prop?`<button class="btn sm" style="margin-top:6px" data-act="adj" data-k="${k}" data-v="${sug}">Passer à ${fmtD(sug)}</button>`:''}</div>`}).join('');
+ return h+`<p class="mut cal" style="margin:6px 0 0;font-size:13px">Une proposition apparaît à partir de 3 mesures, si l'écart est net.</p></div>`};
+V.aide=()=>`<div class="card" style="background:var(--vi);color:#fff"><h2 style="font-size:26px;color:var(--ye)">Commencer ici</h2><p style="margin:8px 0 0;color:#e6dcff">Tu indiques ce que tu peux faire chaque jour, tes cours et tes rendus. Le planner répartit les chapitres à découvrir, les révisions espacées, les séances de tes rendus et tes devoirs blancs jusqu'à tes examens, te dit si tout rentre à temps, puis s'adapte quand tu prends du retard.</p></div>
 <div class="sec">Pour démarrer</div><div class="card">
 <p style="margin-top:0"><b>1.</b> Au premier lancement, « Créer mon planning » te guide pas à pas. Tu peux aussi charger un exemple pour voir comment ça marche (Réglages › Charger l'exemple), puis tout effacer avec Repartir de zéro.</p>
 <p><b>2.</b> Dans Réglages, remplis les six blocs : les dates de début et de fin (ton dernier examen), le temps que tu peux réviser chaque jour (0 = repos) et la durée des tâches, tes cours avec leurs chapitres et la date du partiel, tes jours sans travail, tes rendus avec le nombre de séances par semaine et la date de rendu, et l'espacement des révisions (les valeurs par défaut conviennent très bien).</p>
@@ -654,22 +669,27 @@ V.aide=()=>`<div class="card" style="background:var(--vi);color:#fff"><h2 style=
 <p style="margin-top:0">Chaque matin, ouvre « Aujourd'hui » : les tâches du jour, ce qui est à reprendre ou à rattraper. Coche ce que tu as fait.</p>
 <p>Planning te montre ta semaine jour par jour, ou toute la liste. Pour ajouter une tâche à la main : le bouton en bas d'« Aujourd'hui » ou « + Tâche » dans Planning.</p><p>Une erreur ? Le bouton ↶ en haut annule la dernière action.</p>
 <p style="margin-bottom:0">Un retard, un imprévu, des réglages qui changent : retouche « Générer ». Ce qui est coché, commencé, reporté ou ajouté à la main ne bouge pas. Le reste est recalculé à partir d'aujourd'hui.</p></div>
+<div class="sec">Pour t'aider à t'y mettre</div><div class="card">
+<p style="margin-top:0"><b>▶ Minuteur</b> : sur chaque tâche du jour. Un disque se vide pendant le temps prévu, un son te prévient à la fin. Tu peux faire une pause, ajouter 5 minutes, ou toucher « J'ai fini ».</p>
+<p><b>Temps réel</b> : le minuteur note combien de temps la tâche t'a vraiment pris (tu peux aussi l'écrire en modifiant la tâche). Le Bilan compare avec le temps prévu et te propose d'ajuster les durées, pour un planning à ton rythme.</p>
+<p><b>😮‍💨 Journée difficile</b> : sous la barre du jour. Tu gardes une seule tâche, le reste est replacé dans les prochains jours. Sans culpabiliser.</p>
+<p style="margin-bottom:0"><b>Affichage calme</b> (Réglages › Affichage) : plus gros, moins de texte, une couleur par matière, pas d'animation. Tu peux aussi couper les sons.</p></div>
 <div class="sec">Si une tâche n'a pas été faite</div><div class="card"><p class="mut" style="margin-top:0">Touche ⋯ sur la tâche, puis choisis une suite :</p>
 <p><b>Reporté</b> : tu choisis toi-même la nouvelle date. La tâche réapparaît ce jour-là. Si c'était la découverte d'un chapitre, ses révisions se recalculent à partir de cette date quand tu regénères.</p>
 <p><b>Partiellement fait</b> : note où reprendre. La date de reprise se met toute seule au prochain jour libre, et tu peux la changer.</p>
-<p><b>Sauté</b> : tu ne la fais pas ce jour-là. Elle n'est pas replacée et ne compte pas comme un retard.</p>
-<p style="margin-bottom:0">Une tâche passée laissée sans rien reste en rouge : c'est toi qui décides quoi en faire.</p></div>
-<div class="sec">Les couleurs</div><div class="card">${[['var(--ok)','Tâche faite'],['var(--ko)','Tâche passée, pas faite'],['var(--or)','Tâche rattrapée ou finie plus tard'],['var(--pa)','Tâche commencée, à reprendre'],['var(--gr)','Tâche sautée ou reportée']].map(([c,l])=>`<div style="display:flex;gap:10px;align-items:center;margin:6px 0"><span style="width:22px;height:22px;border-radius:7px;background:${c};border:1px solid var(--line);flex:none"></span>${l}</div>`).join('')}</div>
+<p><b>Sauté</b> : tu ne la fais pas ce jour-là. Elle n'est pas replacée et ne reste pas « à replacer ».</p>
+<p style="margin-bottom:0">Une tâche passée laissée sans rien reste « à replacer » : c'est toi qui décides quoi en faire, quand tu veux.</p></div>
+<div class="sec">Les couleurs</div><div class="card">${[['var(--ok)','Tâche faite'],['var(--ko)','Tâche passée, à replacer'],['var(--or)','Tâche rattrapée ou finie plus tard'],['var(--pa)','Tâche commencée, à reprendre'],['var(--gr)','Tâche sautée ou reportée']].map(([c,l])=>`<div style="display:flex;gap:10px;align-items:center;margin:6px 0"><span style="width:22px;height:22px;border-radius:7px;background:${c};border:1px solid var(--line);flex:none"></span>${l}</div>`).join('')}</div>
 <div class="sec">Installer l'appli</div><div class="card"><p style="margin-top:0">Pour l'avoir sur ton écran d'accueil, comme une vraie appli (elle marche aussi sans connexion) :</p><p><b>iPhone</b> (avec Safari) : bouton Partager, puis « Sur l'écran d'accueil ».</p><p style="margin-bottom:0"><b>Android</b> (avec Chrome) : menu ⋮, puis « Installer l'application ».</p>${installEvt?'<button class="btn go" style="width:100%;margin-top:12px" data-act="install">Installer maintenant</button>':''}</div>
-<div class="sec">Tes données</div><div class="card"><p style="margin:0">Elles restent sur cet appareil, rien n'est envoyé ailleurs. Pense à faire une sauvegarde de temps en temps (Réglages › Sauvegarder), et pour passer sur un autre appareil.${GCLIENT?' Tu peux aussi connecter ton compte Google (Réglages › Mes données) : ton planning est alors copié dans un dossier caché de ton Drive, et tu le retrouves sur tous tes appareils. Le planner n\'a pas accès à tes autres fichiers.':''}</p><p style="margin:8px 0 0"><a href="confidentialite.html" style="color:var(--fu);font-weight:700">Politique de confidentialité</a></p></div>
+<div class="sec">Tes données</div><div class="card"><p style="margin:0">Elles restent sur cet appareil, rien n'est envoyé ailleurs. Pense à faire une sauvegarde de temps en temps (Réglages › Sauvegarder), et pour passer sur un autre appareil.</p></div>
 <div class="sec">Participation libre</div><div class="card" style="background:var(--lav)"><p style="margin:0">Ce planner est gratuit. S'il t'aide à tenir ton semestre, tu peux participer du montant que tu veux sur <a href="https://www.paypal.com/qrcodes/managed/edfd8cdc-e8af-4407-8e5f-46e913c7b54d" style="color:var(--fu);font-weight:700">PayPal (clique ici)</a>. Merci !</p></div>
 <div class="sec">Contact</div><div class="card"><p style="margin:0">Une question, un bug, une idée ? Écris à <b>caboucabou@proton.me</b>, ou contacte <b>minicabou</b> sur le Discord de l'IED.</p></div>
 <button class="btn go" style="width:100%;margin-top:6px" data-tab="jour">C'est parti !</button><p class="mut" style="text-align:center;font-size:13px">Version ${APP_V}</p>`;
-V.bienvenue=()=>inappCarte()+`<div class="card" style="background:var(--hd);color:#fff;text-align:center;padding:28px 18px">
+V.bienvenue=()=>`<div class="card" style="background:var(--hd);color:#fff;text-align:center;padding:28px 18px">
 <div class="logo" style="font-size:30px">PLANIFICATOR 3000</div>
-<p style="color:var(--sub);margin:14px 0 0">Ton planning de révisions, calculé pour toi : les chapitres à découvrir, les révisions au bon moment selon la courbe de l'oubli, tes rendus et tes devoirs blancs, jusqu'à tes partiels.</p></div>
+<p style="color:#e6dcff;margin:14px 0 0">Ton planning de révisions, calculé pour toi : les chapitres à découvrir, les révisions au bon moment selon la courbe de l'oubli, tes rendus et tes devoirs blancs, jusqu'à tes partiels.</p></div>
 <button class="btn go" style="width:100%;min-height:58px;font-size:18px;margin:6px 0 12px" data-act="wstart">Créer mon planning</button>
-<button class="btn" style="width:100%;margin-bottom:12px" data-act="ex2">Voir d'abord un exemple</button>${GCLIENT&&!INAPP?'<button class="btn" style="width:100%;margin-bottom:12px" data-act="gcon">J\'ai déjà un planning sauvegardé sur Google</button>':''}
+<button class="btn" style="width:100%;margin-bottom:12px" data-act="ex2">Voir d'abord un exemple</button>
 <p class="mut" style="text-align:center">Ça prend environ 3 minutes. Tu pourras tout modifier ensuite dans Réglages.</p>`;
 const WT=['Tes dates','Tes jours de travail','Tes cours','Tes rendus','Tes jours sans travail','C\'est prêt !'];
 V.wiz=()=>{
@@ -696,10 +716,10 @@ V.reglages=()=>{
  let h=`<p class="mut" style="margin-top:0">Remplis les blocs 1 à 6, puis touche « Générer mon planning ». Le Bilan te dit ensuite si tout rentre avant tes échéances.</p>`;
  h+=`<div class="card blk"><h3><em>1</em>Mon planning</h3><p class="mut" style="margin:0 0 8px">Le travail est réparti entre ces deux dates. Mets en date de fin ton dernier examen (ou ton dernier rendu).</p><div class="g2"><label class="f"><span>Début</span>${inp('debut',S.debut,'date')}</label><label class="f"><span>Fin</span>${inp('fin',S.fin,'date')}</label></div></div>`;
  h+=`<div class="card blk"><h3><em>2</em>Mon temps de travail</h3><p class="mut" style="margin:0">Combien d'heures tu peux réviser chaque jour. 0 = jour de repos.</p><div class="week">${JOURS.map((j,i)=>`<label>${j}${inp('h.'+i,S.heures[i],'number','min="0" max="12" step="0.5" inputmode="decimal"')}</label>`).join('')}</div><p class="mut" style="margin:6px 0 0;font-size:13px">En heures : 1,5 = 1 h 30.</p><details class="help" style="margin-top:12px"><summary>Durée des tâches</summary><p style="margin:8px 0">Le planner remplit ton temps avec des tâches de ces durées (en minutes). Ajuste-les à ton rythme.</p><div class="g2">${[['J0','Découverte d\'un chapitre'],['R','Révision (et sprint)'],['P','Séance de rendu'],['D','Devoir blanc'],['M','Tâche ajoutée à la main']].map(([k,l])=>`<label class="f"><span>${l}</span>${inp('dur.'+k,durs()[k],'number','min="5" max="480" step="5" inputmode="numeric"')}</label>`).join('')}</div></details></div>`;
- h+=`<div class="card blk"><h3><em>3</em>Mes cours</h3><p class="mut" style="margin:0">Pour chaque cours : ses chapitres dans l'ordre, la date du partiel et, si tu veux, un devoir blanc.</p>`+
+ h+=`<div class="card blk"><h3><em>3</em>Mes cours</h3><p class="mut" style="margin:0">Pour chaque cours : ses chapitres dans l'ordre, la date du partiel et, si tu veux, un devoir blanc. Pour changer l'ordre des chapitres, fais-les glisser avec ⠿.</p>`+
   S.cours.map((c,i)=>`<div class="item"><div class="top">${inp('c.'+i+'.nom',c.nom,'text','placeholder="Nom du cours" aria-label="Nom du cours"')}<button class="x" data-act="cdel" data-i="${i}" aria-label="Supprimer ce cours">🗑</button></div>
    <div class="g2" style="margin-top:8px"><label class="f"><span>Partiel</span>${inp('c.'+i+'.partiel',c.partiel,'date')}</label><label class="f"><span>Devoir blanc (facultatif)</span><input type="date" data-opt="1" data-f="c.${i}.devoir" value="${esc(c.devoir||'')}"></label></div><label class="f" style="margin-top:8px"><span>Difficulté</span><select data-f="c.${i}.diff">${[['facile','Facile : une révision de moins'],['normal','Normal'],['difficile','Difficile : une révision de plus']].map(([k,l])=>`<option value="${k}" ${(c.diff||'normal')===k?'selected':''}>${l}</option>`).join('')}</select></label>
-   <div class="chs">${c.chapitres.map((ch,j)=>`<div class="c"><span class="n">${j+1}</span>${inp('c.'+i+'.ch.'+j,ch,'text','aria-label="Chapitre '+(j+1)+'"')}<button class="x" data-act="chdel" data-i="${i}" data-j="${j}" aria-label="Supprimer ce chapitre">×</button></div>`).join('')}</div>
+   <div class="chs" data-i="${i}">${c.chapitres.map((ch,j)=>`<div class="c" data-j="${j}"><span class="grip" aria-label="Glisser pour déplacer le chapitre ${j+1}" title="Glisser pour déplacer" role="button" tabindex="0">⠿</span><span class="n">${j+1}</span>${inp('c.'+i+'.ch.'+j,ch,'text','aria-label="Chapitre '+(j+1)+'"')}<button class="x" data-act="chdel" data-i="${i}" data-j="${j}" aria-label="Supprimer ce chapitre">×</button></div>`).join('')}</div>
    <button class="btn sm" style="margin-top:8px" data-act="chadd" data-i="${i}">+ Chapitre</button></div>`).join('')+
   `<button class="btn" style="width:100%" data-act="cadd">+ Ajouter un cours</button></div>`;
  h+=`<div class="card blk"><h3><em>4</em>Jours sans travail</h3><p class="mut" style="margin:0">Vacances, jours fériés… Rien ne sera prévu ces jours-là.</p>`+
@@ -712,8 +732,10 @@ V.reglages=()=>{
   <label class="f" style="margin-top:12px"><span>Sprint avant chaque partiel (jours)</span>${inp('sprint',S.sprint,'number','min="0" max="14" inputmode="numeric"')}</label><p class="mut" style="margin:-6px 0 0;font-size:13px">Les derniers jours avant un partiel, une révision express de chaque chapitre du cours, et plus de nouveau chapitre. 0 = pas de sprint.</p>
   <details class="help"><summary>Pourquoi ces intervalles ?</summary>Sans révision, on oublie très vite ce qu'on vient d'apprendre : c'est la courbe de l'oubli, décrite par Ebbinghaus. Chaque révision ralentit cet oubli, ce qui permet d'espacer davantage la suivante. Les révisions passent avant les nouveaux chapitres.</details></div>`;
  h+=`<button class="btn go" style="width:100%;font-size:18px;min-height:56px" data-act="gen">Générer mon planning</button>`;
- h+=`<div class="sec">Affichage</div><div class="card"><b>Couleurs</b><div class="pals" role="group" aria-label="Couleurs">${PALS.map(([k,l,a,b,c])=>`<button class="pal" data-act="pal" data-k="${k}" aria-pressed="${pal===k}"><span class="sw"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${c}"></i></span>${l}</button>`).join('')}</div><b style="display:block;margin-top:14px">Mode</b><div class="tabs" role="group" aria-label="Thème" style="margin:0">${[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button data-act="theme" data-k="${k}" aria-pressed="${theme===k}">${l}</button>`).join('')}</div><p class="mut" style="margin:8px 0 0">Automatique suit le réglage de ton téléphone.</p></div>`;
- h+=`<div class="sec">Mes données</div>${gCarte()}<div class="card"><p class="mut" style="margin-top:0">${G.on?'Tes données sont gardées sur cet appareil et copiées sur ton Google Drive. Tu peux aussi faire une sauvegarde à la main.':'Tes données restent sur cet appareil. Pense à faire une sauvegarde de temps en temps, et pour passer sur un autre appareil.'}</p>${stockOK?'':'<p style="color:#d0342c;font-weight:700">Ce navigateur ne permet pas d\'enregistrer : fais une sauvegarde avant de fermer.</p>'}
+ h+=`<div class="sec">Affichage</div><div class="card"><div class="tabs" role="group" aria-label="Thème" style="margin:0">${[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button data-act="theme" data-k="${k}" aria-pressed="${theme===k}">${l}</button>`).join('')}</div><p class="mut" style="margin:8px 0 0">Automatique suit le réglage de ton téléphone.</p>
+ <label class="sw"><input type="checkbox" class="chk" data-act="calme" ${calme?'checked':''}>Affichage calme</label><p class="mut" style="margin:0 0 0 42px;font-size:14px">Plus gros, moins de texte, une couleur par matière, pas d'animation.</p>
+ <label class="sw"><input type="checkbox" class="chk" data-act="sons" ${sons?'checked':''}>Sons</label><p class="mut" style="margin:0 0 0 42px;font-size:14px">Un petit son quand tu coches une tâche et à la fin du minuteur.</p></div>`;
+ h+=`<div class="sec">Mes données</div><div class="card"><p class="mut" style="margin-top:0">Tes données restent sur cet appareil. Pense à faire une sauvegarde de temps en temps, et pour passer sur un autre appareil.</p>${stockOK?'':'<p style="color:#d0342c;font-weight:700">Ce navigateur ne permet pas d\'enregistrer : fais une sauvegarde avant de fermer.</p>'}
   <div class="acts"><button class="btn" data-act="exp">Sauvegarder</button><button class="btn" data-act="imp">Restaurer</button></div><div class="acts"><button class="btn" data-act="ex">Charger l'exemple</button><button class="btn" data-act="zero">Repartir de zéro</button></div></div>
   <button class="btn" style="width:100%" data-tab="aide">Commencer ici : mode d'emploi et contact</button>`;
  return h};
@@ -742,6 +764,7 @@ function editT(t,isNew){
  ${isNew||!t.key?`<label class="f"><span>Tâche</span><input name="tache" value="${esc(t.tache)}" required></label><div class="g2"><label class="f"><span>Date</span><input type="date" name="date" value="${esc(t.date)}" required></label><label class="f"><span>Matière</span><select name="matiere"><option value="">—</option>${noms.map(m=>`<option ${m===t.matiere?'selected':''}>${esc(m)}</option>`).join('')}</select></label></div>`:`<p class="tt" style="margin:0 0 12px">${esc(t.tache)}</p>`}
  <label class="f"><span>Comment faire</span><textarea name="comment">${esc(t.comment)}</textarea></label>
  <label class="f"><span>Durée (minutes)</span><input type="number" name="duree" min="5" max="480" step="5" inputmode="numeric" value="${isNew?durs().M:dT(t)}"></label>
+ ${isNew?'':`<label class="f"><span>Temps réel (minutes, facultatif)</span><input type="number" name="reel" min="1" max="600" inputmode="numeric" value="${+t.reel>0?t.reel:''}" placeholder="Combien de temps ça t'a vraiment pris"></label>`}
  ${isNew?'':`<label class="f"><span>Suite</span><select name="suite" id="fsuite"><option value="">— (rien de spécial)</option>${['reporté','partiellement fait','sauté'].map(s=>`<option ${s===t.suite?'selected':''}>${s}</option>`).join('')}</select></label>
  <div id="fsup" style="${aReprendre_(t.suite)?'':'display:none'}"><label class="f"><span>Nouvelle date</span><input type="date" name="nouvelle" value="${esc(t.nouvelle)}" class="${t.nouvelle?'':'vide'}" oninput="this.classList.toggle('vide',!this.value)"></label><label class="f"><span>Où reprendre</span><input name="ou" value="${esc(t.ou)}" placeholder="Ex. : reprendre à la question 6"></label></div>`}
  <div class="acts">${isNew||t.key?'':`<button type="button" class="btn" data-act="tdel" data-id="${t.id}">Supprimer</button>`}<button type="button" class="btn" data-act="no">Annuler</button><button class="btn go">Enregistrer</button></div></form>`);
@@ -750,8 +773,83 @@ function editT(t,isNew){
  f.onsubmit=e=>{e.preventDefault();
   if(isNew){S.taches.push({id:uid(),date:f.date.value,matiere:f.matiere.value,tache:f.tache.value.trim(),comment:f.comment.value.trim(),fait:false,suite:'',nouvelle:'',ou:'',key:'',duree:Math.max(5,+f.duree.value||durs().M)});S.taches.sort((a,b)=>ser(a.date)-ser(b.date))}
   else{const o=S.taches.find(x=>x.id===t.id);if(f.tache){o.tache=f.tache.value.trim();o.date=f.date.value;o.matiere=f.matiere.value}
-   o.comment=f.comment.value;o.duree=Math.max(5,+f.duree.value||dT(o));o.suite=f.suite.value;o.nouvelle=aReprendre_(o.suite)?f.nouvelle.value:'';o.ou=aReprendre_(o.suite)?f.ou.value:''}
+   o.comment=f.comment.value;o.duree=Math.max(5,+f.duree.value||dT(o));o.suite=f.suite.value;o.nouvelle=aReprendre_(o.suite)?f.nouvelle.value:'';o.ou=aReprendre_(o.suite)?f.ou.value:'';const re=Math.round(+f.reel.value||0);if(re>0)o.reel=re;else delete o.reel}
   S.dirty=true;save();close=null;hide();keep()}}
+
+/* ---------- glisser pour réordonner les chapitres ---------- */
+(()=>{let G=null;
+ const fin=ok=>{if(!G)return;const {row,list,i}=G;row.classList.remove('drag');row.style.transform='';
+  const ordre=[...list.querySelectorAll('.c')].map(e=>+e.dataset.j);G=null;
+  if(!ok||ordre.every((v,k)=>v===k)){keep();return}
+  const C=S.cours[i];C.chapitres=ordre.map(j=>C.chapitres[j]);S.dirty=true;save();keep();toast('Ordre des chapitres changé.')};
+ document.addEventListener('pointerdown',e=>{const g=e.target.closest('.chs .grip');if(!g)return;e.preventDefault();
+  const row=g.closest('.c'),list=row.parentElement;G={row,list,i:+list.dataset.i,y0:e.clientY,id:e.pointerId};
+  try{g.setPointerCapture(e.pointerId)}catch(x){}row.classList.add('drag')});
+ document.addEventListener('pointermove',e=>{if(!G||e.pointerId!==G.id)return;e.preventDefault();const {row,list}=G;
+  const others=[...list.querySelectorAll('.c')].filter(x=>x!==row);
+  let before=null;for(const o of others){const r=o.getBoundingClientRect();if(e.clientY<r.top+r.height/2){before=o;break}}
+  const old=row.getBoundingClientRect().top;
+  if(before!==row.nextElementSibling&&!(before===null&&row===list.lastElementChild))list.insertBefore(row,before);
+  const now=row.getBoundingClientRect().top;G.y0+=now-old;row.style.transform=`translateY(${e.clientY-G.y0}px)`},{passive:false});
+ document.addEventListener('pointerup',e=>{if(G&&e.pointerId===G.id)fin(true)});
+ document.addEventListener('pointercancel',e=>{if(G&&e.pointerId===G.id)fin(true)});
+ document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.chs .grip');if(!g||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();
+  const i=+g.closest('.chs').dataset.i,j=+g.closest('.c').dataset.j,k=j+(e.key==='ArrowUp'?-1:1),C=S.cours[i].chapitres;if(k<0||k>=C.length)return;
+  [C[j],C[k]]=[C[k],C[j]];S.dirty=true;save();keep();const n=document.querySelector(`.chs[data-i="${i}"] .c[data-j="${k}"] .grip`);n&&n.focus()});
+})();
+
+/* ---------- journée difficile ---------- */
+function occupation(T,exclure){const occ={};S.taches.forEach(o=>{if(exclure.includes(o))return;const d=ser(o.date);if(d==null||o.fait||o.suite==='sauté'||statut(o,T)==='pasfait')return;if(o.key&&d>=T&&!o.suite&&!o.nouvelle&&!o.ou&&!o.garde)return;const nv=ser(o.nouvelle);const x=(aReprendre_(o.suite)&&nv)?nv:d;if(x>=T)occ[x]=(occ[x]||0)+dT(o)});return occ}
+function jdure(){const T=TODAY();
+ const C=S.taches.filter(t=>!t.fait&&((ser(t.date)===T&&!t.suite)||(aReprendre_(t.suite)&&ser(t.nouvelle)===T)));
+ if(!C.length){toast('Rien à alléger aujourd\'hui.');return}
+ sheet(`<h3>Journée difficile</h3><p>Ça arrive à tout le monde. Garde une seule tâche (la plus importante, ou la plus facile !) : le reste part dans les prochains jours où il y a de la place, et les révisions suivent.</p><form id="jdf">${C.map((t,i)=>`<label class="jdopt"><input type="radio" name="k" value="${t.id}" ${i?'':'checked'}><span><b>${esc(t.tache)}</b><br><span class="mut">${esc(t.matiere||'')} · ${fmtD(dT(t))}</span></span></label>`).join('')}<label class="jdopt"><input type="radio" name="k" value=""><span><b>Aucune : aujourd'hui, je souffle</b></span></label><div class="acts"><button type="button" class="btn" data-act="no">Annuler</button><button class="btn go">Alléger ma journée</button></div></form>`);
+ $('#jdf').onsubmit=e=>{e.preventDefault();const k=new FormData(e.target).get('k');
+  S.jd=iso(T);const L=C.filter(t=>t.id!==k);const occ=occupation(T,L);
+  L.forEach(t=>{const d=premierJourLibre_(T+1,capOf,occ,(ser(S.fin)||T)+30,dT(t));if(!aReprendre_(t.suite))t.suite='reporté';t.nouvelle=iso(d);occ[d]=(occ[d]||0)+dT(t)});
+  const g=C.find(t=>t.id===k);if(g&&!g.suite)g.garde=true;
+  if(ser(S.debut)&&ser(S.fin))planifie(T);S.dirty=false;save();close=null;hide();day=T;keep();
+  toast((L.length?L.length+' tâche'+(L.length>1?'s replacées':' replacée')+'. ':'')+'Prends soin de toi 🌿 (↶ pour annuler)')}}
+
+/* ---------- minuteur ---------- */
+const CK='planificator3000:chrono';let chrono=null;try{chrono=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
+const chrEl=()=>chrono?chrono.acc+(chrono.t0?Date.now()-chrono.t0:0):0;
+function chrSave(){try{chrono?localStorage.setItem(CK,JSON.stringify(chrono)):localStorage.removeItem(CK)}catch(e){}}
+const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(r).padStart(2,'0')};
+function chrTxt(){const r=chrono.dur*1000-chrEl();return r>=0?mmss(r):'+'+mmss(-r)}
+function chrStart(t){chrono={id:t.id,dur:dT(t)*60,acc:0,t0:Date.now(),sonne:false};chrSave();son('start');chrOpen();keep()}
+function chrStop(){chrono=null;chrSave();if($('#chrw'))hide()}
+function chrOpen(){if(!chrono)return;const t=S.taches.find(x=>x.id===chrono.id);if(!t){chrStop();return}
+ sheet(`<div id="chrw"><p style="margin:0">${t.matiere?`<span class="chip" style="${mcol(t.matiere)};background:var(--mc);color:#fff">${esc(t.matiere)}</span>`:''}</p><h3 style="margin:4px 0 0">${esc(t.tache)}</h3>
+ <div class="chr"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="arc" id="chra" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><b id="chrt">${chrTxt()}</b></div>
+ <p class="mut" id="chrm" style="text-align:center;margin:0 0 8px">${chrono.t0?'Prévu : '+fmtD(chrono.dur/60):'En pause'}</p>
+ ${t.comment?`<p style="margin:0 0 10px">${esc(t.comment)}</p>`:''}${t.ou?`<p style="margin:0 0 10px">↪ ${esc(t.ou)}</p>`:''}
+ <div class="acts"><button class="btn" data-act="chrP">${chrono.t0?'⏸ Pause':'▶ Reprendre'}</button><button class="btn go" data-act="chrF">✓ J'ai fini</button></div>
+ <div class="acts"><button class="btn sm" data-act="chr5">+5 min</button><button class="btn sm" data-act="chrX">Arrêter</button><button class="btn sm" data-act="no">Réduire</button></div></div>`);chrTick()}
+function chrTick(){if(!chrono)return;const el=chrEl(),tot=chrono.dur*1000,r=tot-el;
+ const a=$('#chra'),tx=$('#chrt'),mi=$('#chrmini');
+ if(a)a.style.strokeDashoffset=String(326.7*Math.min(1,el/tot));
+ if(tx){tx.textContent=chrTxt();tx.classList.toggle('over',r<0)}if(mi)mi.textContent=chrTxt();
+ if(r<=0&&!chrono.sonne&&chrono.t0){chrono.sonne=true;chrSave();son('fin');try{navigator.vibrate&&navigator.vibrate([200,100,200,100,300])}catch(e){}
+  const m=$('#chrm');if(m)m.textContent='Temps prévu écoulé ! Tu as fini, ou tu continues ?'}}
+setInterval(chrTick,1000);
+function chrFin(){if(!chrono)return;const t=S.taches.find(x=>x.id===chrono.id);const min=Math.max(1,Math.round(chrEl()/60000));
+ chrStop();if(!t)return;t.fait=true;t.faitLe=iso(TODAY());t.reel=min;save();keep();
+ bravo('Ça t\'a pris '+fmtD(min)+' (prévu '+fmtD(dT(t))+').')}
+
+/* ---------- récompense ---------- */
+let AC=null;
+function son(k){if(!sons)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+ const N={coche:[[784,0,.09],[1175,.09,.16]],start:[[660,0,.1]],fin:[[880,0,.18],[1109,.22,.18],[1319,.44,.35],[880,.9,.18],[1109,1.12,.18],[1319,1.34,.45]]}[k]||[];
+ N.forEach(([f,d,l])=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+d;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+l+.02)})}catch(e){}}
+function confettis(n){if(calme||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.id='cf';
+ const col=['#e8358a','#ffd400','#3c1f6a','#3fa86a','#3f7fd0','#ff8a3d'];
+ for(let i=0;i<n;i++){const e=document.createElement('i');e.style.left=(Math.random()*100)+'vw';e.style.background=col[i%col.length];e.style.setProperty('--dx',(Math.random()*120-60)+'px');e.style.setProperty('--r',(Math.random()*900-450)+'deg');e.style.animationDelay=(Math.random()*.25)+'s';c.appendChild(e)}
+ document.body.appendChild(c);setTimeout(()=>c.remove(),1900)}
+function bravo(extra){const T=TODAY(),du=S.taches.filter(t=>ser(t.date)===T&&t.suite!=='sauté'&&!(t.suite==='reporté'&&!t.fait));
+ const fini=du.length&&du.every(t=>t.fait);son('coche');
+ if(fini){confettis(90);toast((extra?extra+' ':'')+'Journée terminée ! 🎉')}
+ else{confettis(36);const M=['Bravo ! ✨','Et une de plus ! 💪','Bien joué !','Ça avance ! 🌱','Yes ! 🎉','Trop bien ! ⭐'];toast((extra?extra+' ':'')+M[Math.floor(Math.random()*M.length)])}}
 
 /* ---------- exemple ---------- */
 function exemple(){
@@ -789,7 +887,9 @@ document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.datase
 document.addEventListener('change',e=>{const el=e.target;
  if(el.dataset.wc!==undefined){const c=S.cours[+el.dataset.wc],n=Math.max(0,Math.min(60,Math.floor(+el.value||0)));while(c.chapitres.length<n)c.chapitres.push('Chapitre '+(c.chapitres.length+1));c.chapitres.length=n;save();return}
  if(el.dataset.f!==undefined){setF(el.dataset.f,el.value);save();if(/^c\.\d+\.ch\.\d+$/.test(el.dataset.f)&&el.value.trim()==='')keep();return}
- if(el.dataset.act==='fait'){const t=S.taches.find(x=>x.id===el.dataset.id);t.fait=el.checked;save();keep();if(el.checked)toast('Bravo ! ✨');return}
+ if(el.dataset.act==='fait'){const t=S.taches.find(x=>x.id===el.dataset.id);t.fait=el.checked;if(el.checked)t.faitLe=iso(TODAY());else delete t.faitLe;if(el.checked&&chrono&&chrono.id===t.id)chrStop(true);save();keep();if(el.checked)bravo();return}
+ if(el.dataset.act==='calme'){calme=el.checked;try{localStorage.setItem('planificator3000:calme',calme?'1':'0')}catch(x){}applyTheme();keep();return}
+ if(el.dataset.act==='sons'){sons=el.checked;try{localStorage.setItem('planificator3000:sons',sons?'1':'0')}catch(x){}if(sons)son('coche');return}
  if(el.dataset.act==='nok'){const n=S.notes.find(x=>x.id===el.dataset.id);n.ok=el.checked;save();keep()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='nform')return;e.preventDefault();const f=e.target;
  S.notes.push({id:uid(),matiere:f.m.value,notion:f.n.value.trim(),precision:f.p.value.trim(),date:iso(TODAY()),ok:false});save();keep()});
@@ -801,12 +901,6 @@ document.addEventListener('click',e=>{
  const R=()=>{save();keep()};
  switch(a){
   case'gen':generer();break;
-  case'gcon':gConnecter();break;
-  case'donx':donCache();break;
-  case'donnever':D.jamais=true;dSave();donCache();toast('C\'est noté, la bulle ne reviendra plus. Le lien reste dans l\'aide.');break;
-  case'cplien':(navigator.clipboard?navigator.clipboard.writeText(URLAPP):Promise.reject()).then(()=>toast('Lien copié : colle-le dans Safari ou Chrome.'),()=>toast('Copie ce lien : '+URLAPP));break;
-  case'gsync':gSync(true);break;
-  case'gdeco':gDeco();break;
   case'undo':annuler();break;
   case'yes':{const c=close;close=null;hide();c&&c(true);break}
   case'no':hide();break;
@@ -816,6 +910,14 @@ document.addEventListener('click',e=>{
   case'pmat':pmat=b.dataset.k;render();break;
   case'wprev':wk-=7;render();break;case'wnext':wk+=7;render();break;case'wtoday':wk=lundiVu();render();break;
   case'tgl':ouvert=!ouvert;keep();break;
+  case'jd':jdure();break;
+  case'chr':{const t=S.taches.find(x=>x.id===b.dataset.id);if(chrono&&chrono.id!==t.id){ask('Changer de tâche ?','Un minuteur tourne déjà sur une autre tâche. Il sera arrêté.','Changer').then(ok=>{if(ok){chrStop(false);chrStart(t)}})}else if(chrono)chrOpen();else chrStart(t);break}
+  case'chrO':chrOpen();break;
+  case'chrP':if(chrono){if(chrono.t0){chrono.acc+=Date.now()-chrono.t0;chrono.t0=null}else chrono.t0=Date.now();chrSave();chrOpen()}break;
+  case'chrF':chrFin();break;
+  case'chr5':if(chrono){chrono.dur+=300;chrono.sonne=false;chrSave();chrOpen()}break;
+  case'chrX':ask('Arrêter le minuteur ?','La tâche n\'est pas cochée. Tu pourras relancer le minuteur quand tu veux.','Arrêter').then(ok=>{if(ok){chrStop(false);keep()}});break;
+  case'adj':{const k=b.dataset.k,v=+b.dataset.v;S.dur=S.dur||{};S.dur[k]=v;S.dirty=true;R();toast('Durée ajustée à '+fmtD(v)+'. Touche « Générer » pour recalculer ton planning.');break}
   case'wstart':wstep=0;if(!S.debut)S.debut=iso(TODAY());if(!S.cours.length)S.cours.push({nom:'',partiel:'',devoir:'',chapitres:[]});go('wiz');break;
   case'ex2':exemple();day=TODAY();go('jour');toast('Exemple chargé. Réglages › Repartir de zéro pour créer le tien.');break;
   case'wprev2':wstep=Math.max(0,wstep-1);go('wiz');break;
@@ -825,15 +927,14 @@ document.addEventListener('click',e=>{
    if(wstep===2&&!S.cours.some(c=>c.nom&&c.chapitres.length))m='Ajoute au moins un cours avec ses chapitres.';
    if(m){toast(m);break}wstep++;go('wiz');break}
   case'wfin':generer(true);break;
-  case'skipall':ask('Tout sauter ?','Les tâches en retard passent en « sauté » : elles ne sont pas replacées et ne comptent plus comme un retard.','Tout sauter').then(ok=>{if(!ok)return;const T=TODAY();S.taches.filter(t=>statut(t,T)==='pasfait').forEach(t=>t.suite='sauté');R();toast('C\'est fait. On repart de là !')});break;
-  case'replace':ask('Tout replacer ?','Les tâches en retard sont reportées dans les prochains jours où il reste de la place, les plus anciennes d\'abord, puis le planning est recalculé autour.','Replacer').then(ok=>{if(!ok)return;const T=TODAY(),occ={};
+  case'skipall':ask('Tout sauter ?','Les tâches à replacer passent en « sauté » : tu les laisses de côté, sans culpabiliser.','Tout sauter').then(ok=>{if(!ok)return;const T=TODAY();S.taches.filter(t=>statut(t,T)==='pasfait').forEach(t=>t.suite='sauté');R();toast('C\'est fait. On repart de là !')});break;
+  case'replace':ask('Tout replacer ?','Les tâches à replacer sont reportées dans les prochains jours où il reste de la place, les plus anciennes d\'abord, puis le planning est recalculé autour.','Replacer').then(ok=>{if(!ok)return;const T=TODAY(),occ={};
    S.taches.forEach(o=>{const d=ser(o.date);if(d==null||o.fait||o.suite==='sauté'||statut(o,T)==='pasfait')return;if(o.key&&d>=T&&!o.suite&&!o.nouvelle&&!o.ou)return;const nv=ser(o.nouvelle);const x=(aReprendre_(o.suite)&&nv)?nv:d;if(x>=T)occ[x]=(occ[x]||0)+dT(o)});
    const L=S.taches.filter(t=>statut(t,T)==='pasfait').sort((a,b)=>ser(a.date)-ser(b.date));
    L.forEach(t=>{const d=premierJourLibre_(T,capOf,occ,(ser(S.fin)||T)+30,dT(t));t.suite='reporté';t.nouvelle=iso(d);occ[d]=(occ[d]||0)+dT(t)});
    if(ser(S.debut)&&ser(S.fin))planifie(T);S.dirty=false;R();toast(L.length+' tâche(s) replacée(s). Les révisions ont suivi.')});break;
   case'install':if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;keep()})}break;
   case'maj':{const w=window._swWaiting;if(w)w.postMessage({type:'skip'});break}
-  case'pal':pal=b.dataset.k;try{localStorage.setItem('planificator3000:pal',pal)}catch(x){}applyPal();keep();break;
   case'theme':theme=b.dataset.k;try{localStorage.setItem('planificator3000:theme',theme)}catch(x){}applyTheme();keep();break;
   case'edit':editT(S.taches.find(x=>x.id===b.dataset.id),false);break;
   case'add':editT(null,true);break;
@@ -857,106 +958,14 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on'))hide()});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')hide()});
 
-
-/* ---------- navigateur intégré (Instagram, Facebook, TikTok…) ---------- */
-const UA=navigator.userAgent||'';
-const INAPP=/Instagram|FBAN|FBAV|FB_IAB|Messenger|TikTok|musical_ly|Snapchat|LinkedInApp|Pinterest|Line\//i.test(UA);
-const ANDR=/Android/i.test(UA);
-const URLAPP='https://minicabou.github.io/panificator-3000/';
-const inappCarte=()=>!INAPP?'':`<div class="card" style="background:var(--ye);color:var(--yi)"><b>Ouvre le planner dans ton navigateur</b><p style="margin:6px 0 0">Tu es dans le navigateur d'Instagram (ou d'une autre appli). Ici, ton planning n'est pas celui de ton téléphone, la connexion Google est bloquée, et l'appli ne peut pas s'installer.</p>${ANDR?`<div class="acts"><a class="btn go" style="text-decoration:none;display:inline-flex;align-items:center" href="intent://minicabou.github.io/panificator-3000/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(URLAPP)};end">Ouvrir dans Chrome</a></div><p style="margin:8px 0 0;font-size:14px">Si rien ne se passe : touche ⋮ en haut à droite, puis « Ouvrir dans le navigateur ».</p>`:`<p style="margin:8px 0 0">Touche <b>⋯</b> en haut à droite, puis <b>« Ouvrir dans le navigateur externe »</b> (ou « Ouvrir dans Safari »).</p>`}<div class="acts"><button class="btn sm" data-act="cplien" style="background:#fff;color:#21133b">Copier le lien</button></div></div>`;
-
-/* ---------- sauvegarde Google Drive ---------- */
-/* Colle ici l'« ID client » de ton projet Google Cloud (il finit par .apps.googleusercontent.com). Vide = option cachée. */
-const GCLIENT='86693779019-h0c31e142uj6ckl47mum1ugbp64ohsau.apps.googleusercontent.com';
-const GSCOPE='https://www.googleapis.com/auth/drive.appdata',GFILE='planificator3000.json',GK='planificator3000:google';
-const G={on:false,tok:null,exp:0,id:null,busy:false,t:null,etat:'',last:null,lib:null,client:null};
-try{const g=JSON.parse(localStorage.getItem(GK)||'null');if(g&&g.on){G.on=true;G.id=g.id||null;G.last=g.last||null}}catch(e){}
-const gSaveCfg=()=>{try{localStorage.setItem(GK,JSON.stringify({on:G.on,id:G.id,last:G.last}))}catch(e){}};
-const majLoc=()=>{try{return +localStorage.getItem(K+':maj')||0}catch(e){return 0}};
-const gOk=()=>G.tok&&Date.now()<G.exp-60000;
-const hm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-function gLib(){if(G.lib)return G.lib;G.lib=new Promise((ok,ko)=>{if(window.google&&google.accounts)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>ok();s.onerror=()=>{G.lib=null;ko(new Error('lib'))};document.head.appendChild(s)});return G.lib}
-function gToken(consent){return gLib().then(()=>new Promise((ok,ko)=>{
- if(!G.client)G.client=google.accounts.oauth2.initTokenClient({client_id:GCLIENT,scope:GSCOPE,callback:()=>{}});
- G.client.callback=r=>{if(r&&r.access_token){G.tok=r.access_token;G.exp=Date.now()+((+r.expires_in||3600)*1000);ok()}else ko(new Error((r&&r.error)||'refus'))};
- G.client.error_callback=e=>ko(new Error((e&&e.type)||'popup'));
- G.client.requestAccessToken({prompt:consent?'consent':''})}))}
-async function gApi(url,opt){opt=opt||{};opt.headers=Object.assign({Authorization:'Bearer '+G.tok},opt.headers||{});const r=await fetch(url,opt);if(r.status===401){G.tok=null;throw new Error('jeton')}if(!r.ok)throw new Error('http '+r.status);return r}
-async function gTrouve(){const q=encodeURIComponent("name='"+GFILE+"'");const r=await gApi('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+q+'&fields=files(id)');const j=await r.json();G.id=j.files&&j.files[0]?j.files[0].id:null;return G.id}
-async function gLire(){if(!G.id&&!(await gTrouve()))return null;try{const r=await gApi('https://www.googleapis.com/drive/v3/files/'+G.id+'?alt=media');return await r.json()}catch(e){if(/404/.test(e.message)){G.id=null;return null}throw e}}
-async function gEcrire(){const corps=JSON.stringify({maj:majLoc(),S:JSON.parse(localStorage.getItem(K)||'null')});
- if(G.id){await gApi('https://www.googleapis.com/upload/drive/v3/files/'+G.id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:corps});return}
- const b='p3000'+Date.now(),meta=JSON.stringify({name:GFILE,parents:['appDataFolder']});
- const r=await gApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:'--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+meta+'\r\n--'+b+'\r\nContent-Type: application/json\r\n\r\n'+corps+'\r\n--'+b+'--'});
- G.id=(await r.json()).id}
-function gPrendre(d){S=Object.assign(vierge(),d.S);S.dur=Object.assign({},DUR0,S.dur||{});const j=JSON.stringify(S);hist=[];prevJ=j;persist(j,true);try{localStorage.setItem(K+':maj',String(d.maj||Date.now()))}catch(e){}majUndo()}
-function gEtat(m){G.etat=m;const e=$('#gstat');if(e)e.textContent=m;const b=$('#gbar');if(b)b.hidden=!(G.on&&!gOk())}
-async function gSync(geste){
- if(!GCLIENT||!G.on||G.busy)return;
- if(!navigator.onLine){gEtat('Hors connexion : ce sera synchronisé plus tard.');return}
- G.busy=true;
- try{
-  if(!gOk()){if(!geste){gEtat('Touche « Synchroniser » pour reprendre la sauvegarde.');return}gEtat('Connexion à Google…');await gToken(false)}
-  gEtat('Synchronisation…');
-  const d=await gLire(),loc=majLoc(),rm=d&&d.S?(d.maj||0):0;
-  let ici=null;try{ici=localStorage.getItem(K)}catch(e){}
-  const pareil=d&&d.S&&JSON.stringify(d.S)===ici;
-  const vide=!S.taches.length&&!S.cours.some(c=>c.nom);
-  const videD=!d||!d.S||(!(d.S.taches||[]).length&&!(d.S.cours||[]).some(c=>c&&c.nom));
-  if(pareil){G.last=Math.max(rm,loc);gSaveCfg()}
-  else if(videD){await gEcrire();G.last=majLoc();gSaveCfg()}
-  else if(vide){gPrendre(d);G.last=rm||Date.now();gSaveCfg();keep();toast('Planning récupéré depuis Google Drive.')}
-  else{
-   const touche=!G.last||loc>G.last, change=!G.last||rm>G.last;
-   let prendre;
-   if(touche&&change)prendre=await ask('Deux versions de ton planning','Ton planning n\'est pas le même sur cet appareil et sur ton Google Drive.<br><br>Version de Google Drive : modifiée le '+esc(new Date(rm).toLocaleString('fr-FR'))+'<br>Version de cet appareil : modifiée le '+esc(new Date(loc).toLocaleString('fr-FR'))+'<br><br>Laquelle garder ? L\'autre sera remplacée.','Garder celle de Google Drive');
-   else prendre=!touche;
-   if(prendre){gPrendre(d);G.last=rm||Date.now();gSaveCfg();keep();toast('Planning mis à jour depuis Google Drive.')}
-   else{await gEcrire();G.last=majLoc();gSaveCfg()}
-  }
-  gEtat('Sauvegardé sur Google Drive à '+hm(Date.now())+'.');
- }catch(e){
-  if(/jeton/.test(e.message)){gEtat('Connexion expirée : touche « Synchroniser ».')}
-  else if(/popup|refus|access_denied/.test(e.message)){gEtat('Connexion à Google annulée.')}
-  else gEtat('La synchronisation n\'a pas marché. Réessaie plus tard.');
- }finally{G.busy=false;const b=$('#gbar');if(b)b.hidden=!(G.on&&!gOk())}}
-function gPlan(){if(!GCLIENT||!G.on)return;clearTimeout(G.t);G.t=setTimeout(()=>{if(gOk())gSync(false);else gEtat('Modifications pas encore sauvegardées : touche « Synchroniser ».')},2500)}
-async function gConnecter(){
- if(!navigator.onLine){toast('Il faut être connecté à internet.');return}
- try{gEtat('Connexion à Google…');await gToken(true);G.on=true;G.last=null;gSaveCfg();keep();gc('google-connecte','Connexion Google');await gSync(true);if(tab==='bienvenue'){if(S.taches.length||S.cours.some(c=>c.nom))go('jour');else{toast('Aucun planning trouvé sur ce compte Google : crée le tien !');keep()}}else keep()}
- catch(e){G.on=false;gSaveCfg();gEtat('');keep();toast(/lib/.test(e.message)?'Impossible de joindre Google. Vérifie ta connexion.':'Connexion à Google annulée.')}}
-function gDeco(){ask('Se déconnecter de Google ?','Ton planning reste sur cet appareil. La copie de Google Drive n\'est plus mise à jour, et tu pourras la retrouver en te reconnectant.','Se déconnecter').then(ok=>{if(!ok)return;
- try{if(G.tok&&window.google)google.accounts.oauth2.revoke(G.tok,()=>{})}catch(e){}
- G.on=false;G.tok=null;G.exp=0;G.last=null;gSaveCfg();gEtat('');keep();toast('Déconnectée de Google. Tes données restent ici.')})}
-addEventListener('online',()=>{if(G.on&&gOk())gSync(false)});
-setInterval(()=>{if(document.visibilityState==='visible'&&G.on&&gOk()&&!$('#ov').classList.contains('on'))gSync(false)},45000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&G.on&&gOk())gSync(false)});
-const gCarte=()=>!GCLIENT?'':INAPP?inappCarte():G.on?`<div class="card" style="background:var(--lav)"><b>☁️ Sauvegarde Google Drive activée</b><p class="mut" id="gstat" style="margin:6px 0 0">${esc(G.etat||(G.last?'Dernière synchronisation : '+new Date(G.last).toLocaleString('fr-FR')+'.':'Pas encore synchronisé.'))}</p><div class="acts"><button class="btn go" data-act="gsync">Synchroniser</button><button class="btn" data-act="gdeco">Se déconnecter</button></div></div>`
- :`<div class="card" style="background:var(--lav)"><b>☁️ Sauvegarde Google Drive</b><p class="mut" style="margin:6px 0 0">Connecte ton compte Google pour sauvegarder ton planning et le retrouver sur ton téléphone comme sur ton ordinateur. Le planner range son fichier dans un dossier caché de ton Drive et n'a pas accès à tes autres documents.</p><p class="mut" id="gstat" style="margin:6px 0 0">${esc(G.etat)}</p><div class="acts"><button class="btn go" data-act="gcon">Se connecter avec Google</button></div></div>`;
-const gBarre=()=>!GCLIENT||!G.on?'':`<div class="card" id="gbar" ${gOk()?'hidden':''} style="background:var(--lav);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>☁️ Synchronise avec Google Drive pour récupérer tes dernières modifications.</span><button class="btn go sm" data-act="gsync">Synchroniser</button></div>`;
-
-
-/* ---------- bulle de participation (rare et discrète) ---------- */
-const DK='planificator3000:don';
-let D={jours:[],der:0,pause:21,jamais:false};
-try{D=Object.assign(D,JSON.parse(localStorage.getItem(DK)||'{}'))}catch(e){}
-const dSave=()=>{try{localStorage.setItem(DK,JSON.stringify(D))}catch(e){}};
-(function(){const T=TODAY();if(!D.jours.includes(T)){D.jours.push(T);if(D.jours.length>60)D.jours=D.jours.slice(-60);dSave()}})();
-function donPeut(){const T=TODAY();return !D.jamais&&!INAPP&&D.jours.length>=5&&(!D.der||T-D.der>=D.pause)&&tab==='jour'&&S.taches.length>0&&!$('#ov').classList.contains('on')}
-function donMontre(){if(!donPeut())return;D.der=TODAY();D.pause=21;dSave();$('#don').hidden=false}
-function donCache(){$('#don').hidden=true}
-$('#don-go').addEventListener('click',()=>{D.der=TODAY();D.pause=120;dSave();donCache()});
-setTimeout(donMontre,6000);
-
 /* ---------- démarrage ---------- */
 S=load();
 if(!S){S=vierge();tab='bienvenue'}else{const v=vierge();if(!S.heures&&Array.isArray(S.par))S.heures=S.par.map(n=>+n||0);S=Object.assign(v,S);S.dur=Object.assign({},DUR0,S.dur||{})}
 prevJ=JSON.stringify(S);
 const h=location.hash.slice(1);if(V[h])tab=h;
 render();majUndo();
-if(GCLIENT&&G.on)gEtat(G.last?'Dernière synchronisation : '+new Date(G.last).toLocaleString('fr-FR')+'.':'Pas encore synchronisé.');
 /* ---------- appli installable : hors connexion et mises à jour ---------- */
-addEventListener('appinstalled',()=>gc('installee','App installée'));addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(tab==='aide')keep()});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(tab==='aide')keep()});
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&self===top){
  const montre=w=>{window._swWaiting=w;const b=$('#maj');if(b)b.hidden=false};
  navigator.serviceWorker.register('sw.js').then(reg=>{
