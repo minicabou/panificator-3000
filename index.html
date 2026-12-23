@@ -93,6 +93,7 @@ nav button[aria-current=page]{color:var(--fu);font-weight:700}
 .chr{display:grid;place-items:center;margin:8px auto 4px;position:relative;width:min(240px,70vw);aspect-ratio:1}
 .chr svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .chr circle{fill:none;stroke-width:12}.chr .trk{stroke:var(--lav)}.chr .arc{stroke:var(--fu);stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.chrb{cursor:pointer}.chrh{position:absolute;bottom:26%;font-size:13px;font-weight:600;color:var(--mut)}
 .chr b{font-size:44px;font-variant-numeric:tabular-nums;position:relative}.chr b.over{color:var(--fu)}
 .jdopt{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer}.jdopt input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--fu)}
 .sw{display:flex;gap:12px;align-items:center;font-weight:600;margin:10px 0 2px;cursor:pointer}
@@ -477,7 +478,7 @@ const fs=n=>fd(n,{weekday:'short',day:'numeric',month:'short'});
 const uid=()=>Math.random().toString(36).slice(2,10);
 const JOURS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 
-const APP_V='1.3.0';let installEvt=null;
+const APP_V='1.3.1';let installEvt=null;
 let theme='auto';try{theme=localStorage.getItem('planificator3000:theme')||'auto'}catch(e){}
 let pal='pop';try{pal=localStorage.getItem('planificator3000:pal')||'pop'}catch(e){}
 let sons=true;try{sons=localStorage.getItem('planificator3000:sons')!=='0'}catch(e){}
@@ -871,8 +872,9 @@ function chrOpen(){if(!chrono)return;const t=S.taches.find(x=>x.id===chrono.id);
  const po=isPomo();
  sheet(`<div id="chrw"><div class="tabs" role="group" aria-label="Type de minuteur" style="margin:0 0 10px">${[['duree','⏱ Durée prévue'],['pomo','🍅 Pomodoro']].map(([k,l])=>`<button data-act="chrM" data-k="${k}" aria-pressed="${(po?'pomo':'duree')===k}">${l}</button>`).join('')}</div>
  <p style="margin:0">${t.matiere?`<span class="chip">${esc(t.matiere)}</span>`:''}</p><h3 style="margin:4px 0 0">${esc(t.tache)}</h3>
- <div class="chr"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="arc" id="chra" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><b id="chrt">${chrTxt()}</b></div>
+ <div class="chr${po?' chrb':''}" ${po?'data-act="chrE" role="button" tabindex="0" aria-label="Changer les durées du pomodoro"':''}><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="arc" id="chra" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><b id="chrt">${chrTxt()}</b>${po?'<small class="chrh">✎ durées</small>':''}</div>
  <p class="mut" id="chrm" style="text-align:center;margin:0 0 8px">${chrMsg()}</p>
+ ${po?`<div id="chre" hidden class="card" style="margin:0 0 10px"><div class="g2" style="grid-template-columns:1fr 1fr 1fr">${[['t','Travail',5,90],['p','Pause',1,30],['l','Pause longue',1,60]].map(([k,l,a,b])=>`<label class="f"><span>${l}</span><input type="number" class="pomoin" data-k="${k}" min="${a}" max="${b}" inputmode="numeric" value="${pomoR()[k]}"></label>`).join('')}</div><p class="mut" style="margin:4px 0 0;font-size:13px">En minutes. Le minuteur en cours suit tout de suite tes nouvelles durées.</p></div>`:''}
  ${t.comment?`<p style="margin:0 0 10px">${esc(t.comment)}</p>`:''}${t.ou?`<p style="margin:0 0 10px">↪ ${esc(t.ou)}</p>`:''}
  <div class="acts"><button class="btn" data-act="chrP">${chrono.t0?'⏸ Pause':'▶ Reprendre'}</button><button class="btn go" data-act="chrF">✓ J'ai fini</button></div>
  <div class="acts">${po?'':'<button class="btn sm" data-act="chr5">+5 min</button>'}<button class="btn sm" data-act="chrX">Arrêter</button><button class="btn sm" data-act="no">Réduire</button></div></div>`);chrTick()}
@@ -947,6 +949,7 @@ document.addEventListener('change',e=>{const el=e.target;
  if(el.dataset.wc!==undefined){const c=S.cours[+el.dataset.wc],n=Math.max(0,Math.min(60,Math.floor(+el.value||0)));while(c.chapitres.length<n)c.chapitres.push('Chapitre '+(c.chapitres.length+1));c.chapitres.length=n;if(c.niv&&c.niv.length>n)c.niv.length=n;save();return}
  if(el.dataset.f!==undefined){setF(el.dataset.f,el.value);save();if(/^c\.\d+\.ch\.\d+$/.test(el.dataset.f)&&el.value.trim()==='')keep();return}
  if(el.dataset.act==='fait'){const t=S.taches.find(x=>x.id===el.dataset.id);t.fait=el.checked;if(el.checked)t.faitLe=iso(TODAY());else delete t.faitLe;if(el.checked&&chrono&&chrono.id===t.id)chrStop(true);save();keep();if(el.checked)bravo();return}
+ if(el.classList.contains('pomoin')){const k=el.dataset.k,lim={t:[5,90],p:[1,30],l:[1,60]}[k];const v=Math.max(lim[0],Math.min(lim[1],Math.round(+el.value||POMO0[k])));el.value=v;S.pomo=Object.assign({},pomoR(),{[k]:v});save();if(chrono){chrono.ph=null;chrSave();chrTick()}return}
  if(el.dataset.act==='sons'){sons=el.checked;try{localStorage.setItem('planificator3000:sons',sons?'1':'0')}catch(x){}if(sons)son('coche');return}
  if(el.dataset.act==='nok'){const n=S.notes.find(x=>x.id===el.dataset.id);n.ok=el.checked;save();keep()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='nform')return;e.preventDefault();const f=e.target;
@@ -974,6 +977,7 @@ document.addEventListener('click',e=>{
   case'exgo':exgo(b.dataset.a,b.dataset.b);break;
   case'chr':{const t=S.taches.find(x=>x.id===b.dataset.id);if(chrono&&chrono.id!==t.id){ask('Changer de tâche ?','Un minuteur tourne déjà sur une autre tâche. Il sera arrêté.','Changer').then(ok=>{if(ok){chrStop(false);chrStart(t)}})}else if(chrono)chrOpen();else chrStart(t);break}
   case'chrO':chrOpen();break;
+  case'chrE':{const e=$('#chre');if(e){e.hidden=!e.hidden;if(!e.hidden){const i=e.querySelector('input');i&&i.focus()}}break}
   case'chrM':if(chrono){const k=b.dataset.k;if(chrono.mode!==k){chrono.mode=k;chrono.acc=0;chrono.t0=chrono.t0?Date.now():null;chrono.sonne=false;chrono.ph=null;chrSave()}S.minuteur=k;save();chrOpen()}break;
   case'mmode':S.minuteur=b.dataset.k;save();keep();break;
   case'chrP':if(chrono){if(chrono.t0){chrono.acc+=Date.now()-chrono.t0;chrono.t0=null}else chrono.t0=Date.now();chrSave();chrOpen()}break;
