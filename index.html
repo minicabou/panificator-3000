@@ -15,7 +15,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Ton planning de révisions, calculé pour toi selon la courbe de l'oubli.">
 <style>
-:root{color-scheme:light dark;--vi:#3c1f6a;--fu:#e8358a;--ye:#ffd400;--bg:light-dark(#f6f1ff,#150b27);--card:light-dark(#fff,#221540);--ink:light-dark(#21133b,#f5f0ff);--mut:light-dark(#6b5b85,#b6a6d8);--line:light-dark(#e4daf6,#36255f);--fill:light-dark(#fff3bf,#463a10);--ok:light-dark(#d4edd4,#1c4630);--ko:light-dark(#f6cfcf,#552033);--pa:light-dark(#d2e3f5,#1d3466);--or:light-dark(#fbe2cb,#553317);--gr:light-dark(#ececec,rgba(255,255,255,.06));--lav:light-dark(#efe7ff,#2f1f57);--hd:light-dark(#3c1f6a,#241045);--nav:light-dark(#fff,#1b0f33);--inp:light-dark(#fff,#1b0f33)}
+:root{color-scheme:light dark;--vi:#3c1f6a;--fu:#e8358a;--ye:#ffd400;--bg:light-dark(#f6f1ff,#150b27);--card:light-dark(#fff,#221540);--ink:light-dark(#21133b,#f5f0ff);--mut:light-dark(#6b5b85,#b6a6d8);--line:light-dark(#e4daf6,#36255f);--fill:light-dark(#fff3bf,#463a10);--ok:light-dark(#d4edd4,#1c4630);--ko:light-dark(#f6cfcf,#552033);--pa:light-dark(#d2e3f5,#1d3466);--or:light-dark(#fbe2cb,#553317);--gr:light-dark(#ececec,rgba(255,255,255,.06));--lav:light-dark(#efe7ff,#2f1f57);--hd:light-dark(#3c1f6a,#241045);--fud:#9c1f5c;--yeink:#21133b;--sec2:#cdb8ff;--soft:#e6dcff;--nav:light-dark(#fff,#1b0f33);--inp:light-dark(#fff,#1b0f33)}
+:root[data-pal=royal]{--vi:#3b46a0;--fu:#d9597e;--ye:#ffc8d6;--bg:light-dark(#f5f6fa,#090b1a);--card:light-dark(#fff,#121530);--ink:light-dark(#1b1f48,#f3f4f9);--mut:light-dark(#50557e,#b5b9db);--line:light-dark(#e2e3f1,#1e2350);--lav:light-dark(#ebecf6,#191d43);--hd:light-dark(#3b46a0,#181c40);--nav:light-dark(#fff,#0d0f23);--inp:light-dark(#fff,#0d0f23);--fud:#8d3a52;--yeink:#1b1f48;--sec2:#babede;--soft:#e2e3f1}
+:root[data-pal=moutarde]{--vi:#8e2f45;--fu:#b8691f;--ye:#f2d16b;--bg:light-dark(#f9f5f6,#17080b);--card:light-dark(#fff,#2b0e15);--ink:light-dark(#40151f,#f8f3f4);--mut:light-dark(#754b55,#d4b0b8);--line:light-dark(#eee0e3,#471822);--lav:light-dark(#f4eaec,#3c141d);--hd:light-dark(#8e2f45,#39131c);--nav:light-dark(#fff,#1f0a0f);--inp:light-dark(#fff,#1f0a0f);--fud:#784414;--yeink:#40151f;--sec2:#d7b6be;--soft:#eee0e3}
+:root[data-pal=jungle]{--vi:#1c5246;--fu:#c9677b;--ye:#f6dcdc;--bg:light-dark(#f4f6f6,#040d0b);--card:light-dark(#fff,#081915);--ink:light-dark(#0d251f,#f1f5f4);--mut:light-dark(#435a55,#a9bdb9);--line:light-dark(#dde5e3,#0e2923);--lav:light-dark(#e8eeec,#0c221d);--hd:light-dark(#1c5246,#0b211c);--nav:light-dark(#fff,#06120f);--inp:light-dark(#fff,#06120f);--fud:#834350;--yeink:#0d251f;--sec2:#b0c2be;--soft:#dde5e3}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -24,8 +27,8 @@ h1,h2,h3{line-height:1.1;margin:0}
 .card{background:var(--card);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 1px 0 var(--line)}
 .mut{color:var(--mut);font-size:14px}
 .btn{border:0;border-radius:14px;min-height:44px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--lav);color:var(--ink)}
-.btn.go{background:var(--fu);color:#fff;box-shadow:0 4px 0 #9c1f5c}.btn.go:active{transform:translateY(3px);box-shadow:0 1px 0 #9c1f5c}
-.btn.ye{background:var(--ye);color:#21133b}
+.btn.go{background:var(--fu);color:#fff;box-shadow:0 4px 0 var(--fud)}.btn.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--fud)}
+.btn.ye{background:var(--ye);color:var(--yeink)}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
 :focus-visible{outline:3px solid var(--fu);outline-offset:2px}
 input,select,textarea{font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--inp);width:100%;min-height:44px}
@@ -38,7 +41,7 @@ input,select,textarea{font-size:16px;border:1.5px solid var(--line);border-radiu
 header{background:var(--hd);border-bottom:3px solid var(--fu);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 18px;border-radius:0 0 26px 26px}
 header .row{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto}
 .logo{font-weight:800;font-size:clamp(17px,5vw,28px);line-height:1.1;letter-spacing:.5px;color:var(--ye);text-shadow:2px 2px 0 var(--fu)}
-.logo small{display:block;font-size:12px;color:#d9ccf5;text-shadow:none;font-weight:500;letter-spacing:0}
+.logo small{display:block;font-size:12px;color:var(--soft);text-shadow:none;font-weight:500;letter-spacing:0}
 main{max-width:760px;margin:0 auto;padding:16px 14px}
 </style>
 <header><div class="row"><div class="logo">PLANIFICATOR 3000<small id="hdate">Ton planning de révisions</small></div><div style="display:flex;gap:6px;flex:none"><button class="btn sm" id="undoB" hidden data-act="undo" aria-label="Annuler la dernière action" title="Annuler" style="background:#ffffff22;color:#fff;width:40px;padding:0;font-size:20px">↶</button><button class="btn sm" data-tab="aide" aria-label="Commencer ici" style="background:#ffffff22;color:#fff;width:40px;padding:0;font-size:18px">?</button><button class="btn ye sm" data-act="gen" style="padding:6px 10px">Générer</button></div></div></header>
@@ -70,11 +73,11 @@ nav button[aria-current=page]{color:var(--fu);font-weight:700}
 </style>
 <div id="ov"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
-<div id="maj" hidden style="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:30;background:var(--ye);color:#21133b;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px #0005"><b>Nouvelle version disponible !</b><button class="btn go sm" data-act="maj">Mettre à jour</button></div>
+<div id="maj" hidden style="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:30;background:var(--ye);color:var(--yeink);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px #0005"><b>Nouvelle version disponible !</b><button class="btn go sm" data-act="maj">Mettre à jour</button></div>
 
 <style>
 .sec{font-size:20px;font-weight:800;margin:22px 0 10px;color:var(--vi)}
-:root:not([data-theme=light]) .sec{color:light-dark(var(--vi),#cdb8ff)}
+:root:not([data-theme=light]) .sec{color:light-dark(var(--vi),var(--sec2))}
 .dnav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .dnav h2{flex:1;font-size:22px;text-align:center}
 .dnav .btn{width:44px;padding:0}
@@ -86,9 +89,6 @@ nav button[aria-current=page]{color:var(--fu);font-weight:700}
 .chk:checked{background:var(--fu)}.chk:checked::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-2px)}
 .tb{flex:1}.tt{font-weight:700;line-height:1.3}
 .task{border-left-width:1.5px}
-html.calme body{font-size:18px}html.calme .task .tc,html.calme .cal{display:none}html.calme .tt{font-size:18px}
-html.calme .task,html.calme .prow{border-left:8px solid var(--mc,var(--line))}
-html.calme *,html.calme *::before,html.calme *::after{animation:none!important;transition:none!important}
 .go2{display:grid;place-content:center;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:0;background:var(--fu);color:#fff;font-size:16px;flex:none;cursor:pointer}
 .chr{display:grid;place-items:center;margin:8px auto 4px;position:relative;width:min(240px,70vw);aspect-ratio:1}
 .chr svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
@@ -99,6 +99,7 @@ html.calme *,html.calme *::before,html.calme *::after{animation:none!important;t
 #cf{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
 #cf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:cf 1.4s cubic-bezier(.2,.6,.4,1) forwards}
 @keyframes cf{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
+.pals{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pal{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.pal[aria-pressed=true]{border-color:var(--fu)}.pal span{display:flex}.pal i{width:18px;height:18px;border-radius:50%;margin-right:-5px;border:2px solid var(--card)}
 .chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--lav);margin:0 4px 4px 0}
 .tc{font-size:14px;color:var(--mut);margin-top:4px}
 .more{border:0;background:none;color:var(--mut);font-size:22px;line-height:1;width:44px;height:44px;flex:none;cursor:pointer;border-radius:12px}
@@ -149,6 +150,8 @@ html.calme *,html.calme *::before,html.calme *::after{animation:none!important;t
 .chs .c{display:flex;gap:6px;align-items:center}
 .chs .grip{flex:none;width:30px;height:44px;display:grid;place-content:center;font-size:20px;color:var(--mut);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:8px}
 .chs .grip:active{cursor:grabbing}.chs .c.drag{position:relative;z-index:5;opacity:.95;box-shadow:0 8px 20px #0003;border-radius:12px;background:var(--card)}
+.chs .c{flex-wrap:wrap}.chs .niv{order:5;flex:none;width:calc(100% - 64px);margin:-2px 0 4px 64px;min-height:0;height:38px;padding:4px 10px;font-size:14px}
+.chs .c input[type=text]{min-width:0;flex:1}
 .chs .n{font-size:13px;color:var(--mut);width:22px;flex:none;text-align:right}
 .off{display:flex;gap:6px;margin-top:6px}
 details.help{font-size:14px;color:var(--mut);margin-top:6px}
@@ -315,10 +318,18 @@ function planifier2_(input) {
     var base = 'C|' + c.matiere + '|' + c.chapitre + '|';
     var j0 = keptKeys[base + 'J0'];
     var d0 = j0 ? ((aReprendre_(j0.suite) && j0.nouvelle) ? Math.max(j0.date, j0.nouvelle) : j0.date) : null;
-    return { idx: i, matiere: c.matiere, chapitre: c.chapitre, base: base, disc: d0, pending: [], lastDay: d0 };
+    var niv = c.niveau || '';
+    var o = { idx: i, matiere: c.matiere, chapitre: c.chapitre, base: base, disc: d0, pending: [], lastDay: d0, niveau: niv };
+    // Chapitre déjà connu : pas de découverte, seulement des révisions espacées (sans les premières, les plus rapprochées)
+    if (d0 === null && niv === 'connu') {
+      var of = offsetsDe(c.matiere);
+      o.offs = of.length >= 3 ? of.slice(2) : of.slice(1);
+      o.disc = planStart; o.lastDay = planStart - 1; o.connu = true;
+    }
+    return o;
   });
   function queueRevisions(ch) {
-    offsetsDe(ch.matiere).forEach(function (ecart, k) {
+    (ch.offs || offsetsDe(ch.matiere)).forEach(function (ecart, k) {
       var key = ch.base + 'R' + (k + 1);
       if (keptKeys[key]) { ch.lastDay = Math.max(ch.lastDay, keptKeys[key].date); return; }
       var due = Math.max(ch.disc + ecart, planStart);
@@ -329,11 +340,17 @@ function planifier2_(input) {
 
   var order = input.matieres.map(function (m) { return m.name; });
   chapters.forEach(function (c) { if (order.indexOf(c.matiere) < 0) order.push(c.matiere); });
-  var byMat = order.map(function (m) { return chapters.filter(function (c) { return c.matiere === m && c.disc === null; }); });
+  // Les chapitres jamais vus passent toujours avant ceux déjà commencés
+  var rang = function (c) { return c.niveau === 'encours' ? 1 : 0; };
+  var byMat = order.map(function (m) {
+    return chapters.filter(function (c) { return c.matiere === m && c.disc === null; })
+      .sort(function (a, b) { return rang(a) - rang(b) || a.idx - b.idx; });
+  });
   function prochainChapitre(d, dejaVues) {
     var best = -1, score = -1;
+    for (var tier = 0; tier < 2 && best < 0; tier++)
     for (var passe = 0; passe < 2 && best < 0; passe++) byMat.forEach(function (list, i) {
-      if (!list.length || (passe === 0 && dejaVues[i])) return;
+      if (!list.length || rang(list[0]) !== tier || (passe === 0 && dejaVues[i])) return;
       var L = limDec(list[0].matiere);
       if (d > L) return;
       var s = list.length / (L - d + 1);
@@ -427,7 +444,7 @@ function planifier2_(input) {
     while (libre(d) >= dur.J0 && (ch = prochainChapitre(d, vues))) {
       byMat.forEach(function (l) { if (l[0] === ch) l.shift(); });
       ch.disc = d; ch.lastDay = d;
-      cree(d, ch.matiere, ch.chapitre + ' (découverte)', ch.base + 'J0', 'J0');
+      cree(d, ch.matiere, ch.chapitre + (ch.niveau === 'encours' ? ' (à terminer)' : ' (découverte)'), ch.base + 'J0', 'J0');
       queueRevisions(ch);
     }
   }
@@ -460,10 +477,12 @@ const fs=n=>fd(n,{weekday:'short',day:'numeric',month:'short'});
 const uid=()=>Math.random().toString(36).slice(2,10);
 const JOURS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 
-const APP_V='1.1.1';let installEvt=null;
+const APP_V='1.3.0';let installEvt=null;
 let theme='auto';try{theme=localStorage.getItem('planificator3000:theme')||'auto'}catch(e){}
-let calme=false,sons=true;try{calme=localStorage.getItem('planificator3000:calme')==='1';sons=localStorage.getItem('planificator3000:sons')!=='0'}catch(e){}
-const applyTheme=()=>{const m=document.querySelector('meta[name=theme-color]');if(theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme;document.documentElement.classList.toggle('calme',calme)};applyTheme();
+let pal='pop';try{pal=localStorage.getItem('planificator3000:pal')||'pop'}catch(e){}
+let sons=true;try{sons=localStorage.getItem('planificator3000:sons')!=='0'}catch(e){}
+const PALS=[['pop','Pop',['#3c1f6a','#e8358a','#ffd400']],['royal','Royal',['#3b46a0','#d9597e','#ffc8d6']],['moutarde','Moutarde',['#8e2f45','#f2d16b','#b8691f']],['jungle','Jungle',['#1c5246','#f6dcdc','#c9677b']]];
+const applyTheme=()=>{const m=document.querySelector('meta[name=theme-color]');if(theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme;if(pal==='pop')delete document.documentElement.dataset.pal;else document.documentElement.dataset.pal=pal;if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--vi').trim()||'#3c1f6a'};applyTheme();
 const lundiVu=()=>{const T=TODAY();return mondayOf_(T)+(weekday_(T)===0||weekday_(T)===6?7:0)};
 let pview='semaine',pmat='',wk=lundiVu(),wstep=0,ouvert=false,S=null,stockOK=true,tab='jour',day=TODAY(),pfil='avenir';
 
@@ -493,7 +512,7 @@ const dT=t=>dureeDe_(t,durs());
 const fmtD=m=>{m=Math.round(m);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+String(r).padStart(2,'0'):'')};
 const offSet=()=>{const o={};S.off.forEach(x=>{const s=ser(x.d);if(s)o[s]=1});const j=ser(S.jd);if(j)o[j]=1;return o};
 const capOf=d=>{const o=offSet(),c=capArr();return o[d]?0:(c[weekday_(d)]||0)};
-const chapitres=()=>S.cours.flatMap(c=>c.chapitres.filter(x=>String(x).trim()).map(ch=>({matiere:c.nom,chapitre:String(ch).trim()})));
+const chapitres=()=>S.cours.flatMap(c=>c.chapitres.map((ch,j)=>({matiere:c.nom,chapitre:String(ch).trim(),niveau:(c.niv||[])[j]||''})).filter(x=>x.chapitre));
 const matieres=()=>S.cours.filter(c=>c.nom).map(c=>({name:c.nom,projet:0,devoir:ser(c.devoir),partiel:ser(c.partiel),diff:c.diff||'normal'})).concat(S.rendus.filter(r=>r.nom).map(r=>({name:r.nom,projet:Math.max(0,Math.floor(+r.seances||0)),fin:ser(r.date)})));
 
 function planifie(T){
@@ -575,7 +594,7 @@ V.jour=()=>{
  h+=dirtyB();
  if(!S.taches.length)return h+`<div class="card empty"><b>Pas encore de planning</b>Remplis tes Réglages, puis touche « Générer ».<div class="acts"><button class="btn go" data-tab="reglages">Aller aux réglages</button></div></div>`;
  if(chrono){const ct=S.taches.find(x=>x.id===chrono.id);if(ct)h+=`<div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between"><span>⏱ <b id="chrmini">${chrTxt()}</b> · ${esc(ct.tache)}</span><button class="btn go sm" data-act="chrO">Ouvrir</button></div>`}
- if(jd){const mv=du.filter(t=>t.suite==='reporté'&&!t.fait).length;h+=`<div class="card" style="background:var(--lav)"><b>🌿 Journée douce</b><p style="margin:4px 0 0">Une seule chose aujourd'hui, et c'est déjà bien. ${mv?mv+' tâche'+(mv>1?'s ont':' a')+' été replacée'+(mv>1?'s':'')+' dans les prochains jours.':''}</p></div>`}
+ if(jd){const mv=du.filter(t=>t.suite==='reporté'&&!t.fait).length;h+=`<div class="card" style="background:var(--lav)"><b>🌿 Journée allégée</b><p style="margin:4px 0 0">Juste l'essentiel aujourd'hui, et c'est déjà bien. ${mv?mv+' tâche'+(mv>1?'s ont':' a')+' été replacée'+(mv>1?'s':'')+' dans les prochains jours.':''}</p></div>`}
  if(tot)h+=`<div class="card"><div class="bar"><div class="h"><span>${nf} sur ${tot} fait${nf>1?'es':''}</span><span>${fmtD(mf)} / ${fmtD(mt)}</span></div><div class="prog"><i style="width:${mt?mf/mt*100:0}%"></i></div></div>${nf===tot?`<p style="margin:8px 0 0;font-weight:700">🎉 Journée terminée ! Tout est fait, repose-toi.</p>`:''}${D===T&&!jd&&tot-nf>=2?`<button class="btn sm cal2" style="margin-top:8px" data-act="jd">😮‍💨 Journée difficile ?</button>`:''}</div>`;
  const vis=jd?du.filter(t=>!(t.suite==='reporté'&&!t.fait)):du;
  h+=vis.length?vis.map(cardT).join(''):`<div class="card empty"><b>Rien de prévu</b>${capOf(D)?'':'Jour sans travail : profite !'}</div>`;
@@ -589,7 +608,7 @@ const mcol=m=>{if(!m)return'';const n=[...new Set(S.cours.map(c=>c.nom).concat(S
 function cardT(t){const st=statut(t);
  const extra=t.suite==='partiellement fait'&&t.ou?`<div class="tc">↪ ${esc(t.ou)}</div>`:'';
  const rd=aReprendre_(t.suite)&&!t.fait&&t.nouvelle?`<div class="tc">${t.suite==='reporté'?'Reporté':'À reprendre'} le ${esc(fs(ser(t.nouvelle)))}</div>`:'';
- return`<div class="task ${st}" style="${mcol(t.matiere)}"><input type="checkbox" class="chk" data-act="fait" data-id="${t.id}" ${t.fait?'checked':''} aria-label="Fait"><div class="tb">${t.matiere?`<span class="chip">${esc(t.matiere)}</span>`:''}${st!=='avenir'&&st!=='fait'?`<span class="chip">${LIB[st]}</span>`:''}<span class="chip" style="background:none;border:1px solid var(--line)">${fmtD(dT(t))}</span><div class="tt">${esc(t.tache)}</div>${t.comment?`<div class="tc">${esc(t.comment)}</div>`:''}${extra}${rd}</div>${!t.fait&&st!=='saute'&&!(st==='reporte'&&ser(t.nouvelle)!==TODAY())?`<button class="go2" data-act="chr" data-id="${t.id}" aria-label="Lancer le minuteur" title="Minuteur">▶</button>`:''}<button class="more" data-act="edit" data-id="${t.id}" aria-label="Modifier">⋯</button></div>`}
+ return`<div class="task ${st}"><input type="checkbox" class="chk" data-act="fait" data-id="${t.id}" ${t.fait?'checked':''} aria-label="Fait"><div class="tb">${t.matiere?`<span class="chip">${esc(t.matiere)}</span>`:''}${st!=='avenir'&&st!=='fait'?`<span class="chip">${LIB[st]}</span>`:''}<span class="chip" style="background:none;border:1px solid var(--line)">${fmtD(dT(t))}</span><div class="tt">${esc(t.tache)}</div>${t.comment?`<div class="tc">${esc(t.comment)}</div>`:''}${extra}${rd}</div>${!t.fait&&st!=='saute'&&!(st==='reporte'&&ser(t.nouvelle)!==TODAY())?`<button class="go2" data-act="chr" data-id="${t.id}" aria-label="Lancer le minuteur" title="Minuteur">▶</button>`:''}<button class="more" data-act="edit" data-id="${t.id}" aria-label="Modifier">⋯</button></div>`}
 
 V.planning=()=>{
  const T=TODAY();
@@ -597,7 +616,7 @@ V.planning=()=>{
  if(pmat&&!noms.includes(pmat))pmat='';
  const ok=t=>!pmat||t.matiere===pmat;
  let h=`<div class="tabs" role="group" aria-label="Affichage">${[['semaine','Semaine'],['liste','Liste']].map(([k,l])=>`<button data-act="pview" data-k="${k}" aria-pressed="${pview===k}">${l}</button>`).join('')}</div>`;
- const row=t=>{const st=statut(t);return`<button class="prow" style="${mcol(t.matiere)}" data-act="edit" data-id="${t.id}"><span class="dot ${st}"></span><span class="tb"><span class="tt">${esc(t.tache)}</span><br><span class="mut">${esc(t.matiere||'')} · ${fmtD(dT(t))}${st!=='avenir'?' · '+LIB[st]:''}</span></span></button>`};
+ const row=t=>{const st=statut(t);return`<button class="prow" data-act="edit" data-id="${t.id}"><span class="dot ${st}"></span><span class="tb"><span class="tt">${esc(t.tache)}</span><br><span class="mut">${esc(t.matiere||'')} · ${fmtD(dT(t))}${st!=='avenir'?' · '+LIB[st]:''}</span></span></button>`};
  if(pview==='semaine'){
   const fin=wk+6;
   h+=`<div class="dnav" style="margin-top:8px"><button class="btn" data-act="wprev" aria-label="Semaine précédente">‹</button><h2 style="font-size:18px">${esc(fd(wk,{day:'numeric',month:'short'}))} – ${esc(fd(fin,{day:'numeric',month:'short'}))}</h2><button class="btn" data-act="wnext" aria-label="Semaine suivante">›</button></div>`;
@@ -660,7 +679,7 @@ V.reel=()=>{if(!S.taches.length)return'';const m=mesures(),ks=Object.keys(TYL).f
   const prop=x.n>=3&&Math.abs(sug-cur)>=5&&Math.abs(x.r/x.p-1)>=.15;
   return`<div class="bar"><div class="h"><span>${TYL[k]}</span><span>${x.n} mesure${x.n>1?'s':''}</span></div><div class="mut">Prévu ${fmtD(cur)} · en vrai ${fmtD(moy)} en moyenne</div>${prop?`<button class="btn sm" style="margin-top:6px" data-act="adj" data-k="${k}" data-v="${sug}">Passer à ${fmtD(sug)}</button>`:''}</div>`}).join('');
  return h+`<p class="mut cal" style="margin:6px 0 0;font-size:13px">Une proposition apparaît à partir de 3 mesures, si l'écart est net.</p></div>`};
-V.aide=()=>`<div class="card" style="background:var(--vi);color:#fff"><h2 style="font-size:26px;color:var(--ye)">Commencer ici</h2><p style="margin:8px 0 0;color:#e6dcff">Tu indiques ce que tu peux faire chaque jour, tes cours et tes rendus. Le planner répartit les chapitres à découvrir, les révisions espacées, les séances de tes rendus et tes devoirs blancs jusqu'à tes examens, te dit si tout rentre à temps, puis s'adapte quand tu prends du retard.</p></div>
+V.aide=()=>`<div class="card" style="background:var(--vi);color:#fff"><h2 style="font-size:26px;color:var(--ye)">Commencer ici</h2><p style="margin:8px 0 0;color:var(--soft)">Tu indiques ce que tu peux faire chaque jour, tes cours et tes rendus. Le planner répartit les chapitres à découvrir, les révisions espacées, les séances de tes rendus et tes devoirs blancs jusqu'à tes examens, te dit si tout rentre à temps, puis s'adapte quand tu prends du retard.</p></div>
 <div class="sec">Pour démarrer</div><div class="card">
 <p style="margin-top:0"><b>1.</b> Au premier lancement, « Créer mon planning » te guide pas à pas. Tu peux aussi charger un exemple pour voir comment ça marche (Réglages › Charger l'exemple), puis tout effacer avec Repartir de zéro.</p>
 <p><b>2.</b> Dans Réglages, remplis les six blocs : les dates de début et de fin (ton dernier examen), le temps que tu peux réviser chaque jour (0 = repos) et la durée des tâches, tes cours avec leurs chapitres et la date du partiel, tes jours sans travail, tes rendus avec le nombre de séances par semaine et la date de rendu, et l'espacement des révisions (les valeurs par défaut conviennent très bien).</p>
@@ -671,9 +690,12 @@ V.aide=()=>`<div class="card" style="background:var(--vi);color:#fff"><h2 style=
 <p style="margin-bottom:0">Un retard, un imprévu, des réglages qui changent : retouche « Générer ». Ce qui est coché, commencé, reporté ou ajouté à la main ne bouge pas. Le reste est recalculé à partir d'aujourd'hui.</p></div>
 <div class="sec">Pour t'aider à t'y mettre</div><div class="card">
 <p style="margin-top:0"><b>▶ Minuteur</b> : sur chaque tâche du jour. Un disque se vide pendant le temps prévu, un son te prévient à la fin. Tu peux faire une pause, ajouter 5 minutes, ou toucher « J'ai fini ».</p>
+<p><b>🍅 Pomodoro</b> : si tu préfères, le minuteur fait des tours de 25 minutes de travail et 5 minutes de pause (pause longue tous les 4 tours). Choisis-le en lançant le minuteur, ou par défaut dans Réglages › Minuteur.</p>
 <p><b>Temps réel</b> : le minuteur note combien de temps la tâche t'a vraiment pris (tu peux aussi l'écrire en modifiant la tâche). Le Bilan compare avec le temps prévu et te propose d'ajuster les durées, pour un planning à ton rythme.</p>
-<p><b>😮‍💨 Journée difficile</b> : sous la barre du jour. Tu gardes une seule tâche, le reste est replacé dans les prochains jours. Sans culpabiliser.</p>
-<p style="margin-bottom:0"><b>Affichage calme</b> (Réglages › Affichage) : plus gros, moins de texte, une couleur par matière, pas d'animation. Tu peux aussi couper les sons.</p></div>
+<p><b>↔ Échanger deux tâches</b> : touche ⋯ sur une tâche, puis « Échanger avec une autre tâche ». Les deux tâches inversent leurs dates, et elles restent à leur nouvelle place même si tu régénères.</p>
+<p><b>Où j'en suis dans chaque chapitre</b> (Réglages › Mes cours) : « Jamais vu » passe toujours en premier, « En cours » vient ensuite pour être terminé, « Connu » n'a pas de découverte, seulement quelques révisions espacées.</p>
+<p><b>😮‍💨 Journée difficile</b> : sous la barre du jour. Tu coches ce que tu gardes (une ou plusieurs tâches, ou rien), le reste est replacé dans les prochains jours. Sans culpabiliser.</p>
+<p style="margin-bottom:0"><b>Sons</b> : tu peux les couper dans Réglages › Affichage.</p></div>
 <div class="sec">Si une tâche n'a pas été faite</div><div class="card"><p class="mut" style="margin-top:0">Touche ⋯ sur la tâche, puis choisis une suite :</p>
 <p><b>Reporté</b> : tu choisis toi-même la nouvelle date. La tâche réapparaît ce jour-là. Si c'était la découverte d'un chapitre, ses révisions se recalculent à partir de cette date quand tu regénères.</p>
 <p><b>Partiellement fait</b> : note où reprendre. La date de reprise se met toute seule au prochain jour libre, et tu peux la changer.</p>
@@ -687,7 +709,7 @@ V.aide=()=>`<div class="card" style="background:var(--vi);color:#fff"><h2 style=
 <button class="btn go" style="width:100%;margin-top:6px" data-tab="jour">C'est parti !</button><p class="mut" style="text-align:center;font-size:13px">Version ${APP_V}</p>`;
 V.bienvenue=()=>`<div class="card" style="background:var(--hd);color:#fff;text-align:center;padding:28px 18px">
 <div class="logo" style="font-size:30px">PLANIFICATOR 3000</div>
-<p style="color:#e6dcff;margin:14px 0 0">Ton planning de révisions, calculé pour toi : les chapitres à découvrir, les révisions au bon moment selon la courbe de l'oubli, tes rendus et tes devoirs blancs, jusqu'à tes partiels.</p></div>
+<p style="color:var(--soft);margin:14px 0 0">Ton planning de révisions, calculé pour toi : les chapitres à découvrir, les révisions au bon moment selon la courbe de l'oubli, tes rendus et tes devoirs blancs, jusqu'à tes partiels.</p></div>
 <button class="btn go" style="width:100%;min-height:58px;font-size:18px;margin:6px 0 12px" data-act="wstart">Créer mon planning</button>
 <button class="btn" style="width:100%;margin-bottom:12px" data-act="ex2">Voir d'abord un exemple</button>
 <p class="mut" style="text-align:center">Ça prend environ 3 minutes. Tu pourras tout modifier ensuite dans Réglages.</p>`;
@@ -716,10 +738,10 @@ V.reglages=()=>{
  let h=`<p class="mut" style="margin-top:0">Remplis les blocs 1 à 6, puis touche « Générer mon planning ». Le Bilan te dit ensuite si tout rentre avant tes échéances.</p>`;
  h+=`<div class="card blk"><h3><em>1</em>Mon planning</h3><p class="mut" style="margin:0 0 8px">Le travail est réparti entre ces deux dates. Mets en date de fin ton dernier examen (ou ton dernier rendu).</p><div class="g2"><label class="f"><span>Début</span>${inp('debut',S.debut,'date')}</label><label class="f"><span>Fin</span>${inp('fin',S.fin,'date')}</label></div></div>`;
  h+=`<div class="card blk"><h3><em>2</em>Mon temps de travail</h3><p class="mut" style="margin:0">Combien d'heures tu peux réviser chaque jour. 0 = jour de repos.</p><div class="week">${JOURS.map((j,i)=>`<label>${j}${inp('h.'+i,S.heures[i],'number','min="0" max="12" step="0.5" inputmode="decimal"')}</label>`).join('')}</div><p class="mut" style="margin:6px 0 0;font-size:13px">En heures : 1,5 = 1 h 30.</p><details class="help" style="margin-top:12px"><summary>Durée des tâches</summary><p style="margin:8px 0">Le planner remplit ton temps avec des tâches de ces durées (en minutes). Ajuste-les à ton rythme.</p><div class="g2">${[['J0','Découverte d\'un chapitre'],['R','Révision (et sprint)'],['P','Séance de rendu'],['D','Devoir blanc'],['M','Tâche ajoutée à la main']].map(([k,l])=>`<label class="f"><span>${l}</span>${inp('dur.'+k,durs()[k],'number','min="5" max="480" step="5" inputmode="numeric"')}</label>`).join('')}</div></details></div>`;
- h+=`<div class="card blk"><h3><em>3</em>Mes cours</h3><p class="mut" style="margin:0">Pour chaque cours : ses chapitres dans l'ordre, la date du partiel et, si tu veux, un devoir blanc. Pour changer l'ordre des chapitres, fais-les glisser avec ⠿.</p>`+
+ h+=`<div class="card blk"><h3><em>3</em>Mes cours</h3><p class="mut" style="margin:0">Pour chaque cours : ses chapitres dans l'ordre, la date du partiel et, si tu veux, un devoir blanc. Pour changer l'ordre des chapitres, fais-les glisser avec ⠿. Indique aussi où tu en es : les chapitres jamais vus passent en premier, ceux en cours sont terminés ensuite, et ceux que tu connais déjà n'ont que quelques révisions espacées.</p>`+
   S.cours.map((c,i)=>`<div class="item"><div class="top">${inp('c.'+i+'.nom',c.nom,'text','placeholder="Nom du cours" aria-label="Nom du cours"')}<button class="x" data-act="cdel" data-i="${i}" aria-label="Supprimer ce cours">🗑</button></div>
    <div class="g2" style="margin-top:8px"><label class="f"><span>Partiel</span>${inp('c.'+i+'.partiel',c.partiel,'date')}</label><label class="f"><span>Devoir blanc (facultatif)</span><input type="date" data-opt="1" data-f="c.${i}.devoir" value="${esc(c.devoir||'')}"></label></div><label class="f" style="margin-top:8px"><span>Difficulté</span><select data-f="c.${i}.diff">${[['facile','Facile : une révision de moins'],['normal','Normal'],['difficile','Difficile : une révision de plus']].map(([k,l])=>`<option value="${k}" ${(c.diff||'normal')===k?'selected':''}>${l}</option>`).join('')}</select></label>
-   <div class="chs" data-i="${i}">${c.chapitres.map((ch,j)=>`<div class="c" data-j="${j}"><span class="grip" aria-label="Glisser pour déplacer le chapitre ${j+1}" title="Glisser pour déplacer" role="button" tabindex="0">⠿</span><span class="n">${j+1}</span>${inp('c.'+i+'.ch.'+j,ch,'text','aria-label="Chapitre '+(j+1)+'"')}<button class="x" data-act="chdel" data-i="${i}" data-j="${j}" aria-label="Supprimer ce chapitre">×</button></div>`).join('')}</div>
+   <div class="chs" data-i="${i}">${c.chapitres.map((ch,j)=>`<div class="c" data-j="${j}"><span class="grip" aria-label="Glisser pour déplacer le chapitre ${j+1}" title="Glisser pour déplacer" role="button" tabindex="0">⠿</span><span class="n">${j+1}</span>${inp('c.'+i+'.ch.'+j,ch,'text','aria-label="Chapitre '+(j+1)+'"')}<select class="niv" data-f="c.${i}.niv.${j}" aria-label="Où j'en suis">${[['','Jamais vu'],['encours','En cours'],['connu','Connu']].map(([k,l])=>`<option value="${k}" ${((c.niv||[])[j]||'')===k?'selected':''}>${l}</option>`).join('')}</select><button class="x" data-act="chdel" data-i="${i}" data-j="${j}" aria-label="Supprimer ce chapitre">×</button></div>`).join('')}</div>
    <button class="btn sm" style="margin-top:8px" data-act="chadd" data-i="${i}">+ Chapitre</button></div>`).join('')+
   `<button class="btn" style="width:100%" data-act="cadd">+ Ajouter un cours</button></div>`;
  h+=`<div class="card blk"><h3><em>4</em>Jours sans travail</h3><p class="mut" style="margin:0">Vacances, jours fériés… Rien ne sera prévu ces jours-là.</p>`+
@@ -732,8 +754,11 @@ V.reglages=()=>{
   <label class="f" style="margin-top:12px"><span>Sprint avant chaque partiel (jours)</span>${inp('sprint',S.sprint,'number','min="0" max="14" inputmode="numeric"')}</label><p class="mut" style="margin:-6px 0 0;font-size:13px">Les derniers jours avant un partiel, une révision express de chaque chapitre du cours, et plus de nouveau chapitre. 0 = pas de sprint.</p>
   <details class="help"><summary>Pourquoi ces intervalles ?</summary>Sans révision, on oublie très vite ce qu'on vient d'apprendre : c'est la courbe de l'oubli, décrite par Ebbinghaus. Chaque révision ralentit cet oubli, ce qui permet d'espacer davantage la suivante. Les révisions passent avant les nouveaux chapitres.</details></div>`;
  h+=`<button class="btn go" style="width:100%;font-size:18px;min-height:56px" data-act="gen">Générer mon planning</button>`;
+ {const P=pomoR(),pm=S.minuteur==='pomo';h+=`<div class="sec">Minuteur</div><div class="card"><div class="tabs" role="group" aria-label="Minuteur par défaut" style="margin:0">${[['duree','⏱ Durée prévue'],['pomo','🍅 Pomodoro']].map(([k,l])=>`<button data-act="mmode" data-k="${k}" aria-pressed="${(pm?'pomo':'duree')===k}">${l}</button>`).join('')}</div>
+ <p class="mut" style="margin:8px 0 0">${pm?'Pomodoro : des tours de travail coupés par des pauses, jusqu\'à ce que tu touches « J\'ai fini ». Une pause longue tous les 4 tours.':'Le minuteur compte la durée prévue de la tâche, puis te prévient.'} Tu peux aussi changer en lançant le minuteur.</p>
+ ${pm?`<div class="g2" style="margin-top:8px;grid-template-columns:1fr 1fr 1fr"><label class="f"><span>Travail</span><input type="number" min="5" max="90" inputmode="numeric" data-f="pomo.t" value="${P.t}"></label><label class="f"><span>Pause</span><input type="number" min="1" max="30" inputmode="numeric" data-f="pomo.p" value="${P.p}"></label><label class="f"><span>Pause longue</span><input type="number" min="1" max="60" inputmode="numeric" data-f="pomo.l" value="${P.l}"></label></div><p class="mut" style="margin:4px 0 0;font-size:13px">En minutes.</p>`:''}</div>`}
  h+=`<div class="sec">Affichage</div><div class="card"><div class="tabs" role="group" aria-label="Thème" style="margin:0">${[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button data-act="theme" data-k="${k}" aria-pressed="${theme===k}">${l}</button>`).join('')}</div><p class="mut" style="margin:8px 0 0">Automatique suit le réglage de ton téléphone.</p>
- <label class="sw"><input type="checkbox" class="chk" data-act="calme" ${calme?'checked':''}>Affichage calme</label><p class="mut" style="margin:0 0 0 42px;font-size:14px">Plus gros, moins de texte, une couleur par matière, pas d'animation.</p>
+ <p style="margin:14px 0 6px;font-weight:700">Couleurs</p><div class="pals">${PALS.map(([k,l,c])=>`<button class="pal" data-act="pal" data-k="${k}" aria-pressed="${pal===k}"><span>${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${l}</button>`).join('')}</div>
  <label class="sw"><input type="checkbox" class="chk" data-act="sons" ${sons?'checked':''}>Sons</label><p class="mut" style="margin:0 0 0 42px;font-size:14px">Un petit son quand tu coches une tâche et à la fin du minuteur.</p></div>`;
  h+=`<div class="sec">Mes données</div><div class="card"><p class="mut" style="margin-top:0">Tes données restent sur cet appareil. Pense à faire une sauvegarde de temps en temps, et pour passer sur un autre appareil.</p>${stockOK?'':'<p style="color:#d0342c;font-weight:700">Ce navigateur ne permet pas d\'enregistrer : fais une sauvegarde avant de fermer.</p>'}
   <div class="acts"><button class="btn" data-act="exp">Sauvegarder</button><button class="btn" data-act="imp">Restaurer</button></div><div class="acts"><button class="btn" data-act="ex">Charger l'exemple</button><button class="btn" data-act="zero">Repartir de zéro</button></div></div>
@@ -767,6 +792,7 @@ function editT(t,isNew){
  ${isNew?'':`<label class="f"><span>Temps réel (minutes, facultatif)</span><input type="number" name="reel" min="1" max="600" inputmode="numeric" value="${+t.reel>0?t.reel:''}" placeholder="Combien de temps ça t'a vraiment pris"></label>`}
  ${isNew?'':`<label class="f"><span>Suite</span><select name="suite" id="fsuite"><option value="">— (rien de spécial)</option>${['reporté','partiellement fait','sauté'].map(s=>`<option ${s===t.suite?'selected':''}>${s}</option>`).join('')}</select></label>
  <div id="fsup" style="${aReprendre_(t.suite)?'':'display:none'}"><label class="f"><span>Nouvelle date</span><input type="date" name="nouvelle" value="${esc(t.nouvelle)}" class="${t.nouvelle?'':'vide'}" oninput="this.classList.toggle('vide',!this.value)"></label><label class="f"><span>Où reprendre</span><input name="ou" value="${esc(t.ou)}" placeholder="Ex. : reprendre à la question 6"></label></div>`}
+ ${!isNew&&echangeable(t,TODAY())?`<button type="button" class="btn" style="width:100%;margin-top:4px" data-act="ex" data-id="${t.id}">↔ Échanger avec une autre tâche</button>`:''}
  <div class="acts">${isNew||t.key?'':`<button type="button" class="btn" data-act="tdel" data-id="${t.id}">Supprimer</button>`}<button type="button" class="btn" data-act="no">Annuler</button><button class="btn go">Enregistrer</button></div></form>`);
  const f=$('#tform');const su=$('#fsuite');
  if(su)su.onchange=()=>{const r=aReprendre_(su.value);$('#fsup').style.display=r?'':'none';if(su.value==='partiellement fait'&&!f.nouvelle.value)f.nouvelle.value=nouvelleAuto(t);f.nouvelle.classList.toggle('vide',!f.nouvelle.value);if(su.value==='reporté')f.nouvelle.focus()};
@@ -781,7 +807,7 @@ function editT(t,isNew){
  const fin=ok=>{if(!G)return;const {row,list,i}=G;row.classList.remove('drag');row.style.transform='';
   const ordre=[...list.querySelectorAll('.c')].map(e=>+e.dataset.j);G=null;
   if(!ok||ordre.every((v,k)=>v===k)){keep();return}
-  const C=S.cours[i];C.chapitres=ordre.map(j=>C.chapitres[j]);S.dirty=true;save();keep();toast('Ordre des chapitres changé.')};
+  const C=S.cours[i];const nv=C.niv||[];C.chapitres=ordre.map(j=>C.chapitres[j]);C.niv=ordre.map(j=>nv[j]||'');S.dirty=true;save();keep();toast('Ordre des chapitres changé.')};
  document.addEventListener('pointerdown',e=>{const g=e.target.closest('.chs .grip');if(!g)return;e.preventDefault();
   const row=g.closest('.c'),list=row.parentElement;G={row,list,i:+list.dataset.i,y0:e.clientY,id:e.pointerId};
   try{g.setPointerCapture(e.pointerId)}catch(x){}row.classList.add('drag')});
@@ -795,19 +821,33 @@ function editT(t,isNew){
  document.addEventListener('pointercancel',e=>{if(G&&e.pointerId===G.id)fin(true)});
  document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.chs .grip');if(!g||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();
   const i=+g.closest('.chs').dataset.i,j=+g.closest('.c').dataset.j,k=j+(e.key==='ArrowUp'?-1:1),C=S.cours[i].chapitres;if(k<0||k>=C.length)return;
-  [C[j],C[k]]=[C[k],C[j]];S.dirty=true;save();keep();const n=document.querySelector(`.chs[data-i="${i}"] .c[data-j="${k}"] .grip`);n&&n.focus()});
+  [C[j],C[k]]=[C[k],C[j]];const nv=S.cours[i].niv=S.cours[i].niv||[];[nv[j],nv[k]]=[nv[k]||'',nv[j]||''];S.dirty=true;save();keep();const n=document.querySelector(`.chs[data-i="${i}"] .c[data-j="${k}"] .grip`);n&&n.focus()});
 })();
+
+/* ---------- échanger deux tâches ---------- */
+const effD=t=>(aReprendre_(t.suite)&&t.nouvelle)?ser(t.nouvelle):ser(t.date);
+const setEff=(t,d)=>{if(aReprendre_(t.suite)&&t.nouvelle)t.nouvelle=iso(d);else t.date=iso(d)};
+const echangeable=(t,T)=>!t.fait&&t.suite!=='sauté'&&t.suite!=='partiellement fait'&&statut(t,T)!=='pasfait'&&effD(t)!=null&&effD(t)>=T;
+function echanger(id){const T=TODAY(),a=S.taches.find(x=>x.id===id);if(!a)return;
+ const L=S.taches.filter(t=>t!==a&&echangeable(t,T)&&effD(t)!==effD(a)&&effD(t)<=T+30).sort((x,y)=>effD(x)-effD(y));
+ if(!L.length){toast('Aucune autre tâche à venir avec qui échanger.');return}
+ let last=null;
+ sheet(`<h3>Échanger avec…</h3><p>« ${esc(a.tache)} » (${esc(fs(effD(a)))}) prendra la place de la tâche choisie, et inversement.</p><div id="exl">${L.map(t=>{const d=effD(t),hd=d!==last?`<div class="sec" style="margin:10px 0 4px">${esc(fs(d))}</div>`:'';last=d;
+  return hd+`<button class="prow" data-act="exgo" data-a="${a.id}" data-b="${t.id}" style="width:100%;text-align:left"><span><b>${esc(t.tache)}</b><br><span class="mut">${esc(t.matiere||'')} · ${fmtD(dT(t))}</span></span></button>`}).join('')}</div><div class="acts"><button class="btn" data-act="no">Annuler</button></div>`)}
+function exgo(ia,ib){const a=S.taches.find(x=>x.id===ia),b=S.taches.find(x=>x.id===ib);if(!a||!b)return;
+ const da=effD(a),db=effD(b);setEff(a,db);setEff(b,da);a.garde=true;b.garde=true;save();close=null;hide();keep();
+ toast(`Échangé : « ${a.tache} » le ${fs(db)}, « ${b.tache} » le ${fs(da)}.`)}
 
 /* ---------- journée difficile ---------- */
 function occupation(T,exclure){const occ={};S.taches.forEach(o=>{if(exclure.includes(o))return;const d=ser(o.date);if(d==null||o.fait||o.suite==='sauté'||statut(o,T)==='pasfait')return;if(o.key&&d>=T&&!o.suite&&!o.nouvelle&&!o.ou&&!o.garde)return;const nv=ser(o.nouvelle);const x=(aReprendre_(o.suite)&&nv)?nv:d;if(x>=T)occ[x]=(occ[x]||0)+dT(o)});return occ}
 function jdure(){const T=TODAY();
  const C=S.taches.filter(t=>!t.fait&&((ser(t.date)===T&&!t.suite)||(aReprendre_(t.suite)&&ser(t.nouvelle)===T)));
  if(!C.length){toast('Rien à alléger aujourd\'hui.');return}
- sheet(`<h3>Journée difficile</h3><p>Ça arrive à tout le monde. Garde une seule tâche (la plus importante, ou la plus facile !) : le reste part dans les prochains jours où il y a de la place, et les révisions suivent.</p><form id="jdf">${C.map((t,i)=>`<label class="jdopt"><input type="radio" name="k" value="${t.id}" ${i?'':'checked'}><span><b>${esc(t.tache)}</b><br><span class="mut">${esc(t.matiere||'')} · ${fmtD(dT(t))}</span></span></label>`).join('')}<label class="jdopt"><input type="radio" name="k" value=""><span><b>Aucune : aujourd'hui, je souffle</b></span></label><div class="acts"><button type="button" class="btn" data-act="no">Annuler</button><button class="btn go">Alléger ma journée</button></div></form>`);
- $('#jdf').onsubmit=e=>{e.preventDefault();const k=new FormData(e.target).get('k');
-  S.jd=iso(T);const L=C.filter(t=>t.id!==k);const occ=occupation(T,L);
+ sheet(`<h3>Journée difficile</h3><p>Ça arrive à tout le monde. Coche ce que tu gardes aujourd'hui (une seule tâche, c'est déjà bien !) : le reste part dans les prochains jours où il y a de la place, et les révisions suivent.</p><form id="jdf">${C.map((t,i)=>`<label class="jdopt"><input type="checkbox" name="k" value="${t.id}" ${i?'':'checked'}><span><b>${esc(t.tache)}</b><br><span class="mut">${esc(t.matiere||'')} · ${fmtD(dT(t))}</span></span></label>`).join('')}<p class="mut" style="margin:2px 0 10px;font-size:14px">Rien de coché = aujourd'hui, tu souffles.</p><div class="acts"><button type="button" class="btn" data-act="no">Annuler</button><button class="btn go">Alléger ma journée</button></div></form>`);
+ $('#jdf').onsubmit=e=>{e.preventDefault();const K=new FormData(e.target).getAll('k');
+  S.jd=iso(T);const L=C.filter(t=>!K.includes(t.id));const occ=occupation(T,L);
   L.forEach(t=>{const d=premierJourLibre_(T+1,capOf,occ,(ser(S.fin)||T)+30,dT(t));if(!aReprendre_(t.suite))t.suite='reporté';t.nouvelle=iso(d);occ[d]=(occ[d]||0)+dT(t)});
-  const g=C.find(t=>t.id===k);if(g&&!g.suite)g.garde=true;
+  C.filter(t=>K.includes(t.id)&&!t.suite).forEach(g=>g.garde=true);
   if(ser(S.debut)&&ser(S.fin))planifie(T);S.dirty=false;save();close=null;hide();day=T;keep();
   toast((L.length?L.length+' tâche'+(L.length>1?'s replacées':' replacée')+'. ':'')+'Prends soin de toi 🌿 (↶ pour annuler)')}}
 
@@ -816,22 +856,39 @@ const CK='planificator3000:chrono';let chrono=null;try{chrono=JSON.parse(localSt
 const chrEl=()=>chrono?chrono.acc+(chrono.t0?Date.now()-chrono.t0:0):0;
 function chrSave(){try{chrono?localStorage.setItem(CK,JSON.stringify(chrono)):localStorage.removeItem(CK)}catch(e){}}
 const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(r).padStart(2,'0')};
-function chrTxt(){const r=chrono.dur*1000-chrEl();return r>=0?mmss(r):'+'+mmss(-r)}
-function chrStart(t){chrono={id:t.id,dur:dT(t)*60,acc:0,t0:Date.now(),sonne:false};chrSave();son('start');chrOpen();keep()}
+const POMO0={t:25,p:5,l:15};const pomoR=()=>Object.assign({},POMO0,S.pomo||{});
+function pomoEtat(el){const P=pomoR();let e=el,n=0,work=0;
+ for(let g=0;g<500;g++){n++;const w=P.t*60000;if(e<w)return{ph:'t',n,reste:w-e,len:w,work:work+e};e-=w;work+=w;
+  const lg=n%4===0,b=(lg?P.l:P.p)*60000;if(e<b)return{ph:'p',n,reste:b-e,len:b,work,long:lg};e-=b}
+ return{ph:'t',n,reste:0,len:1,work}}
+const isPomo=()=>chrono&&chrono.mode==='pomo';
+function chrTxt(){if(isPomo())return mmss(pomoEtat(chrEl()).reste);const r=chrono.dur*1000-chrEl();return r>=0?mmss(r):'+'+mmss(-r)}
+function chrMsg(){if(!chrono.t0)return'En pause';if(isPomo()){const P=pomoR(),e=pomoEtat(chrEl());return e.ph==='t'?`🍅 Pomodoro ${e.n} · ${P.t} min de travail`:`☕ Pause${e.long?' longue':''} : lève-toi, bois un verre d'eau`}
+ return chrono.sonne?'Temps prévu écoulé ! Tu as fini, ou tu continues ?':'Prévu : '+fmtD(chrono.dur/60)}
+function chrStart(t){chrono={id:t.id,dur:dT(t)*60,acc:0,t0:Date.now(),sonne:false,mode:S.minuteur==='pomo'?'pomo':'duree'};chrSave();son('start');chrOpen();keep()}
 function chrStop(){chrono=null;chrSave();if($('#chrw'))hide()}
 function chrOpen(){if(!chrono)return;const t=S.taches.find(x=>x.id===chrono.id);if(!t){chrStop();return}
- sheet(`<div id="chrw"><p style="margin:0">${t.matiere?`<span class="chip" style="${mcol(t.matiere)};background:var(--mc);color:#fff">${esc(t.matiere)}</span>`:''}</p><h3 style="margin:4px 0 0">${esc(t.tache)}</h3>
+ const po=isPomo();
+ sheet(`<div id="chrw"><div class="tabs" role="group" aria-label="Type de minuteur" style="margin:0 0 10px">${[['duree','⏱ Durée prévue'],['pomo','🍅 Pomodoro']].map(([k,l])=>`<button data-act="chrM" data-k="${k}" aria-pressed="${(po?'pomo':'duree')===k}">${l}</button>`).join('')}</div>
+ <p style="margin:0">${t.matiere?`<span class="chip">${esc(t.matiere)}</span>`:''}</p><h3 style="margin:4px 0 0">${esc(t.tache)}</h3>
  <div class="chr"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="arc" id="chra" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><b id="chrt">${chrTxt()}</b></div>
- <p class="mut" id="chrm" style="text-align:center;margin:0 0 8px">${chrono.t0?'Prévu : '+fmtD(chrono.dur/60):'En pause'}</p>
+ <p class="mut" id="chrm" style="text-align:center;margin:0 0 8px">${chrMsg()}</p>
  ${t.comment?`<p style="margin:0 0 10px">${esc(t.comment)}</p>`:''}${t.ou?`<p style="margin:0 0 10px">↪ ${esc(t.ou)}</p>`:''}
  <div class="acts"><button class="btn" data-act="chrP">${chrono.t0?'⏸ Pause':'▶ Reprendre'}</button><button class="btn go" data-act="chrF">✓ J'ai fini</button></div>
- <div class="acts"><button class="btn sm" data-act="chr5">+5 min</button><button class="btn sm" data-act="chrX">Arrêter</button><button class="btn sm" data-act="no">Réduire</button></div></div>`);chrTick()}
-function chrTick(){if(!chrono)return;const el=chrEl(),tot=chrono.dur*1000,r=tot-el;
- const a=$('#chra'),tx=$('#chrt'),mi=$('#chrmini');
- if(a)a.style.strokeDashoffset=String(326.7*Math.min(1,el/tot));
+ <div class="acts">${po?'':'<button class="btn sm" data-act="chr5">+5 min</button>'}<button class="btn sm" data-act="chrX">Arrêter</button><button class="btn sm" data-act="no">Réduire</button></div></div>`);chrTick()}
+function chrTick(){if(!chrono)return;const el=chrEl();
+ const a=$('#chra'),tx=$('#chrt'),mi=$('#chrmini'),m=$('#chrm');
+ if(isPomo()){const e=pomoEtat(el),k=e.ph+e.n;
+  if(a){a.style.strokeDashoffset=String(326.7*(1-e.reste/e.len));a.style.stroke=e.ph==='p'?'var(--ye)':''}
+  if(tx){tx.textContent=chrTxt();tx.classList.remove('over')}if(mi)mi.textContent=(e.ph==='p'?'☕ ':'🍅 ')+chrTxt();
+  if(chrono.t0&&chrono.ph&&chrono.ph!==k){son('fin');try{navigator.vibrate&&navigator.vibrate([200,100,200,100,300])}catch(x){}}
+  if(chrono.ph!==k){chrono.ph=k;chrSave()}
+  if(m)m.textContent=chrMsg();return}
+ const tot=chrono.dur*1000,r=tot-el;
+ if(a){a.style.strokeDashoffset=String(326.7*Math.min(1,el/tot));a.style.stroke=''}
  if(tx){tx.textContent=chrTxt();tx.classList.toggle('over',r<0)}if(mi)mi.textContent=chrTxt();
  if(r<=0&&!chrono.sonne&&chrono.t0){chrono.sonne=true;chrSave();son('fin');try{navigator.vibrate&&navigator.vibrate([200,100,200,100,300])}catch(e){}
-  const m=$('#chrm');if(m)m.textContent='Temps prévu écoulé ! Tu as fini, ou tu continues ?'}}
+  if(m)m.textContent=chrMsg()}}
 setInterval(chrTick,1000);
 function chrFin(){if(!chrono)return;const t=S.taches.find(x=>x.id===chrono.id);const min=Math.max(1,Math.round(chrEl()/60000));
  chrStop();if(!t)return;t.fait=true;t.faitLe=iso(TODAY());t.reel=min;save();keep();
@@ -842,8 +899,8 @@ let AC=null;
 function son(k){if(!sons)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
  const N={coche:[[784,0,.09],[1175,.09,.16]],start:[[660,0,.1]],fin:[[880,0,.18],[1109,.22,.18],[1319,.44,.35],[880,.9,.18],[1109,1.12,.18],[1319,1.34,.45]]}[k]||[];
  N.forEach(([f,d,l])=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+d;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+l+.02)})}catch(e){}}
-function confettis(n){if(calme||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.id='cf';
- const col=['#e8358a','#ffd400','#3c1f6a','#3fa86a','#3f7fd0','#ff8a3d'];
+function confettis(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.id='cf';
+ const cs=getComputedStyle(document.documentElement),col=[cs.getPropertyValue('--fu').trim(),cs.getPropertyValue('--ye').trim(),cs.getPropertyValue('--vi').trim(),'#3fa86a','#3f7fd0','#ff8a3d'];
  for(let i=0;i<n;i++){const e=document.createElement('i');e.style.left=(Math.random()*100)+'vw';e.style.background=col[i%col.length];e.style.setProperty('--dx',(Math.random()*120-60)+'px');e.style.setProperty('--r',(Math.random()*900-450)+'deg');e.style.animationDelay=(Math.random()*.25)+'s';c.appendChild(e)}
  document.body.appendChild(c);setTimeout(()=>c.remove(),1900)}
 function bravo(extra){const T=TODAY(),du=S.taches.filter(t=>ser(t.date)===T&&t.suite!=='sauté'&&!(t.suite==='reporté'&&!t.fait));
@@ -869,6 +926,7 @@ function exemple(){
 
 /* ---------- évènements ---------- */
 function setF(path,v){const p=path.split('.');
+ if(p[0]==='pomo'){S.pomo=Object.assign({},POMO0,S.pomo||{});S.pomo[p[1]]=Math.max(1,Math.min(90,Math.round(+v||POMO0[p[1]])));return}
  S.dirty=true;
  if(p[0]==='debut'||p[0]==='fin'){S[p[0]]=v;return}
  if(p[0]==='inter'){S.inter[+p[1]]=v===''?'':+v;return}
@@ -879,16 +937,16 @@ function setF(path,v){const p=path.split('.');
  if(p[0]==='r'){const r=S.rendus[+p[1]];if(p[2]==='nom'){renMat(r.nom,v.trim());r.nom=v.trim()}else r[p[2]]=p[2]==='seances'?(v===''?'':+v):v;return}
  if(p[0]==='c'){const c=S.cours[+p[1]];
   if(p[2]==='nom'){renMat(c.nom,v.trim());c.nom=v.trim()}
-  else if(p[2]==='ch'){const j=+p[3],old=String(c.chapitres[j]).trim(),nv=v.trim();if(!nv){c.chapitres.splice(j,1);return}renCh(c.nom,old,nv);c.chapitres[j]=nv}
+  else if(p[2]==='niv'){c.niv=c.niv||[];c.niv[+p[3]]=v;S.dirty=true}
+  else if(p[2]==='ch'){const j=+p[3],old=String(c.chapitres[j]).trim(),nv=v.trim();if(!nv){c.chapitres.splice(j,1);if(c.niv)c.niv.splice(j,1);return}renCh(c.nom,old,nv);c.chapitres[j]=nv}
   else c[p[2]]=v}}
 
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.f!==undefined&&!el.dataset.opt&&el.type!=='checkbox'){if(el.classList.contains('vide')||el.value==='')el.classList.toggle('vide',el.value==='')}
  if(el.form&&el.form.id==='nform'&&el.tagName!=='BUTTON')el.classList.toggle('vide',el.value==='')});
 document.addEventListener('change',e=>{const el=e.target;
- if(el.dataset.wc!==undefined){const c=S.cours[+el.dataset.wc],n=Math.max(0,Math.min(60,Math.floor(+el.value||0)));while(c.chapitres.length<n)c.chapitres.push('Chapitre '+(c.chapitres.length+1));c.chapitres.length=n;save();return}
+ if(el.dataset.wc!==undefined){const c=S.cours[+el.dataset.wc],n=Math.max(0,Math.min(60,Math.floor(+el.value||0)));while(c.chapitres.length<n)c.chapitres.push('Chapitre '+(c.chapitres.length+1));c.chapitres.length=n;if(c.niv&&c.niv.length>n)c.niv.length=n;save();return}
  if(el.dataset.f!==undefined){setF(el.dataset.f,el.value);save();if(/^c\.\d+\.ch\.\d+$/.test(el.dataset.f)&&el.value.trim()==='')keep();return}
  if(el.dataset.act==='fait'){const t=S.taches.find(x=>x.id===el.dataset.id);t.fait=el.checked;if(el.checked)t.faitLe=iso(TODAY());else delete t.faitLe;if(el.checked&&chrono&&chrono.id===t.id)chrStop(true);save();keep();if(el.checked)bravo();return}
- if(el.dataset.act==='calme'){calme=el.checked;try{localStorage.setItem('planificator3000:calme',calme?'1':'0')}catch(x){}applyTheme();keep();return}
  if(el.dataset.act==='sons'){sons=el.checked;try{localStorage.setItem('planificator3000:sons',sons?'1':'0')}catch(x){}if(sons)son('coche');return}
  if(el.dataset.act==='nok'){const n=S.notes.find(x=>x.id===el.dataset.id);n.ok=el.checked;save();keep()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='nform')return;e.preventDefault();const f=e.target;
@@ -911,8 +969,13 @@ document.addEventListener('click',e=>{
   case'wprev':wk-=7;render();break;case'wnext':wk+=7;render();break;case'wtoday':wk=lundiVu();render();break;
   case'tgl':ouvert=!ouvert;keep();break;
   case'jd':jdure();break;
+  case'pal':pal=b.dataset.k;try{localStorage.setItem('planificator3000:pal',pal)}catch(x){}applyTheme();keep();break;
+  case'ex':echanger(b.dataset.id);break;
+  case'exgo':exgo(b.dataset.a,b.dataset.b);break;
   case'chr':{const t=S.taches.find(x=>x.id===b.dataset.id);if(chrono&&chrono.id!==t.id){ask('Changer de tâche ?','Un minuteur tourne déjà sur une autre tâche. Il sera arrêté.','Changer').then(ok=>{if(ok){chrStop(false);chrStart(t)}})}else if(chrono)chrOpen();else chrStart(t);break}
   case'chrO':chrOpen();break;
+  case'chrM':if(chrono){const k=b.dataset.k;if(chrono.mode!==k){chrono.mode=k;chrono.acc=0;chrono.t0=chrono.t0?Date.now():null;chrono.sonne=false;chrono.ph=null;chrSave()}S.minuteur=k;save();chrOpen()}break;
+  case'mmode':S.minuteur=b.dataset.k;save();keep();break;
   case'chrP':if(chrono){if(chrono.t0){chrono.acc+=Date.now()-chrono.t0;chrono.t0=null}else chrono.t0=Date.now();chrSave();chrOpen()}break;
   case'chrF':chrFin();break;
   case'chr5':if(chrono){chrono.dur+=300;chrono.sonne=false;chrSave();chrOpen()}break;
@@ -943,7 +1006,7 @@ document.addEventListener('click',e=>{
   case'cadd':S.dirty=true;S.cours.push({nom:'',partiel:'',devoir:'',chapitres:tab==='wiz'?[]:['Chapitre 1']});R();break;
   case'cdel':ask('Supprimer ce cours ?','Ses chapitres disparaîtront au prochain planning. Ses tâches déjà faites restent.','Supprimer').then(ok=>{if(ok){S.cours.splice(i,1);S.dirty=true;R()}});break;
   case'chadd':S.dirty=true;S.cours[i].chapitres.push('Chapitre '+(S.cours[i].chapitres.length+1));R();break;
-  case'chdel':S.dirty=true;S.cours[i].chapitres.splice(j,1);R();break;
+  case'chdel':S.dirty=true;S.cours[i].chapitres.splice(j,1);if(S.cours[i].niv)S.cours[i].niv.splice(j,1);R();break;
   case'radd':S.dirty=true;S.rendus.push({nom:'',seances:2,date:''});R();break;
   case'rdel':ask('Supprimer ce rendu ?','Ses séances à venir disparaîtront au prochain planning.','Supprimer').then(ok=>{if(ok){S.rendus.splice(i,1);S.dirty=true;R()}});break;
   case'oadd':S.dirty=true;S.off.push({d:'',m:''});R();break;
