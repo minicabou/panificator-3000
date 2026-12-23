@@ -6,6 +6,7 @@
 <title>PLANIFICATOR 3000</title>
 <meta name="theme-color" content="#3c1f6a">
 <style>@font-face{font-family:Montserrat;src:url(montserrat.woff) format("woff");font-weight:100 900;font-display:swap}</style>
+<script>try{var pp=localStorage.getItem('planificator3000:pal');if(pp&&pp!=='pop')document.documentElement.dataset.pal=pp}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,11 +15,12 @@
 <meta name="apple-mobile-web-app-title" content="Planificator">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Ton planning de révisions, calculé pour toi selon la courbe de l'oubli.">
+<script data-goatcounter="https://minicabou.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
-:root{color-scheme:light dark;--vi:#3c1f6a;--fu:#e8358a;--ye:#ffd400;--bg:light-dark(#f6f1ff,#150b27);--card:light-dark(#fff,#221540);--ink:light-dark(#21133b,#f5f0ff);--mut:light-dark(#6b5b85,#b6a6d8);--line:light-dark(#e4daf6,#36255f);--fill:light-dark(#fff3bf,#463a10);--ok:light-dark(#d4edd4,#1c4630);--ko:light-dark(#f6cfcf,#552033);--pa:light-dark(#d2e3f5,#1d3466);--or:light-dark(#fbe2cb,#553317);--gr:light-dark(#ececec,rgba(255,255,255,.06));--lav:light-dark(#efe7ff,#2f1f57);--hd:light-dark(#3c1f6a,#241045);--fud:#9c1f5c;--yeink:#21133b;--sec2:#cdb8ff;--soft:#e6dcff;--nav:light-dark(#fff,#1b0f33);--inp:light-dark(#fff,#1b0f33)}
-:root[data-pal=royal]{--vi:#3b46a0;--fu:#d9597e;--ye:#ffc8d6;--bg:light-dark(#f5f6fa,#090b1a);--card:light-dark(#fff,#121530);--ink:light-dark(#1b1f48,#f3f4f9);--mut:light-dark(#50557e,#b5b9db);--line:light-dark(#e2e3f1,#1e2350);--lav:light-dark(#ebecf6,#191d43);--hd:light-dark(#3b46a0,#181c40);--nav:light-dark(#fff,#0d0f23);--inp:light-dark(#fff,#0d0f23);--fud:#8d3a52;--yeink:#1b1f48;--sec2:#babede;--soft:#e2e3f1}
-:root[data-pal=moutarde]{--vi:#8e2f45;--fu:#b8691f;--ye:#f2d16b;--bg:light-dark(#f9f5f6,#17080b);--card:light-dark(#fff,#2b0e15);--ink:light-dark(#40151f,#f8f3f4);--mut:light-dark(#754b55,#d4b0b8);--line:light-dark(#eee0e3,#471822);--lav:light-dark(#f4eaec,#3c141d);--hd:light-dark(#8e2f45,#39131c);--nav:light-dark(#fff,#1f0a0f);--inp:light-dark(#fff,#1f0a0f);--fud:#784414;--yeink:#40151f;--sec2:#d7b6be;--soft:#eee0e3}
-:root[data-pal=jungle]{--vi:#1c5246;--fu:#c9677b;--ye:#f6dcdc;--bg:light-dark(#f4f6f6,#040d0b);--card:light-dark(#fff,#081915);--ink:light-dark(#0d251f,#f1f5f4);--mut:light-dark(#435a55,#a9bdb9);--line:light-dark(#dde5e3,#0e2923);--lav:light-dark(#e8eeec,#0c221d);--hd:light-dark(#1c5246,#0b211c);--nav:light-dark(#fff,#06120f);--inp:light-dark(#fff,#06120f);--fud:#834350;--yeink:#0d251f;--sec2:#b0c2be;--soft:#dde5e3}
+:root{color-scheme:light dark;--vi:#3c1f6a;--fu:#e8358a;--ye:#ffd400;--bg:light-dark(#f6f1ff,#150b27);--card:light-dark(#fff,#221540);--ink:light-dark(#21133b,#f5f0ff);--mut:light-dark(#6b5b85,#b6a6d8);--line:light-dark(#e4daf6,#36255f);--fill:light-dark(#fff3bf,#463a10);--ok:light-dark(#d4edd4,#1c4630);--ko:light-dark(#f6cfcf,#552033);--pa:light-dark(#d2e3f5,#1d3466);--or:light-dark(#fbe2cb,#553317);--gr:light-dark(#ececec,rgba(255,255,255,.06));--lav:light-dark(#efe7ff,#2f1f57);--hd:light-dark(#3c1f6a,#241045);--fud:#9c1f5c;--yi:#21133b;--sub:#d9ccf5;--secd:#cdb8ff;--nav:light-dark(#fff,#1b0f33);--inp:light-dark(#fff,#1b0f33)}
+:root[data-pal=royal]{--vi:#3b46a0;--fu:#d9597e;--fud:#a33a5a;--ye:#ffc8d6;--yi:#1f2560;--sub:#d6dbff;--secd:#ffb6c8;--bg:light-dark(#f4f5ff,#0d0f24);--card:light-dark(#fff,#191c3a);--ink:light-dark(#1f2560,#eef0ff);--mut:light-dark(#5c6191,#a9addb);--line:light-dark(#dfe2f7,#2b3061);--lav:light-dark(#e6e8fb,#232857);--hd:light-dark(#3b46a0,#1a1f4d);--nav:light-dark(#fff,#12152e);--inp:light-dark(#fff,#12152e)}
+:root[data-pal=moutarde]{--vi:#8e2f45;--fu:#b8691f;--fud:#86480f;--ye:#f2d16b;--yi:#3a1a12;--sub:#f5d9cf;--secd:#f2b8a8;--bg:light-dark(#fbf4e6,#1c140c);--card:light-dark(#fff,#2a1f14);--ink:light-dark(#3a1a12,#f8efe2);--mut:light-dark(#86675a,#cbb19c);--line:light-dark(#f0e0c4,#4a3624);--lav:light-dark(#f6e8d2,#3a2a1b);--hd:light-dark(#8e2f45,#3a1520);--nav:light-dark(#fff,#20170e);--inp:light-dark(#fff,#20170e)}
+:root[data-pal=jungle]{--vi:#1c5246;--fu:#c9677b;--fud:#96465a;--ye:#f6dcdc;--yi:#123a31;--sub:#f6dcdc;--secd:#f3c1c8;--bg:light-dark(#f7f3f1,#0c1a16);--card:light-dark(#fff,#152a24);--ink:light-dark(#123a31,#eef6f2);--mut:light-dark(#5f7a72,#a6c2b9);--line:light-dark(#e6dfdb,#24443b);--lav:light-dark(#efe6e3,#1d3a32);--hd:light-dark(#1c5246,#10302a);--nav:light-dark(#fff,#0f211c);--inp:light-dark(#fff,#0f211c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -28,7 +30,7 @@ h1,h2,h3{line-height:1.1;margin:0}
 .mut{color:var(--mut);font-size:14px}
 .btn{border:0;border-radius:14px;min-height:44px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--lav);color:var(--ink)}
 .btn.go{background:var(--fu);color:#fff;box-shadow:0 4px 0 var(--fud)}.btn.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--fud)}
-.btn.ye{background:var(--ye);color:var(--yeink)}
+.btn.ye{background:var(--ye);color:var(--yi)}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
 :focus-visible{outline:3px solid var(--fu);outline-offset:2px}
 input,select,textarea{font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--inp);width:100%;min-height:44px}
@@ -41,12 +43,13 @@ input,select,textarea{font-size:16px;border:1.5px solid var(--line);border-radiu
 header{background:var(--hd);border-bottom:3px solid var(--fu);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 18px;border-radius:0 0 26px 26px}
 header .row{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto}
 .logo{font-weight:800;font-size:clamp(17px,5vw,28px);line-height:1.1;letter-spacing:.5px;color:var(--ye);text-shadow:2px 2px 0 var(--fu)}
-.logo small{display:block;font-size:12px;color:var(--soft);text-shadow:none;font-weight:500;letter-spacing:0}
+.logo small{display:block;font-size:12px;color:var(--sub);text-shadow:none;font-weight:500;letter-spacing:0}
 main{max-width:760px;margin:0 auto;padding:16px 14px}
 </style>
 <header><div class="row"><div class="logo">PLANIFICATOR 3000<small id="hdate">Ton planning de révisions</small></div><div style="display:flex;gap:6px;flex:none"><button class="btn sm" id="undoB" hidden data-act="undo" aria-label="Annuler la dernière action" title="Annuler" style="background:#ffffff22;color:#fff;width:40px;padding:0;font-size:20px">↶</button><button class="btn sm" data-tab="aide" aria-label="Commencer ici" style="background:#ffffff22;color:#fff;width:40px;padding:0;font-size:18px">?</button><button class="btn ye sm" data-act="gen" style="padding:6px 10px">Générer</button></div></div></header>
 
 <main id="app"><p class="mut">Chargement…</p></main>
+<p style="text-align:center;margin:4px 0 18px;font-size:13px"><a href="confidentialite.html" style="color:var(--mut)">Politique de confidentialité</a></p>
 
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
@@ -67,17 +70,23 @@ nav button[aria-current=page]{color:var(--fu);font-weight:700}
 #ov.on{display:flex}
 #sheet{background:var(--card);width:100%;max-width:620px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
 #sheet h3{font-size:20px;margin-bottom:12px}
+#don{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;background:var(--card);color:var(--ink);border:2px solid var(--ye);border-radius:20px;padding:16px 16px 10px;z-index:19;box-shadow:0 10px 30px #0004;animation:donin .35s ease-out}
+#don b{display:block;font-size:17px;padding-right:34px}#don p{margin:6px 0 0;font-size:15px}#don .acts{margin-top:10px}
+#don .dx{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;border-radius:50%;background:var(--lav);font-size:20px;cursor:pointer}
+#don .dn{display:block;margin:6px auto 0;border:0;background:none;color:var(--mut);font-size:13px;text-decoration:underline;min-height:36px;cursor:pointer}
+@keyframes donin{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--vi);color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;max-width:92vw;display:none;z-index:20;box-shadow:0 6px 20px #0004}
 .f{display:grid;gap:4px;margin-bottom:12px}.f>span{font-size:14px;font-weight:600}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.acts .btn{flex:1 1 120px}
 </style>
 <div id="ov"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
-<div id="maj" hidden style="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:30;background:var(--ye);color:var(--yeink);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px #0005"><b>Nouvelle version disponible !</b><button class="btn go sm" data-act="maj">Mettre à jour</button></div>
+<div id="don" hidden role="dialog" aria-labelledby="don-t"><button class="dx" data-act="donx" aria-label="Fermer">×</button><b id="don-t">Le planner t'aide à tenir le rythme ?</b><p>Il est gratuit et le restera. Si tu veux soutenir son autrice, tu peux participer du montant que tu veux.</p><div class="acts"><a class="btn go" id="don-go" href="https://www.paypal.com/qrcodes/managed/edfd8cdc-e8af-4407-8e5f-46e913c7b54d" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Participer sur PayPal</a><button class="btn" data-act="donx">Plus tard</button></div><button class="dn" data-act="donnever">Ne plus me le proposer</button></div>
+<div id="maj" hidden style="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:30;background:var(--ye);color:var(--yi);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px #0005"><b>Nouvelle version disponible !</b><button class="btn go sm" data-act="maj">Mettre à jour</button></div>
 
 <style>
 .sec{font-size:20px;font-weight:800;margin:22px 0 10px;color:var(--vi)}
-:root:not([data-theme=light]) .sec{color:light-dark(var(--vi),var(--sec2))}
+:root:not([data-theme=light]) .sec{color:light-dark(var(--vi),var(--secd))}
 .dnav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .dnav h2{flex:1;font-size:22px;text-align:center}
 .dnav .btn{width:44px;padding:0}
@@ -100,7 +109,11 @@ nav button[aria-current=page]{color:var(--fu);font-weight:700}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
 #cf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:cf 1.4s cubic-bezier(.2,.6,.4,1) forwards}
 @keyframes cf{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
-.pals{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pal{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.pal[aria-pressed=true]{border-color:var(--fu)}.pal span{display:flex}.pal i{width:18px;height:18px;border-radius:50%;margin-right:-5px;border:2px solid var(--card)}
+/* couleurs */
+.pals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0}
+.pal{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 6px;min-height:64px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer}
+.pal[aria-pressed=true]{border-color:var(--fu);box-shadow:0 0 0 2px var(--fu)}
+.pal .sw{display:flex;gap:3px}.pal .sw i{width:18px;height:18px;border-radius:50%;border:1px solid #0002}
 .chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--lav);margin:0 4px 4px 0}
 .tc{font-size:14px;color:var(--mut);margin-top:4px}
 .more{border:0;background:none;color:var(--mut);font-size:22px;line-height:1;width:44px;height:44px;flex:none;cursor:pointer;border-radius:12px}
@@ -478,12 +491,14 @@ const fs=n=>fd(n,{weekday:'short',day:'numeric',month:'short'});
 const uid=()=>Math.random().toString(36).slice(2,10);
 const JOURS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 
-const APP_V='1.3.1';let installEvt=null;
+const APP_V='1.1';const gc=(n,t)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:t,event:true})}catch(e){}};let installEvt=null;
 let theme='auto';try{theme=localStorage.getItem('planificator3000:theme')||'auto'}catch(e){}
-let pal='pop';try{pal=localStorage.getItem('planificator3000:pal')||'pop'}catch(e){}
 let sons=true;try{sons=localStorage.getItem('planificator3000:sons')!=='0'}catch(e){}
-const PALS=[['pop','Pop',['#3c1f6a','#e8358a','#ffd400']],['royal','Royal',['#3b46a0','#d9597e','#ffc8d6']],['moutarde','Moutarde',['#8e2f45','#f2d16b','#b8691f']],['jungle','Jungle',['#1c5246','#f6dcdc','#c9677b']]];
-const applyTheme=()=>{const m=document.querySelector('meta[name=theme-color]');if(theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme;if(pal==='pop')delete document.documentElement.dataset.pal;else document.documentElement.dataset.pal=pal;if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--vi').trim()||'#3c1f6a'};applyTheme();
+const PALS=[['pop','Pop','#3c1f6a','#e8358a','#ffd400'],['royal','Royal','#3b46a0','#d9597e','#ffc8d6'],['moutarde','Moutarde','#8e2f45','#f2d16b','#b8691f'],['jungle','Jungle','#1c5246','#f6dcdc','#c9677b']];
+let pal='pop';try{pal=localStorage.getItem('planificator3000:pal')||'pop'}catch(e){}
+if(!['pop','royal','moutarde','jungle'].includes(pal))pal='pop';
+const applyPal=()=>{if(pal==='pop')delete document.documentElement.dataset.pal;else document.documentElement.dataset.pal=pal;const m=document.querySelector('meta[name=theme-color]');const P=PALS.find(x=>x[0]===pal)||PALS[0];if(m)m.content=P[2]};applyPal();
+const applyTheme=()=>{const m=document.querySelector('meta[name=theme-color]');if(theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme};applyTheme();
 const lundiVu=()=>{const T=TODAY();return mondayOf_(T)+(weekday_(T)===0||weekday_(T)===6?7:0)};
 let pview='semaine',pmat='',wk=lundiVu(),wstep=0,ouvert=false,S=null,stockOK=true,tab='jour',day=TODAY(),pfil='avenir';
 
@@ -491,7 +506,7 @@ const DUR0={J0:60,R:30,S:30,P:90,D:120,M:60};
 function vierge(){return{debut:'',fin:'',heures:[2,2,2,2,2,0,0],dur:Object.assign({},DUR0),sprint:5,inter:[1,3,7,14,30,60],off:[],cours:[],rendus:[],taches:[],notes:[],disc:{}}}
 function load(){try{const r=localStorage.getItem(K);if(r)return JSON.parse(r)}catch(e){stockOK=false}return null}
 let hist=[],prevJ=null;
-function persist(j){try{localStorage.setItem(K,j)}catch(e){stockOK=false}}
+function persist(j,fromCloud){try{localStorage.setItem(K,j);if(!fromCloud)localStorage.setItem(K+':maj',String(Date.now()))}catch(e){stockOK=false}if(!fromCloud&&typeof gPlan==='function')gPlan()}
 function save(){const j=JSON.stringify(S);if(prevJ!==null&&prevJ!==j){hist.push(prevJ);if(hist.length>30)hist.shift()}prevJ=j;persist(j);majUndo()}
 function majUndo(){const b=$('#undoB');if(b)b.hidden=!hist.length}
 function annuler(){if(!hist.length)return;const j=hist.pop();S=JSON.parse(j);prevJ=j;persist(j);majUndo();keep();toast('Dernière action annulée.')}
@@ -528,7 +543,7 @@ function planifie(T){
  chs.forEach((c,i)=>{if(res.discovery[i]!=null)S.disc[c.matiere+'|'+c.chapitre]=iso(res.discovery[i])});
  return res}
 
-function generer(direct){
+function generer(direct){gc('planning-genere','Planning généré');
  const start=ser(S.debut),end=ser(S.fin);
  if(!start||!end||end<start){toast('Indique une date de début et une date de fin dans Réglages.');go('reglages');return}
  if(!capArr().some(x=>x>0)){toast('Indique au moins un jour avec du temps de travail dans Réglages.');go('reglages');return}
@@ -592,7 +607,7 @@ V.jour=()=>{
  let h=`<div class="dnav"><button class="btn" data-act="dprev" aria-label="Jour précédent">‹</button><h2>${D===T?'Aujourd\'hui':esc(up(fd(D)))}</h2><button class="btn" data-act="dnext" aria-label="Jour suivant">›</button></div>`;
  if(D===T)h+=`<p class="mut" style="text-align:center;margin:-6px 0 12px">${esc(up(fd(D)))}</p>`;
  else h+=`<p style="text-align:center;margin:-6px 0 12px"><button class="btn sm" data-act="dtoday">Revenir à aujourd'hui</button></p>`;
- h+=dirtyB();
+ h+=inappCarte()+dirtyB()+(INAPP?'':gBarre());
  if(!S.taches.length)return h+`<div class="card empty"><b>Pas encore de planning</b>Remplis tes Réglages, puis touche « Générer ».<div class="acts"><button class="btn go" data-tab="reglages">Aller aux réglages</button></div></div>`;
  if(chrono){const ct=S.taches.find(x=>x.id===chrono.id);if(ct)h+=`<div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between"><span>⏱ <b id="chrmini">${chrTxt()}</b> · ${esc(ct.tache)}</span><button class="btn go sm" data-act="chrO">Ouvrir</button></div>`}
  if(jd){const mv=du.filter(t=>t.suite==='reporté'&&!t.fait).length;h+=`<div class="card" style="background:var(--lav)"><b>🌿 Journée allégée</b><p style="margin:4px 0 0">Juste l'essentiel aujourd'hui, et c'est déjà bien. ${mv?mv+' tâche'+(mv>1?'s ont':' a')+' été replacée'+(mv>1?'s':'')+' dans les prochains jours.':''}</p></div>`}
@@ -680,7 +695,7 @@ V.reel=()=>{if(!S.taches.length)return'';const m=mesures(),ks=Object.keys(TYL).f
   const prop=x.n>=3&&Math.abs(sug-cur)>=5&&Math.abs(x.r/x.p-1)>=.15;
   return`<div class="bar"><div class="h"><span>${TYL[k]}</span><span>${x.n} mesure${x.n>1?'s':''}</span></div><div class="mut">Prévu ${fmtD(cur)} · en vrai ${fmtD(moy)} en moyenne</div>${prop?`<button class="btn sm" style="margin-top:6px" data-act="adj" data-k="${k}" data-v="${sug}">Passer à ${fmtD(sug)}</button>`:''}</div>`}).join('');
  return h+`<p class="mut cal" style="margin:6px 0 0;font-size:13px">Une proposition apparaît à partir de 3 mesures, si l'écart est net.</p></div>`};
-V.aide=()=>`<div class="card" style="background:var(--vi);color:#fff"><h2 style="font-size:26px;color:var(--ye)">Commencer ici</h2><p style="margin:8px 0 0;color:var(--soft)">Tu indiques ce que tu peux faire chaque jour, tes cours et tes rendus. Le planner répartit les chapitres à découvrir, les révisions espacées, les séances de tes rendus et tes devoirs blancs jusqu'à tes examens, te dit si tout rentre à temps, puis s'adapte quand tu prends du retard.</p></div>
+V.aide=()=>`<div class="card" style="background:var(--vi);color:#fff"><h2 style="font-size:26px;color:var(--ye)">Commencer ici</h2><p style="margin:8px 0 0;color:var(--sub)">Tu indiques ce que tu peux faire chaque jour, tes cours et tes rendus. Le planner répartit les chapitres à découvrir, les révisions espacées, les séances de tes rendus et tes devoirs blancs jusqu'à tes examens, te dit si tout rentre à temps, puis s'adapte quand tu prends du retard.</p></div>
 <div class="sec">Pour démarrer</div><div class="card">
 <p style="margin-top:0"><b>1.</b> Au premier lancement, « Créer mon planning » te guide pas à pas. Tu peux aussi charger un exemple pour voir comment ça marche (Réglages › Charger l'exemple), puis tout effacer avec Repartir de zéro.</p>
 <p><b>2.</b> Dans Réglages, remplis les six blocs : les dates de début et de fin (ton dernier examen), le temps que tu peux réviser chaque jour (0 = repos) et la durée des tâches, tes cours avec leurs chapitres et la date du partiel, tes jours sans travail, tes rendus avec le nombre de séances par semaine et la date de rendu, et l'espacement des révisions (les valeurs par défaut conviennent très bien).</p>
@@ -704,15 +719,15 @@ V.aide=()=>`<div class="card" style="background:var(--vi);color:#fff"><h2 style=
 <p style="margin-bottom:0">Une tâche passée laissée sans rien reste « à replacer » : c'est toi qui décides quoi en faire, quand tu veux.</p></div>
 <div class="sec">Les couleurs</div><div class="card">${[['var(--ok)','Tâche faite'],['var(--ko)','Tâche passée, à replacer'],['var(--or)','Tâche rattrapée ou finie plus tard'],['var(--pa)','Tâche commencée, à reprendre'],['var(--gr)','Tâche sautée ou reportée']].map(([c,l])=>`<div style="display:flex;gap:10px;align-items:center;margin:6px 0"><span style="width:22px;height:22px;border-radius:7px;background:${c};border:1px solid var(--line);flex:none"></span>${l}</div>`).join('')}</div>
 <div class="sec">Installer l'appli</div><div class="card"><p style="margin-top:0">Pour l'avoir sur ton écran d'accueil, comme une vraie appli (elle marche aussi sans connexion) :</p><p><b>iPhone</b> (avec Safari) : bouton Partager, puis « Sur l'écran d'accueil ».</p><p style="margin-bottom:0"><b>Android</b> (avec Chrome) : menu ⋮, puis « Installer l'application ».</p>${installEvt?'<button class="btn go" style="width:100%;margin-top:12px" data-act="install">Installer maintenant</button>':''}</div>
-<div class="sec">Tes données</div><div class="card"><p style="margin:0">Elles restent sur cet appareil, rien n'est envoyé ailleurs. Pense à faire une sauvegarde de temps en temps (Réglages › Sauvegarder), et pour passer sur un autre appareil.</p></div>
+<div class="sec">Tes données</div><div class="card"><p style="margin:0">Elles restent sur cet appareil, rien n'est envoyé ailleurs. Pense à faire une sauvegarde de temps en temps (Réglages › Sauvegarder), et pour passer sur un autre appareil.${GCLIENT?' Tu peux aussi connecter ton compte Google (Réglages › Mes données) : ton planning est alors copié dans un dossier caché de ton Drive, et tu le retrouves sur tous tes appareils. Le planner n\'a pas accès à tes autres fichiers.':''}</p><p style="margin:8px 0 0"><a href="confidentialite.html" style="color:var(--fu);font-weight:700">Politique de confidentialité</a></p></div>
 <div class="sec">Participation libre</div><div class="card" style="background:var(--lav)"><p style="margin:0">Ce planner est gratuit. S'il t'aide à tenir ton semestre, tu peux participer du montant que tu veux sur <a href="https://www.paypal.com/qrcodes/managed/edfd8cdc-e8af-4407-8e5f-46e913c7b54d" style="color:var(--fu);font-weight:700">PayPal (clique ici)</a>. Merci !</p></div>
 <div class="sec">Contact</div><div class="card"><p style="margin:0">Une question, un bug, une idée ? Écris à <b>caboucabou@proton.me</b>, ou contacte <b>minicabou</b> sur le Discord de l'IED.</p></div>
 <button class="btn go" style="width:100%;margin-top:6px" data-tab="jour">C'est parti !</button><p class="mut" style="text-align:center;font-size:13px">Version ${APP_V}</p>`;
-V.bienvenue=()=>`<div class="card" style="background:var(--hd);color:#fff;text-align:center;padding:28px 18px">
+V.bienvenue=()=>inappCarte()+`<div class="card" style="background:var(--hd);color:#fff;text-align:center;padding:28px 18px">
 <div class="logo" style="font-size:30px">PLANIFICATOR 3000</div>
-<p style="color:var(--soft);margin:14px 0 0">Ton planning de révisions, calculé pour toi : les chapitres à découvrir, les révisions au bon moment selon la courbe de l'oubli, tes rendus et tes devoirs blancs, jusqu'à tes partiels.</p></div>
+<p style="color:var(--sub);margin:14px 0 0">Ton planning de révisions, calculé pour toi : les chapitres à découvrir, les révisions au bon moment selon la courbe de l'oubli, tes rendus et tes devoirs blancs, jusqu'à tes partiels.</p></div>
 <button class="btn go" style="width:100%;min-height:58px;font-size:18px;margin:6px 0 12px" data-act="wstart">Créer mon planning</button>
-<button class="btn" style="width:100%;margin-bottom:12px" data-act="ex2">Voir d'abord un exemple</button>
+<button class="btn" style="width:100%;margin-bottom:12px" data-act="ex2">Voir d'abord un exemple</button>${GCLIENT&&!INAPP?'<button class="btn" style="width:100%;margin-bottom:12px" data-act="gcon">J\'ai déjà un planning sauvegardé sur Google</button>':''}
 <p class="mut" style="text-align:center">Ça prend environ 3 minutes. Tu pourras tout modifier ensuite dans Réglages.</p>`;
 const WT=['Tes dates','Tes jours de travail','Tes cours','Tes rendus','Tes jours sans travail','C\'est prêt !'];
 V.wiz=()=>{
@@ -758,10 +773,9 @@ V.reglages=()=>{
  {const P=pomoR(),pm=S.minuteur==='pomo';h+=`<div class="sec">Minuteur</div><div class="card"><div class="tabs" role="group" aria-label="Minuteur par défaut" style="margin:0">${[['duree','⏱ Durée prévue'],['pomo','🍅 Pomodoro']].map(([k,l])=>`<button data-act="mmode" data-k="${k}" aria-pressed="${(pm?'pomo':'duree')===k}">${l}</button>`).join('')}</div>
  <p class="mut" style="margin:8px 0 0">${pm?'Pomodoro : des tours de travail coupés par des pauses, jusqu\'à ce que tu touches « J\'ai fini ». Une pause longue tous les 4 tours.':'Le minuteur compte la durée prévue de la tâche, puis te prévient.'} Tu peux aussi changer en lançant le minuteur.</p>
  ${pm?`<div class="g2" style="margin-top:8px;grid-template-columns:1fr 1fr 1fr"><label class="f"><span>Travail</span><input type="number" min="5" max="90" inputmode="numeric" data-f="pomo.t" value="${P.t}"></label><label class="f"><span>Pause</span><input type="number" min="1" max="30" inputmode="numeric" data-f="pomo.p" value="${P.p}"></label><label class="f"><span>Pause longue</span><input type="number" min="1" max="60" inputmode="numeric" data-f="pomo.l" value="${P.l}"></label></div><p class="mut" style="margin:4px 0 0;font-size:13px">En minutes.</p>`:''}</div>`}
- h+=`<div class="sec">Affichage</div><div class="card"><div class="tabs" role="group" aria-label="Thème" style="margin:0">${[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button data-act="theme" data-k="${k}" aria-pressed="${theme===k}">${l}</button>`).join('')}</div><p class="mut" style="margin:8px 0 0">Automatique suit le réglage de ton téléphone.</p>
- <p style="margin:14px 0 6px;font-weight:700">Couleurs</p><div class="pals">${PALS.map(([k,l,c])=>`<button class="pal" data-act="pal" data-k="${k}" aria-pressed="${pal===k}"><span>${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${l}</button>`).join('')}</div>
+ h+=`<div class="sec">Affichage</div><div class="card"><b>Couleurs</b><div class="pals" role="group" aria-label="Couleurs">${PALS.map(([k,l,a,b,c])=>`<button class="pal" data-act="pal" data-k="${k}" aria-pressed="${pal===k}"><span class="sw"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${c}"></i></span>${l}</button>`).join('')}</div><b style="display:block;margin-top:14px">Mode</b><div class="tabs" role="group" aria-label="Thème" style="margin:0">${[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button data-act="theme" data-k="${k}" aria-pressed="${theme===k}">${l}</button>`).join('')}</div><p class="mut" style="margin:8px 0 0">Automatique suit le réglage de ton téléphone.</p>
  <label class="sw"><input type="checkbox" class="chk" data-act="sons" ${sons?'checked':''}>Sons</label><p class="mut" style="margin:0 0 0 42px;font-size:14px">Un petit son quand tu coches une tâche et à la fin du minuteur.</p></div>`;
- h+=`<div class="sec">Mes données</div><div class="card"><p class="mut" style="margin-top:0">Tes données restent sur cet appareil. Pense à faire une sauvegarde de temps en temps, et pour passer sur un autre appareil.</p>${stockOK?'':'<p style="color:#d0342c;font-weight:700">Ce navigateur ne permet pas d\'enregistrer : fais une sauvegarde avant de fermer.</p>'}
+ h+=`<div class="sec">Mes données</div>${gCarte()}<div class="card"><p class="mut" style="margin-top:0">${G.on?'Tes données sont gardées sur cet appareil et copiées sur ton Google Drive. Tu peux aussi faire une sauvegarde à la main.':'Tes données restent sur cet appareil. Pense à faire une sauvegarde de temps en temps, et pour passer sur un autre appareil.'}</p>${stockOK?'':'<p style="color:#d0342c;font-weight:700">Ce navigateur ne permet pas d\'enregistrer : fais une sauvegarde avant de fermer.</p>'}
   <div class="acts"><button class="btn" data-act="exp">Sauvegarder</button><button class="btn" data-act="imp">Restaurer</button></div><div class="acts"><button class="btn" data-act="ex">Charger l'exemple</button><button class="btn" data-act="zero">Repartir de zéro</button></div></div>
   <button class="btn" style="width:100%" data-tab="aide">Commencer ici : mode d'emploi et contact</button>`;
  return h};
@@ -793,7 +807,7 @@ function editT(t,isNew){
  ${isNew?'':`<label class="f"><span>Temps réel (minutes, facultatif)</span><input type="number" name="reel" min="1" max="600" inputmode="numeric" value="${+t.reel>0?t.reel:''}" placeholder="Combien de temps ça t'a vraiment pris"></label>`}
  ${isNew?'':`<label class="f"><span>Suite</span><select name="suite" id="fsuite"><option value="">— (rien de spécial)</option>${['reporté','partiellement fait','sauté'].map(s=>`<option ${s===t.suite?'selected':''}>${s}</option>`).join('')}</select></label>
  <div id="fsup" style="${aReprendre_(t.suite)?'':'display:none'}"><label class="f"><span>Nouvelle date</span><input type="date" name="nouvelle" value="${esc(t.nouvelle)}" class="${t.nouvelle?'':'vide'}" oninput="this.classList.toggle('vide',!this.value)"></label><label class="f"><span>Où reprendre</span><input name="ou" value="${esc(t.ou)}" placeholder="Ex. : reprendre à la question 6"></label></div>`}
- ${!isNew&&echangeable(t,TODAY())?`<button type="button" class="btn" style="width:100%;margin-top:4px" data-act="ex" data-id="${t.id}">↔ Échanger avec une autre tâche</button>`:''}
+ ${!isNew&&echangeable(t,TODAY())?`<button type="button" class="btn" style="width:100%;margin-top:4px" data-act="xch" data-id="${t.id}">↔ Échanger avec une autre tâche</button>`:''}
  <div class="acts">${isNew||t.key?'':`<button type="button" class="btn" data-act="tdel" data-id="${t.id}">Supprimer</button>`}<button type="button" class="btn" data-act="no">Annuler</button><button class="btn go">Enregistrer</button></div></form>`);
  const f=$('#tform');const su=$('#fsuite');
  if(su)su.onchange=()=>{const r=aReprendre_(su.value);$('#fsup').style.display=r?'':'none';if(su.value==='partiellement fait'&&!f.nouvelle.value)f.nouvelle.value=nouvelleAuto(t);f.nouvelle.classList.toggle('vide',!f.nouvelle.value);if(su.value==='reporté')f.nouvelle.focus()};
@@ -962,6 +976,12 @@ document.addEventListener('click',e=>{
  const R=()=>{save();keep()};
  switch(a){
   case'gen':generer();break;
+  case'gcon':gConnecter();break;
+  case'donx':donCache();break;
+  case'donnever':D.jamais=true;dSave();donCache();toast('C\'est noté, la bulle ne reviendra plus. Le lien reste dans l\'aide.');break;
+  case'cplien':(navigator.clipboard?navigator.clipboard.writeText(URLAPP):Promise.reject()).then(()=>toast('Lien copié : colle-le dans Safari ou Chrome.'),()=>toast('Copie ce lien : '+URLAPP));break;
+  case'gsync':gSync(true);break;
+  case'gdeco':gDeco();break;
   case'undo':annuler();break;
   case'yes':{const c=close;close=null;hide();c&&c(true);break}
   case'no':hide();break;
@@ -972,8 +992,8 @@ document.addEventListener('click',e=>{
   case'wprev':wk-=7;render();break;case'wnext':wk+=7;render();break;case'wtoday':wk=lundiVu();render();break;
   case'tgl':ouvert=!ouvert;keep();break;
   case'jd':jdure();break;
-  case'pal':pal=b.dataset.k;try{localStorage.setItem('planificator3000:pal',pal)}catch(x){}applyTheme();keep();break;
-  case'ex':echanger(b.dataset.id);break;
+  case'pal':pal=b.dataset.k;try{localStorage.setItem('planificator3000:pal',pal)}catch(x){}applyPal();keep();break;
+  case'xch':echanger(b.dataset.id);break;
   case'exgo':exgo(b.dataset.a,b.dataset.b);break;
   case'chr':{const t=S.taches.find(x=>x.id===b.dataset.id);if(chrono&&chrono.id!==t.id){ask('Changer de tâche ?','Un minuteur tourne déjà sur une autre tâche. Il sera arrêté.','Changer').then(ok=>{if(ok){chrStop(false);chrStart(t)}})}else if(chrono)chrOpen();else chrStart(t);break}
   case'chrO':chrOpen();break;
@@ -1025,14 +1045,105 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on'))hide()});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')hide()});
 
+/* ---------- navigateur intégré (Instagram, Facebook, TikTok…) ---------- */
+const UA=navigator.userAgent||'';
+const INAPP=/Instagram|FBAN|FBAV|FB_IAB|Messenger|TikTok|musical_ly|Snapchat|LinkedInApp|Pinterest|Line\//i.test(UA);
+const ANDR=/Android/i.test(UA);
+const URLAPP='https://minicabou.github.io/panificator-3000/';
+const inappCarte=()=>!INAPP?'':`<div class="card" style="background:var(--ye);color:var(--yi)"><b>Ouvre le planner dans ton navigateur</b><p style="margin:6px 0 0">Tu es dans le navigateur d'Instagram (ou d'une autre appli). Ici, ton planning n'est pas celui de ton téléphone, la connexion Google est bloquée, et l'appli ne peut pas s'installer.</p>${ANDR?`<div class="acts"><a class="btn go" style="text-decoration:none;display:inline-flex;align-items:center" href="intent://minicabou.github.io/panificator-3000/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(URLAPP)};end">Ouvrir dans Chrome</a></div><p style="margin:8px 0 0;font-size:14px">Si rien ne se passe : touche ⋮ en haut à droite, puis « Ouvrir dans le navigateur ».</p>`:`<p style="margin:8px 0 0">Touche <b>⋯</b> en haut à droite, puis <b>« Ouvrir dans le navigateur externe »</b> (ou « Ouvrir dans Safari »).</p>`}<div class="acts"><button class="btn sm" data-act="cplien" style="background:#fff;color:#21133b">Copier le lien</button></div></div>`;
+
+/* ---------- sauvegarde Google Drive ---------- */
+/* Colle ici l'« ID client » de ton projet Google Cloud (il finit par .apps.googleusercontent.com). Vide = option cachée. */
+const GCLIENT='86693779019-h0c31e142uj6ckl47mum1ugbp64ohsau.apps.googleusercontent.com';
+const GSCOPE='https://www.googleapis.com/auth/drive.appdata',GFILE='planificator3000.json',GK='planificator3000:google';
+const G={on:false,tok:null,exp:0,id:null,busy:false,t:null,etat:'',last:null,lib:null,client:null};
+try{const g=JSON.parse(localStorage.getItem(GK)||'null');if(g&&g.on){G.on=true;G.id=g.id||null;G.last=g.last||null}}catch(e){}
+const gSaveCfg=()=>{try{localStorage.setItem(GK,JSON.stringify({on:G.on,id:G.id,last:G.last}))}catch(e){}};
+const majLoc=()=>{try{return +localStorage.getItem(K+':maj')||0}catch(e){return 0}};
+const gOk=()=>G.tok&&Date.now()<G.exp-60000;
+const hm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+function gLib(){if(G.lib)return G.lib;G.lib=new Promise((ok,ko)=>{if(window.google&&google.accounts)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>ok();s.onerror=()=>{G.lib=null;ko(new Error('lib'))};document.head.appendChild(s)});return G.lib}
+function gToken(consent){return gLib().then(()=>new Promise((ok,ko)=>{
+ if(!G.client)G.client=google.accounts.oauth2.initTokenClient({client_id:GCLIENT,scope:GSCOPE,callback:()=>{}});
+ G.client.callback=r=>{if(r&&r.access_token){G.tok=r.access_token;G.exp=Date.now()+((+r.expires_in||3600)*1000);ok()}else ko(new Error((r&&r.error)||'refus'))};
+ G.client.error_callback=e=>ko(new Error((e&&e.type)||'popup'));
+ G.client.requestAccessToken({prompt:consent?'consent':''})}))}
+async function gApi(url,opt){opt=opt||{};opt.headers=Object.assign({Authorization:'Bearer '+G.tok},opt.headers||{});const r=await fetch(url,opt);if(r.status===401){G.tok=null;throw new Error('jeton')}if(!r.ok)throw new Error('http '+r.status);return r}
+async function gTrouve(){const q=encodeURIComponent("name='"+GFILE+"'");const r=await gApi('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+q+'&fields=files(id)');const j=await r.json();G.id=j.files&&j.files[0]?j.files[0].id:null;return G.id}
+async function gLire(){if(!G.id&&!(await gTrouve()))return null;try{const r=await gApi('https://www.googleapis.com/drive/v3/files/'+G.id+'?alt=media');return await r.json()}catch(e){if(/404/.test(e.message)){G.id=null;return null}throw e}}
+async function gEcrire(){const corps=JSON.stringify({maj:majLoc(),S:JSON.parse(localStorage.getItem(K)||'null')});
+ if(G.id){await gApi('https://www.googleapis.com/upload/drive/v3/files/'+G.id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:corps});return}
+ const b='p3000'+Date.now(),meta=JSON.stringify({name:GFILE,parents:['appDataFolder']});
+ const r=await gApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:'--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+meta+'\r\n--'+b+'\r\nContent-Type: application/json\r\n\r\n'+corps+'\r\n--'+b+'--'});
+ G.id=(await r.json()).id}
+function gPrendre(d){S=Object.assign(vierge(),d.S);S.dur=Object.assign({},DUR0,S.dur||{});const j=JSON.stringify(S);hist=[];prevJ=j;persist(j,true);try{localStorage.setItem(K+':maj',String(d.maj||Date.now()))}catch(e){}majUndo()}
+function gEtat(m){G.etat=m;const e=$('#gstat');if(e)e.textContent=m;const b=$('#gbar');if(b)b.hidden=!(G.on&&!gOk())}
+async function gSync(geste){
+ if(!GCLIENT||!G.on||G.busy)return;
+ if(!navigator.onLine){gEtat('Hors connexion : ce sera synchronisé plus tard.');return}
+ G.busy=true;
+ try{
+  if(!gOk()){if(!geste){gEtat('Touche « Synchroniser » pour reprendre la sauvegarde.');return}gEtat('Connexion à Google…');await gToken(false)}
+  gEtat('Synchronisation…');
+  const d=await gLire(),loc=majLoc(),rm=d&&d.S?(d.maj||0):0;
+  let ici=null;try{ici=localStorage.getItem(K)}catch(e){}
+  const pareil=d&&d.S&&JSON.stringify(d.S)===ici;
+  const vide=!S.taches.length&&!S.cours.some(c=>c.nom);
+  const videD=!d||!d.S||(!(d.S.taches||[]).length&&!(d.S.cours||[]).some(c=>c&&c.nom));
+  if(pareil){G.last=Math.max(rm,loc);gSaveCfg()}
+  else if(videD){await gEcrire();G.last=majLoc();gSaveCfg()}
+  else if(vide){gPrendre(d);G.last=rm||Date.now();gSaveCfg();keep();toast('Planning récupéré depuis Google Drive.')}
+  else{
+   const touche=!G.last||loc>G.last, change=!G.last||rm>G.last;
+   let prendre;
+   if(touche&&change)prendre=await ask('Deux versions de ton planning','Ton planning n\'est pas le même sur cet appareil et sur ton Google Drive.<br><br>Version de Google Drive : modifiée le '+esc(new Date(rm).toLocaleString('fr-FR'))+'<br>Version de cet appareil : modifiée le '+esc(new Date(loc).toLocaleString('fr-FR'))+'<br><br>Laquelle garder ? L\'autre sera remplacée.','Garder celle de Google Drive');
+   else prendre=!touche;
+   if(prendre){gPrendre(d);G.last=rm||Date.now();gSaveCfg();keep();toast('Planning mis à jour depuis Google Drive.')}
+   else{await gEcrire();G.last=majLoc();gSaveCfg()}
+  }
+  gEtat('Sauvegardé sur Google Drive à '+hm(Date.now())+'.');
+ }catch(e){
+  if(/jeton/.test(e.message)){gEtat('Connexion expirée : touche « Synchroniser ».')}
+  else if(/popup|refus|access_denied/.test(e.message)){gEtat('Connexion à Google annulée.')}
+  else gEtat('La synchronisation n\'a pas marché. Réessaie plus tard.');
+ }finally{G.busy=false;const b=$('#gbar');if(b)b.hidden=!(G.on&&!gOk())}}
+function gPlan(){if(!GCLIENT||!G.on)return;clearTimeout(G.t);G.t=setTimeout(()=>{if(gOk())gSync(false);else gEtat('Modifications pas encore sauvegardées : touche « Synchroniser ».')},2500)}
+async function gConnecter(){
+ if(!navigator.onLine){toast('Il faut être connecté à internet.');return}
+ try{gEtat('Connexion à Google…');await gToken(true);G.on=true;G.last=null;gSaveCfg();keep();gc('google-connecte','Connexion Google');await gSync(true);if(tab==='bienvenue'){if(S.taches.length||S.cours.some(c=>c.nom))go('jour');else{toast('Aucun planning trouvé sur ce compte Google : crée le tien !');keep()}}else keep()}
+ catch(e){G.on=false;gSaveCfg();gEtat('');keep();toast(/lib/.test(e.message)?'Impossible de joindre Google. Vérifie ta connexion.':'Connexion à Google annulée.')}}
+function gDeco(){ask('Se déconnecter de Google ?','Ton planning reste sur cet appareil. La copie de Google Drive n\'est plus mise à jour, et tu pourras la retrouver en te reconnectant.','Se déconnecter').then(ok=>{if(!ok)return;
+ try{if(G.tok&&window.google)google.accounts.oauth2.revoke(G.tok,()=>{})}catch(e){}
+ G.on=false;G.tok=null;G.exp=0;G.last=null;gSaveCfg();gEtat('');keep();toast('Déconnectée de Google. Tes données restent ici.')})}
+addEventListener('online',()=>{if(G.on&&gOk())gSync(false)});
+setInterval(()=>{if(document.visibilityState==='visible'&&G.on&&gOk()&&!$('#ov').classList.contains('on'))gSync(false)},45000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&G.on&&gOk())gSync(false)});
+const gCarte=()=>!GCLIENT?'':INAPP?inappCarte():G.on?`<div class="card" style="background:var(--lav)"><b>☁️ Sauvegarde Google Drive activée</b><p class="mut" id="gstat" style="margin:6px 0 0">${esc(G.etat||(G.last?'Dernière synchronisation : '+new Date(G.last).toLocaleString('fr-FR')+'.':'Pas encore synchronisé.'))}</p><div class="acts"><button class="btn go" data-act="gsync">Synchroniser</button><button class="btn" data-act="gdeco">Se déconnecter</button></div></div>`
+ :`<div class="card" style="background:var(--lav)"><b>☁️ Sauvegarde Google Drive</b><p class="mut" style="margin:6px 0 0">Connecte ton compte Google pour sauvegarder ton planning et le retrouver sur ton téléphone comme sur ton ordinateur. Le planner range son fichier dans un dossier caché de ton Drive et n'a pas accès à tes autres documents.</p><p class="mut" id="gstat" style="margin:6px 0 0">${esc(G.etat)}</p><div class="acts"><button class="btn go" data-act="gcon">Se connecter avec Google</button></div></div>`;
+const gBarre=()=>!GCLIENT||!G.on?'':`<div class="card" id="gbar" ${gOk()?'hidden':''} style="background:var(--lav);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>☁️ Synchronise avec Google Drive pour récupérer tes dernières modifications.</span><button class="btn go sm" data-act="gsync">Synchroniser</button></div>`;
+
+
+/* ---------- bulle de participation (rare et discrète) ---------- */
+const DK='planificator3000:don';
+let D={jours:[],der:0,pause:21,jamais:false};
+try{D=Object.assign(D,JSON.parse(localStorage.getItem(DK)||'{}'))}catch(e){}
+const dSave=()=>{try{localStorage.setItem(DK,JSON.stringify(D))}catch(e){}};
+(function(){const T=TODAY();if(!D.jours.includes(T)){D.jours.push(T);if(D.jours.length>60)D.jours=D.jours.slice(-60);dSave()}})();
+function donPeut(){const T=TODAY();return !D.jamais&&!INAPP&&D.jours.length>=5&&(!D.der||T-D.der>=D.pause)&&tab==='jour'&&S.taches.length>0&&!$('#ov').classList.contains('on')}
+function donMontre(){if(!donPeut())return;D.der=TODAY();D.pause=21;dSave();$('#don').hidden=false}
+function donCache(){$('#don').hidden=true}
+$('#don-go').addEventListener('click',()=>{D.der=TODAY();D.pause=120;dSave();donCache()});
+setTimeout(donMontre,6000);
+
 /* ---------- démarrage ---------- */
 S=load();
 if(!S){S=vierge();tab='bienvenue'}else{const v=vierge();if(!S.heures&&Array.isArray(S.par))S.heures=S.par.map(n=>+n||0);S=Object.assign(v,S);S.dur=Object.assign({},DUR0,S.dur||{})}
 prevJ=JSON.stringify(S);
 const h=location.hash.slice(1);if(V[h])tab=h;
 render();majUndo();
+if(GCLIENT&&G.on)gEtat(G.last?'Dernière synchronisation : '+new Date(G.last).toLocaleString('fr-FR')+'.':'Pas encore synchronisé.');
 /* ---------- appli installable : hors connexion et mises à jour ---------- */
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(tab==='aide')keep()});
+addEventListener('appinstalled',()=>gc('installee','App installée'));addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(tab==='aide')keep()});
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&self===top){
  const montre=w=>{window._swWaiting=w;const b=$('#maj');if(b)b.hidden=false};
  navigator.serviceWorker.register('sw.js').then(reg=>{
