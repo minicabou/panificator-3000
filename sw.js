@@ -1,6 +1,6 @@
 // PLANIFICATOR 3000 : garde l'appli en mémoire pour qu'elle marche sans connexion.
 // Change VERSION à chaque mise en ligne : c'est ce qui déclenche « Nouvelle version disponible ».
-const VERSION = 'p3000-1.5.0';
+const VERSION = 'p3000-1.5.1';
 const FICHIERS = ['./', './index.html', './manifest.webmanifest', './montserrat.woff',
   './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png', './favicon.png'];
 
