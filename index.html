@@ -123,6 +123,9 @@ nav button[aria-current=page]{color:var(--fu);font-weight:700}
 
 <style>
 .day{margin:16px 0 6px;font-weight:800;font-size:15px;color:var(--mut)}
+.lnk{border:0;background:none;padding:0;color:var(--fu);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.dcap{border:0;background:var(--lav);color:var(--ink);border-radius:10px;padding:2px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:30px}
+.semr{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.semr:last-child{border:0}.semr .l{flex:1}.semr .l small{display:block;color:var(--mut);font-size:12px}.semr b{width:64px;text-align:center;font-variant-numeric:tabular-nums}.semr .btn{width:44px;padding:0}.semr.aj b{color:var(--fu)}
 .day.today{color:var(--fu)}
 .prow{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card);margin-bottom:6px;border:1px solid var(--line);cursor:pointer;width:100%;text-align:left}
 .prow .tt{font-weight:600;font-size:15px}
@@ -305,7 +308,9 @@ function planifier2_(input) {
 
   var off = {};
   (input.offDays || []).forEach(function (o) { off[o] = true; });
-  function cap(d) { return off[d] ? 0 : (input.capacity[weekday_(d)] || 0); }
+  var capDates = input.capDates || {};
+  // Temps de la semaine type, sauf pour les jours ajustés à la main
+  function cap(d) { return off[d] ? 0 : (capDates[d] != null ? capDates[d] : (input.capacity[weekday_(d)] || 0)); }
 
   // 2. Minutes déjà occupées par les tâches gardées
   var occ = {};
@@ -491,7 +496,7 @@ const fs=n=>fd(n,{weekday:'short',day:'numeric',month:'short'});
 const uid=()=>Math.random().toString(36).slice(2,10);
 const JOURS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 
-const APP_V='1.1';const gc=(n,t)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:t,event:true})}catch(e){}};let installEvt=null;
+const APP_V='1.5.0';const gc=(n,t)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:t,event:true})}catch(e){}};let installEvt=null;
 let theme='auto';try{theme=localStorage.getItem('planificator3000:theme')||'auto'}catch(e){}
 let sons=true;try{sons=localStorage.getItem('planificator3000:sons')!=='0'}catch(e){}
 const PALS=[['pop','Pop','#3c1f6a','#e8358a','#ffd400'],['royal','Royal','#3b46a0','#d9597e','#ffc8d6'],['moutarde','Moutarde','#8e2f45','#f2d16b','#b8691f'],['jungle','Jungle','#1c5246','#f6dcdc','#c9677b']];
@@ -503,7 +508,7 @@ const lundiVu=()=>{const T=TODAY();return mondayOf_(T)+(weekday_(T)===0||weekday
 let pview='semaine',pmat='',wk=lundiVu(),wstep=0,ouvert=false,S=null,stockOK=true,tab='jour',day=TODAY(),pfil='avenir';
 
 const DUR0={J0:60,R:30,S:30,P:90,D:120,M:60};
-function vierge(){return{debut:'',fin:'',heures:[2,2,2,2,2,0,0],dur:Object.assign({},DUR0),sprint:5,inter:[1,3,7,14,30,60],off:[],cours:[],rendus:[],taches:[],notes:[],disc:{}}}
+function vierge(){return{debut:'',fin:'',heures:[2,2,2,2,2,0,0],dur:Object.assign({},DUR0),sprint:5,inter:[1,3,7,14,30,60],off:[],cours:[],rendus:[],taches:[],notes:[],disc:{},cap:{},variable:false,semOk:{}}}
 function load(){try{const r=localStorage.getItem(K);if(r)return JSON.parse(r)}catch(e){stockOK=false}return null}
 let hist=[],prevJ=null;
 function persist(j,fromCloud){try{localStorage.setItem(K,j);if(!fromCloud)localStorage.setItem(K+':maj',String(Date.now()))}catch(e){stockOK=false}if(!fromCloud&&typeof gPlan==='function')gPlan()}
@@ -527,7 +532,10 @@ const durs=()=>{const d=Object.assign({},DUR0);Object.keys(S.dur||{}).forEach(k=
 const dT=t=>dureeDe_(t,durs());
 const fmtD=m=>{m=Math.round(m);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+String(r).padStart(2,'0'):'')};
 const offSet=()=>{const o={};S.off.forEach(x=>{const s=ser(x.d);if(s)o[s]=1});const j=ser(S.jd);if(j)o[j]=1;return o};
-const capOf=d=>{const o=offSet(),c=capArr();return o[d]?0:(c[weekday_(d)]||0)};
+const typeOf=d=>capArr()[weekday_(d)]||0;
+const capAj=d=>{const v=(S.cap||{})[iso(d)];return v==null?null:+v};
+const capOf=d=>{const o=offSet();if(o[d])return 0;const a=capAj(d);return a!=null?a:typeOf(d)};
+const capDates=()=>{const o={};Object.keys(S.cap||{}).forEach(k=>{const d=ser(k);if(d!=null)o[d]=+S.cap[k]});return o};
 const chapitres=()=>S.cours.flatMap(c=>c.chapitres.map((ch,j)=>({matiere:c.nom,chapitre:String(ch).trim(),niveau:(c.niv||[])[j]||''})).filter(x=>x.chapitre));
 const matieres=()=>S.cours.filter(c=>c.nom).map(c=>({name:c.nom,projet:0,devoir:ser(c.devoir),partiel:ser(c.partiel),diff:c.diff||'normal'})).concat(S.rendus.filter(r=>r.nom).map(r=>({name:r.nom,projet:Math.max(0,Math.floor(+r.seances||0)),fin:ser(r.date)})));
 
@@ -535,7 +543,7 @@ function planifie(T){
  const start=ser(S.debut),end=ser(S.fin);
  const chs=chapitres();
  const tasks=S.taches.map(t=>({date:ser(t.date)??start,matiere:t.matiere,tache:t.tache,comment:t.comment,fait:!!t.fait,suite:t.suite||'',nouvelle:ser(t.nouvelle),ou:t.ou||'',key:t.key||'',duree:t.duree||0,garde:!!t.garde,_id:t.id}));
- const res=planifier2_({today:T,start,end,capacity:capArr(),durees:durs(),sprint:+S.sprint||0,offsets:S.inter.map(Number),offDays:Object.keys(offSet()).map(Number),matieres:matieres(),chapters:chs,tasks});
+ const res=planifier2_({today:T,start,end,capacity:capArr(),capDates:capDates(),durees:durs(),sprint:+S.sprint||0,offsets:S.inter.map(Number),offDays:Object.keys(offSet()).map(Number),matieres:matieres(),chapters:chs,tasks});
  const lignes=res.kept.map(t=>{const o=S.taches.find(x=>x.id===t._id);const n=Object.assign({},o);if(t.nouvelleAuto)n.nouvelle=iso(t.nouvelle);return n})
   .concat(res.created.map(t=>({id:uid(),date:iso(t.date),matiere:t.matiere,tache:t.tache,comment:t.comment,fait:false,suite:'',nouvelle:'',ou:'',key:t.key,duree:t.duree})));
  lignes.forEach((l,i)=>l._o=i);lignes.sort((a,b)=>ser(a.date)-ser(b.date)||a._o-b._o);lignes.forEach(l=>delete l._o);
@@ -607,7 +615,7 @@ V.jour=()=>{
  let h=`<div class="dnav"><button class="btn" data-act="dprev" aria-label="Jour précédent">‹</button><h2>${D===T?'Aujourd\'hui':esc(up(fd(D)))}</h2><button class="btn" data-act="dnext" aria-label="Jour suivant">›</button></div>`;
  if(D===T)h+=`<p class="mut" style="text-align:center;margin:-6px 0 12px">${esc(up(fd(D)))}</p>`;
  else h+=`<p style="text-align:center;margin:-6px 0 12px"><button class="btn sm" data-act="dtoday">Revenir à aujourd'hui</button></p>`;
- h+=inappCarte()+dirtyB()+(INAPP?'':gBarre());
+ h+=inappCarte()+dirtyB()+(INAPP?'':gBarre())+semCarte(D,T);
  if(!S.taches.length)return h+`<div class="card empty"><b>Pas encore de planning</b>Remplis tes Réglages, puis touche « Générer ».<div class="acts"><button class="btn go" data-tab="reglages">Aller aux réglages</button></div></div>`;
  if(chrono){const ct=S.taches.find(x=>x.id===chrono.id);if(ct)h+=`<div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between"><span>⏱ <b id="chrmini">${chrTxt()}</b> · ${esc(ct.tache)}</span><button class="btn go sm" data-act="chrO">Ouvrir</button></div>`}
  if(jd){const mv=du.filter(t=>t.suite==='reporté'&&!t.fait).length;h+=`<div class="card" style="background:var(--lav)"><b>🌿 Journée allégée</b><p style="margin:4px 0 0">Juste l'essentiel aujourd'hui, et c'est déjà bien. ${mv?mv+' tâche'+(mv>1?'s ont':' a')+' été replacée'+(mv>1?'s':'')+' dans les prochains jours.':''}</p></div>`}
@@ -638,7 +646,7 @@ V.planning=()=>{
   h+=`<div class="dnav" style="margin-top:8px"><button class="btn" data-act="wprev" aria-label="Semaine précédente">‹</button><h2 style="font-size:18px">${esc(fd(wk,{day:'numeric',month:'short'}))} – ${esc(fd(fin,{day:'numeric',month:'short'}))}</h2><button class="btn" data-act="wnext" aria-label="Semaine suivante">›</button></div>`;
   if(wk!==lundiVu())h+=`<p style="text-align:center;margin:-6px 0 10px"><button class="btn sm" data-act="wtoday">Cette semaine</button></p>`;
   for(let d=wk;d<=fin;d++){const L=S.taches.filter(t=>ser(t.date)===d&&ok(t));const c=capOf(d),n=S.taches.filter(t=>ser(t.date)===d&&t.suite!=='sauté').reduce((a,t)=>a+dT(t),0);
-   h+=`<div class="day ${d===T?'today':''}" style="display:flex;justify-content:space-between"><span>${d===T?'Aujourd\'hui · ':''}${esc(up(fd(d,{weekday:'long',day:'numeric'})))}</span><span class="mut" style="font-weight:600">${c?fmtD(n)+' / '+fmtD(c):(n?fmtD(n):'repos')}</span></div>`;
+   h+=`<div class="day ${d===T?'today':''}" style="display:flex;justify-content:space-between"><span>${d===T?'Aujourd\'hui · ':''}${esc(up(fd(d,{weekday:'long',day:'numeric'})))}</span><button class="dcap" data-act="semE" data-w="${wk}" aria-label="Changer le temps de ce jour">${c?fmtD(n)+' / '+fmtD(c):(n?fmtD(n)+' / repos':'repos')}${capAj(d)!=null?' ✎':''}</button></div>`;
    h+=L.length?L.map(row).join(''):`<div class="mut" style="padding:4px 12px 8px">—</div>`}
   return h+`<button class="btn go fab" data-act="add">+ Tâche</button>`}
  h+=`<div class="tabs" role="group" aria-label="Période">${[['avenir','À venir'],['passe','Passé'],['tout','Tout']].map(([k,l])=>`<button data-act="pfil" data-k="${k}" aria-pressed="${pfil===k}">${l}</button>`).join('')}</div>`;
@@ -663,11 +671,15 @@ V.bilan=()=>{
   else if(vs.some(x=>x[0]==='x')){v='❌ Ça rentre au total, mais pas avant certaines échéances : regarde au-dessus.';c='x'}
   else if(r>.85||vs.some(x=>x[0]==='w')){v='⚠️ Ça rentre tout juste : peu de marge.';c='w'}
   else{v='✅ Ça rentre, avec '+fmtD(F.places-F.total)+' de marge.';c='v'}
+  const ajs=Object.keys(S.cap||{}).map(ser).filter(d=>d!=null&&d>=T&&d<=ser(S.fin)).sort((a,b)=>a-b);
+  let base='';if(ajs.length)base=`<p class="mut" style="margin:10px 0 0;font-size:13px">Calcul basé sur tes heures ajustées jusqu'au ${esc(fd(ajs[ajs.length-1],{day:'numeric',month:'long'}))}, puis sur ta semaine type.</p>`;
+  const sw=Object.keys(S.semOk||{}).map(ser).filter(w=>w!=null&&w<T&&w>=T-70);
+  if(sw.length>=3){let re=0,ty=0;sw.forEach(w=>{for(let d=w;d<w+7;d++){re+=capOf(d);ty+=typeOf(d)}});if(ty&&re<ty*.85)base+=`<p style="margin:8px 0 0;font-size:14px">💡 Ces dernières semaines, tu as eu en moyenne ${fmtD(re/sw.length)} par semaine, contre ${fmtD(ty/sw.length)} dans ta semaine type. Baisse-la un peu dans Réglages pour que le calcul reste juste.</p>`}
   h+=`<div class="sec">Faisabilité</div><div class="card"><div class="bar"><div class="h"><span>Remplissage</span><span>${Math.round(r*100)} %</span></div><div class="prog"><i style="width:${Math.min(100,r*100)}%"></i></div></div>
   <div class="kv"><span>Temps disponible</span><b>${fmtD(F.places)}</b></div><div class="kv"><span>Travail à placer</span><b>${fmtD(F.total)}</b></div>
   <div class="kv sub"><span>chapitres, révisions et sprints</span><span>${fmtD(F.nch)}</span></div><div class="kv sub"><span>séances des rendus</span><span>${fmtD(F.nr)}</span></div><div class="kv sub"><span>devoirs blancs</span><span>${fmtD(F.nd)}</span></div>
   <div class="kv"><span>Par semaine (travail / dispo)</span><b>${fmtD(F.total/F.sem)} / ${fmtD(F.places/F.sem)}</b></div>
-  <div class="big verd ${c}">${esc(v)}</div></div>`}
+  <div class="big verd ${c}">${esc(v)}</div>${base}</div>`}
  const w=S.taches.filter(t=>{const d=ser(t.date);return d>=T-7&&d<T&&t.suite!=='sauté'});
  const wf=w.filter(t=>t.fait&&!t.suite).length;
  const jt=[];for(let d=T-1;jt.length<10&&d>=Math.max(ser(S.debut)||0,T-60);d--)if(capOf(d)>0)jt.push(d);
@@ -753,7 +765,10 @@ V.reglages=()=>{
  const inp=(f,v,t,a)=>`<input type="${t||'text'}" data-f="${f}" value="${esc(v??'')}" class="${v===''||v==null?'vide':''}" ${a||''}>`;
  let h=`<p class="mut" style="margin-top:0">Remplis les blocs 1 à 6, puis touche « Générer mon planning ». Le Bilan te dit ensuite si tout rentre avant tes échéances.</p>`;
  h+=`<div class="card blk"><h3><em>1</em>Mon planning</h3><p class="mut" style="margin:0 0 8px">Le travail est réparti entre ces deux dates. Mets en date de fin ton dernier examen (ou ton dernier rendu).</p><div class="g2"><label class="f"><span>Début</span>${inp('debut',S.debut,'date')}</label><label class="f"><span>Fin</span>${inp('fin',S.fin,'date')}</label></div></div>`;
- h+=`<div class="card blk"><h3><em>2</em>Mon temps de travail</h3><p class="mut" style="margin:0">Combien d'heures tu peux réviser chaque jour. 0 = jour de repos.</p><div class="week">${JOURS.map((j,i)=>`<label>${j}${inp('h.'+i,S.heures[i],'number','min="0" max="12" step="0.5" inputmode="decimal"')}</label>`).join('')}</div><p class="mut" style="margin:6px 0 0;font-size:13px">En heures : 1,5 = 1 h 30.</p><details class="help" style="margin-top:12px"><summary>Durée des tâches</summary><p style="margin:8px 0">Le planner remplit ton temps avec des tâches de ces durées (en minutes). Ajuste-les à ton rythme.</p><div class="g2">${[['J0','Découverte d\'un chapitre'],['R','Révision (et sprint)'],['P','Séance de rendu'],['D','Devoir blanc'],['M','Tâche ajoutée à la main']].map(([k,l])=>`<label class="f"><span>${l}</span>${inp('dur.'+k,durs()[k],'number','min="5" max="480" step="5" inputmode="numeric"')}</label>`).join('')}</div></details></div>`;
+ h+=`<div class="card blk"><h3><em>2</em>Mon temps de travail</h3><p class="mut" style="margin:0">Combien d'heures tu peux réviser chaque jour. 0 = jour de repos.</p><div class="week">${JOURS.map((j,i)=>`<label>${j}${inp('h.'+i,S.heures[i],'number','min="0" max="12" step="0.5" inputmode="decimal"')}</label>`).join('')}</div><p class="mut" style="margin:6px 0 0;font-size:13px">En heures : 1,5 = 1 h 30.</p>
+ <label class="sw"><input type="checkbox" class="chk" data-act="variable" ${S.variable?'checked':''}>Mon emploi du temps change d'une semaine à l'autre</label><p class="mut" style="margin:0 0 0 42px;font-size:14px">Ces heures deviennent ta semaine type. Chaque semaine, l'appli te demande si la semaine qui vient lui ressemble, et tu ajustes jour par jour si besoin. Tu peux aussi toucher le temps d'un jour dans Planning › Semaine.</p>
+ <button class="btn sm" style="margin-top:8px" data-act="semE" data-w="${lundiVu()}">Ajuster une semaine précise</button>
+ <details class="help" style="margin-top:12px"><summary>Durée des tâches</summary><p style="margin:8px 0">Le planner remplit ton temps avec des tâches de ces durées (en minutes). Ajuste-les à ton rythme.</p><div class="g2">${[['J0','Découverte d\'un chapitre'],['R','Révision (et sprint)'],['P','Séance de rendu'],['D','Devoir blanc'],['M','Tâche ajoutée à la main']].map(([k,l])=>`<label class="f"><span>${l}</span>${inp('dur.'+k,durs()[k],'number','min="5" max="480" step="5" inputmode="numeric"')}</label>`).join('')}</div></details></div>`;
  h+=`<div class="card blk"><h3><em>3</em>Mes cours</h3><p class="mut" style="margin:0">Pour chaque cours : ses chapitres dans l'ordre, la date du partiel et, si tu veux, un devoir blanc. Pour changer l'ordre des chapitres, fais-les glisser avec ⠿. Indique aussi où tu en es : les chapitres jamais vus passent en premier, ceux en cours sont terminés ensuite, et ceux que tu connais déjà n'ont que quelques révisions espacées.</p>`+
   S.cours.map((c,i)=>`<div class="item"><div class="top">${inp('c.'+i+'.nom',c.nom,'text','placeholder="Nom du cours" aria-label="Nom du cours"')}<button class="x" data-act="cdel" data-i="${i}" aria-label="Supprimer ce cours">🗑</button></div>
    <div class="g2" style="margin-top:8px"><label class="f"><span>Partiel</span>${inp('c.'+i+'.partiel',c.partiel,'date')}</label><label class="f"><span>Devoir blanc (facultatif)</span><input type="date" data-opt="1" data-f="c.${i}.devoir" value="${esc(c.devoir||'')}"></label></div><label class="f" style="margin-top:8px"><span>Difficulté</span><select data-f="c.${i}.diff">${[['facile','Facile : une révision de moins'],['normal','Normal'],['difficile','Difficile : une révision de plus']].map(([k,l])=>`<option value="${k}" ${(c.diff||'normal')===k?'selected':''}>${l}</option>`).join('')}</select></label>
@@ -838,6 +853,27 @@ function editT(t,isNew){
   const i=+g.closest('.chs').dataset.i,j=+g.closest('.c').dataset.j,k=j+(e.key==='ArrowUp'?-1:1),C=S.cours[i].chapitres;if(k<0||k>=C.length)return;
   [C[j],C[k]]=[C[k],C[j]];const nv=S.cours[i].niv=S.cours[i].niv||[];[nv[j],nv[k]]=[nv[k]||'',nv[j]||''];S.dirty=true;save();keep();const n=document.querySelector(`.chs[data-i="${i}"] .c[data-j="${k}"] .grip`);n&&n.focus()});
 })();
+
+/* ---------- semaines variables ---------- */
+let semW=null,semTmp={};
+function semCarte(D,T){if(!S.variable||D!==T||!S.taches.length)return'';const w=lundiVu();if((S.semOk||{})[iso(w)])return'';
+ let ty=0,aj=false;for(let d=w;d<w+7;d++){ty+=capOf(d);if(capAj(d)!=null)aj=true}
+ return`<div class="card" style="background:var(--lav)"><b>🗓️ ${w>T?'La semaine prochaine':'Cette semaine'}, du ${esc(fd(w,{day:'numeric',month:'short'}))} au ${esc(fd(w+6,{day:'numeric',month:'short'}))}</b><p style="margin:4px 0 0">${aj?'Tu as déjà ajusté certains jours : '+fmtD(ty)+' prévues en tout. C\'est toujours bon ?':'Elle ressemble à ta semaine type ('+fmtD(ty)+' en tout) ?'}</p><div class="acts"><button class="btn go" data-act="semOui" data-w="${w}">Oui</button><button class="btn" data-act="semE" data-w="${w}">Ajuster</button></div></div>`}
+function semOuvrir(w,garder){semW=w;if(!garder)semTmp={};const o=offSet();for(let d=w;d<w+7;d++)if(!o[d]&&semTmp[d]==null)semTmp[d]=capOf(d);semDraw()}
+function semDraw(){const w=semW,o=offSet(),T=TODAY();let tot=0;
+ const rows=[];for(let d=w;d<w+7;d++){const ty=typeOf(d);
+  if(o[d]){rows.push(`<div class="semr"><span class="l">${esc(up(fd(d,{weekday:'long',day:'numeric'})))}<small>Jour sans travail</small></span><b>—</b></div>`);continue}
+  const v=semTmp[d];tot+=v;const aj=v!==ty;
+  rows.push(`<div class="semr ${aj?'aj':''}"><span class="l">${esc(up(fd(d,{weekday:'long',day:'numeric'})))}${d<T?'<small>Passé</small>':aj?`<small>Semaine type : ${ty?fmtD(ty):'repos'} · <button class="lnk" data-act="semR" data-d="${d}">remettre</button></small>`:''}</span><button class="btn" data-act="semM" data-d="${d}" aria-label="Moins 30 minutes">−</button><b>${v?fmtD(v):'0'}</b><button class="btn" data-act="semP" data-d="${d}" aria-label="Plus 30 minutes">+</button></div>`)}
+ const html=`<h3>Ma semaine</h3><div class="dnav" style="margin:0 0 6px"><button class="btn" data-act="semPv" data-w="${w}" aria-label="Semaine précédente">‹</button><h2 style="font-size:17px">${esc(fd(w,{day:'numeric',month:'short'}))} – ${esc(fd(w+6,{day:'numeric',month:'short'}))}</h2><button class="btn" data-act="semNx" data-w="${w}" aria-label="Semaine suivante">›</button></div><p class="mut" style="margin:0 0 4px">Combien de temps tu peux réviser chaque jour de cette semaine. Par demi-heure.</p><div id="semL">${rows.join('')}</div><p style="margin:10px 0 0;font-weight:700">Total : ${fmtD(tot)}</p><div class="acts"><button class="btn" data-act="no">Annuler</button><button class="btn go" data-act="semOK">Valider</button></div>`;
+ if($('#ov').classList.contains('on')&&$('#semL')){const y=$('#sheet').scrollTop;$('#sheet').innerHTML=html;$('#sheet').scrollTop=y}else sheet(html)}
+function semValider(){const w=semW;S.cap=S.cap||{};let ch=false;
+ Object.keys(semTmp).forEach(k=>{const d=+k,v=semTmp[d],ty=typeOf(d),key=iso(d),av=S.cap[key];
+  if(v===ty){if(av!=null){delete S.cap[key];ch=true}}else if(+av!==v){S.cap[key]=v;ch=true}});
+ S.semOk=S.semOk||{};S.semOk[iso(w)]=true;
+ const T=TODAY(),st=ser(S.debut),en=ser(S.fin);
+ if(ch&&S.taches.length&&st&&en&&w+6>=T&&w<=en){planifie(T);S.dirty=false;save();hide();keep();toast('Semaine enregistrée, planning recalculé.')}
+ else{save();hide();keep();toast(ch?'Semaine enregistrée.':'Rien n\'a changé.')}}
 
 /* ---------- échanger deux tâches ---------- */
 const effD=t=>(aReprendre_(t.suite)&&t.nouvelle)?ser(t.nouvelle):ser(t.date);
@@ -964,6 +1000,7 @@ document.addEventListener('change',e=>{const el=e.target;
  if(el.dataset.f!==undefined){setF(el.dataset.f,el.value);save();if(/^c\.\d+\.ch\.\d+$/.test(el.dataset.f)&&el.value.trim()==='')keep();return}
  if(el.dataset.act==='fait'){const t=S.taches.find(x=>x.id===el.dataset.id);t.fait=el.checked;if(el.checked)t.faitLe=iso(TODAY());else delete t.faitLe;if(el.checked&&chrono&&chrono.id===t.id)chrStop(true);save();keep();if(el.checked)bravo();return}
  if(el.classList.contains('pomoin')){const k=el.dataset.k,lim={t:[5,90],p:[1,30],l:[1,60]}[k];const v=Math.max(lim[0],Math.min(lim[1],Math.round(+el.value||POMO0[k])));el.value=v;S.pomo=Object.assign({},pomoR(),{[k]:v});save();if(chrono){chrono.ph=null;chrSave();chrTick()}return}
+ if(el.dataset.act==='variable'){S.variable=el.checked;if(el.checked){S.semOk=S.semOk||{};}save();keep();return}
  if(el.dataset.act==='sons'){sons=el.checked;try{localStorage.setItem('planificator3000:sons',sons?'1':'0')}catch(x){}if(sons)son('coche');return}
  if(el.dataset.act==='nok'){const n=S.notes.find(x=>x.id===el.dataset.id);n.ok=el.checked;save();keep()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='nform')return;e.preventDefault();const f=e.target;
@@ -992,6 +1029,12 @@ document.addEventListener('click',e=>{
   case'wprev':wk-=7;render();break;case'wnext':wk+=7;render();break;case'wtoday':wk=lundiVu();render();break;
   case'tgl':ouvert=!ouvert;keep();break;
   case'jd':jdure();break;
+  case'semE':semOuvrir(+b.dataset.w);break;
+  case'semOui':S.semOk=S.semOk||{};S.semOk[iso(+b.dataset.w)]=true;save();keep();toast('Parfait, on garde ta semaine type.');break;
+  case'semPv':semOuvrir(+b.dataset.w-7,true);break;case'semNx':semOuvrir(+b.dataset.w+7,true);break;
+  case'semM':case'semP':{const d=+b.dataset.d;semTmp[d]=Math.max(0,Math.min(16*60,(semTmp[d]??capOf(d))+(a==='semP'?30:-30)));semDraw();break}
+  case'semR':{const d=+b.dataset.d;semTmp[d]=typeOf(d);semDraw();break}
+  case'semOK':semValider();break;
   case'pal':pal=b.dataset.k;try{localStorage.setItem('planificator3000:pal',pal)}catch(x){}applyPal();keep();break;
   case'xch':echanger(b.dataset.id);break;
   case'exgo':exgo(b.dataset.a,b.dataset.b);break;
