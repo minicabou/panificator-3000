@@ -17,10 +17,10 @@
 <meta name="description" content="Ton planning de révisions, calculé pour toi selon la courbe de l'oubli.">
 <script data-goatcounter="https://minicabou.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
-:root{color-scheme:light dark;--vi:#3c1f6a;--fu:#e8358a;--ye:#ffd400;--bg:light-dark(#f6f1ff,#150b27);--card:light-dark(#fff,#221540);--ink:light-dark(#21133b,#f5f0ff);--mut:light-dark(#6b5b85,#b6a6d8);--line:light-dark(#e4daf6,#36255f);--fill:light-dark(#fff3bf,#463a10);--ok:light-dark(#d4edd4,#1c4630);--ko:light-dark(#f6cfcf,#552033);--pa:light-dark(#d2e3f5,#1d3466);--or:light-dark(#fbe2cb,#553317);--gr:light-dark(#ececec,rgba(255,255,255,.06));--lav:light-dark(#efe7ff,#2f1f57);--hd:light-dark(#3c1f6a,#241045);--fud:#9c1f5c;--yi:#21133b;--sub:#d9ccf5;--secd:#cdb8ff;--nav:light-dark(#fff,#1b0f33);--inp:light-dark(#fff,#1b0f33)}
-:root[data-pal=royal]{--vi:#3b46a0;--fu:#d9597e;--fud:#a33a5a;--ye:#ffc8d6;--yi:#1f2560;--sub:#d6dbff;--secd:#ffb6c8;--bg:light-dark(#f4f5ff,#0d0f24);--card:light-dark(#fff,#191c3a);--ink:light-dark(#1f2560,#eef0ff);--mut:light-dark(#5c6191,#a9addb);--line:light-dark(#dfe2f7,#2b3061);--lav:light-dark(#e6e8fb,#232857);--hd:light-dark(#3b46a0,#1a1f4d);--nav:light-dark(#fff,#12152e);--inp:light-dark(#fff,#12152e)}
-:root[data-pal=moutarde]{--vi:#8e2f45;--fu:#b8691f;--fud:#86480f;--ye:#f2d16b;--yi:#3a1a12;--sub:#f5d9cf;--secd:#f2b8a8;--bg:light-dark(#fbf4e6,#1c140c);--card:light-dark(#fff,#2a1f14);--ink:light-dark(#3a1a12,#f8efe2);--mut:light-dark(#86675a,#cbb19c);--line:light-dark(#f0e0c4,#4a3624);--lav:light-dark(#f6e8d2,#3a2a1b);--hd:light-dark(#8e2f45,#3a1520);--nav:light-dark(#fff,#20170e);--inp:light-dark(#fff,#20170e)}
-:root[data-pal=jungle]{--vi:#1c5246;--fu:#c9677b;--fud:#96465a;--ye:#f6dcdc;--yi:#123a31;--sub:#f6dcdc;--secd:#f3c1c8;--bg:light-dark(#f7f3f1,#0c1a16);--card:light-dark(#fff,#152a24);--ink:light-dark(#123a31,#eef6f2);--mut:light-dark(#5f7a72,#a6c2b9);--line:light-dark(#e6dfdb,#24443b);--lav:light-dark(#efe6e3,#1d3a32);--hd:light-dark(#1c5246,#10302a);--nav:light-dark(#fff,#0f211c);--inp:light-dark(#fff,#0f211c)}
+:root{color-scheme:light dark;--vi:#3c1f6a;--fu:#e8358a;--ye:#ffd400;--bg:#f6f1ff;--card:#fff;--ink:#21133b;--mut:#6b5b85;--line:#e4daf6;--fill:#fff3bf;--ok:#d4edd4;--ko:#f6cfcf;--pa:#d2e3f5;--or:#fbe2cb;--gr:#ececec;--lav:#efe7ff;--hd:#3c1f6a;--fud:#9c1f5c;--yi:#21133b;--sub:#d9ccf5;--secd:#cdb8ff;--nav:#fff;--inp:#fff}
+:root[data-pal=royal]{--vi:#3b46a0;--fu:#d9597e;--fud:#a33a5a;--ye:#ffc8d6;--yi:#1f2560;--sub:#d6dbff;--secd:#ffb6c8;--bg:#f4f5ff;--card:#fff;--ink:#1f2560;--mut:#5c6191;--line:#dfe2f7;--lav:#e6e8fb;--hd:#3b46a0;--nav:#fff;--inp:#fff}
+:root[data-pal=moutarde]{--vi:#8e2f45;--fu:#b8691f;--fud:#86480f;--ye:#f2d16b;--yi:#3a1a12;--sub:#f5d9cf;--secd:#f2b8a8;--bg:#fbf4e6;--card:#fff;--ink:#3a1a12;--mut:#86675a;--line:#f0e0c4;--lav:#f6e8d2;--hd:#8e2f45;--nav:#fff;--inp:#fff}
+:root[data-pal=jungle]{--vi:#1c5246;--fu:#c9677b;--fud:#96465a;--ye:#f6dcdc;--yi:#123a31;--sub:#f6dcdc;--secd:#f3c1c8;--bg:#f7f3f1;--card:#fff;--ink:#123a31;--mut:#5f7a72;--line:#e6dfdb;--lav:#efe6e3;--hd:#1c5246;--nav:#fff;--inp:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -35,6 +35,9 @@ h1,h2,h3{line-height:1.1;margin:0}
 :focus-visible{outline:3px solid var(--fu);outline-offset:2px}
 input,select,textarea{font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--inp);width:100%;min-height:44px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#150b27;--card:#221540;--ink:#f5f0ff;--mut:#b6a6d8;--line:#36255f;--fill:#463a10;--ok:#1c4630;--ko:#552033;--pa:#1d3466;--or:#553317;--gr:rgba(255,255,255,.06);--lav:#2f1f57;--hd:#241045;--nav:#1b0f33;--inp:#1b0f33}:root[data-pal=royal]:not([data-theme=light]){--bg:#0d0f24;--card:#191c3a;--ink:#eef0ff;--mut:#a9addb;--line:#2b3061;--lav:#232857;--hd:#1a1f4d;--nav:#12152e;--inp:#12152e}:root[data-pal=moutarde]:not([data-theme=light]){--bg:#1c140c;--card:#2a1f14;--ink:#f8efe2;--mut:#cbb19c;--line:#4a3624;--lav:#3a2a1b;--hd:#3a1520;--nav:#20170e;--inp:#20170e}:root[data-pal=jungle]:not([data-theme=light]){--bg:#0c1a16;--card:#152a24;--ink:#eef6f2;--mut:#a6c2b9;--line:#24443b;--lav:#1d3a32;--hd:#10302a;--nav:#0f211c;--inp:#0f211c}}
+:root[data-theme=dark]{--bg:#150b27;--card:#221540;--ink:#f5f0ff;--mut:#b6a6d8;--line:#36255f;--fill:#463a10;--ok:#1c4630;--ko:#552033;--pa:#1d3466;--or:#553317;--gr:rgba(255,255,255,.06);--lav:#2f1f57;--hd:#241045;--nav:#1b0f33;--inp:#1b0f33}:root[data-pal=royal][data-theme=dark]{--bg:#0d0f24;--card:#191c3a;--ink:#eef0ff;--mut:#a9addb;--line:#2b3061;--lav:#232857;--hd:#1a1f4d;--nav:#12152e;--inp:#12152e}:root[data-pal=moutarde][data-theme=dark]{--bg:#1c140c;--card:#2a1f14;--ink:#f8efe2;--mut:#cbb19c;--line:#4a3624;--lav:#3a2a1b;--hd:#3a1520;--nav:#20170e;--inp:#20170e}:root[data-pal=jungle][data-theme=dark]{--bg:#0c1a16;--card:#152a24;--ink:#eef6f2;--mut:#a6c2b9;--line:#24443b;--lav:#1d3a32;--hd:#10302a;--nav:#0f211c;--inp:#0f211c}
 </style>
 </head>
 <body>
@@ -86,14 +89,14 @@ nav button[aria-current=page]{color:var(--fu);font-weight:700}
 
 <style>
 .sec{font-size:20px;font-weight:800;margin:22px 0 10px;color:var(--vi)}
-:root:not([data-theme=light]) .sec{color:light-dark(var(--vi),var(--secd))}
+:root:not([data-theme=light]) .sec{color:var(--vi)}
 .dnav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .dnav h2{flex:1;font-size:22px;text-align:center}
 .dnav .btn{width:44px;padding:0}
 .prog{height:12px;background:var(--lav);border-radius:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--fu);border-radius:8px}
 .task{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:var(--card);margin-bottom:10px;border:1.5px solid var(--line)}
-.task.fait{background:var(--ok);border-color:light-dark(var(--line),#3f8a4b)}.task.fait .tt{text-decoration:line-through;opacity:.7}
-.task.pasfait{background:var(--ko);border-color:light-dark(var(--line),#a8434f)}.task.partiel{background:var(--pa);border-color:light-dark(var(--line),#3f6fa8)}.task.rattrape,.task.fini{background:var(--or)}.task.saute,.task.reporte{background:var(--gr);opacity:.75}
+.task.fait{background:var(--ok);border-color:var(--line)}.task.fait .tt{text-decoration:line-through;opacity:.7}
+.task.pasfait{background:var(--ko);border-color:var(--line)}.task.partiel{background:var(--pa);border-color:var(--line)}.task.rattrape,.task.fini{background:var(--or)}.task.saute,.task.reporte{background:var(--gr);opacity:.75}
 .chk{appearance:none;width:30px;height:30px;min-height:0;border-radius:9px;border:2.5px solid var(--fu);background:var(--card);flex:none;padding:0;cursor:pointer;display:grid;place-content:center}
 .chk:checked{background:var(--fu)}.chk:checked::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-2px)}
 .tb{flex:1}.tt{font-weight:700;line-height:1.3}
@@ -119,6 +122,9 @@ nav button[aria-current=page]{color:var(--fu);font-weight:700}
 .more{border:0;background:none;color:var(--mut);font-size:22px;line-height:1;width:44px;height:44px;flex:none;cursor:pointer;border-radius:12px}
 .empty{text-align:center;padding:26px 12px;color:var(--mut)}
 .empty b{display:block;font-size:20px;color:var(--ink);margin-bottom:4px}
+
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-theme=light]) .sec{color:var(--secd)}:root:not([data-theme=light]) .task.fait{border-color:#3f8a4b}:root:not([data-theme=light]) .task.pasfait{border-color:#a8434f}:root:not([data-theme=light]) .task.partiel{border-color:#3f6fa8}}
+:root:not([data-theme=light])[data-theme=dark] .sec{color:var(--secd)}:root[data-theme=dark] .task.fait{border-color:#3f8a4b}:root[data-theme=dark] .task.pasfait{border-color:#a8434f}:root[data-theme=dark] .task.partiel{border-color:#3f6fa8}
 </style>
 
 <style>
@@ -152,10 +158,13 @@ details.aid{background:var(--card);border-radius:18px;margin:0 0 10px}details.ai
 .ech .j{font-weight:800;color:var(--fu)}
 .verd{grid-column:1/-1;font-size:14px;padding:6px 10px;border-radius:10px;margin-top:4px;background:var(--lav)}
 .verd.v{background:var(--ok)}.verd.w{background:var(--or)}.verd.x{background:var(--ko)}
-.verd.v{color:light-dark(#21133b,#a6f0b0)}.verd.w{color:light-dark(#21133b,#ffd29a)}.verd.x{color:light-dark(#21133b,#ffb0ba)}
+.verd.v{color:#21133b}.verd.w{color:#21133b}.verd.x{color:#21133b}
 .bar{margin:10px 0}.bar .h{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
 .big{font-size:15px;font-weight:700;padding:12px;border-radius:14px;margin-top:10px}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}.kv.sub{font-size:13px;color:var(--mut);padding-left:12px}
+
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .verd.v{color:#a6f0b0}:root:not([data-theme=light]) .verd.w{color:#ffd29a}:root:not([data-theme=light]) .verd.x{color:#ffb0ba}}
+:root[data-theme=dark] .verd.v{color:#a6f0b0}:root[data-theme=dark] .verd.w{color:#ffd29a}:root[data-theme=dark] .verd.x{color:#ffb0ba}
 </style>
 
 <style>
@@ -501,7 +510,7 @@ const fs=n=>fd(n,{weekday:'short',day:'numeric',month:'short'});
 const uid=()=>Math.random().toString(36).slice(2,10);
 const JOURS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 
-const APP_V='1.5.1';const gc=(n,t)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:t,event:true})}catch(e){}};let installEvt=null;
+const APP_V='1.6.0';const gc=(n,t)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:t,event:true})}catch(e){}};let installEvt=null;
 let theme='auto';try{theme=localStorage.getItem('planificator3000:theme')||'auto'}catch(e){}
 let sons=true;try{sons=localStorage.getItem('planificator3000:sons')!=='0'}catch(e){}
 const PALS=[['pop','Pop','#3c1f6a','#e8358a','#ffd400'],['royal','Royal','#3b46a0','#d9597e','#ffc8d6'],['moutarde','Moutarde','#8e2f45','#f2d16b','#b8691f'],['jungle','Jungle','#1c5246','#f6dcdc','#c9677b']];
@@ -620,7 +629,7 @@ V.jour=()=>{
  let h=`<div class="dnav"><button class="btn" data-act="dprev" aria-label="Jour précédent">‹</button><h2>${D===T?'Aujourd\'hui':esc(up(fd(D)))}</h2><button class="btn" data-act="dnext" aria-label="Jour suivant">›</button></div>`;
  if(D===T)h+=`<p class="mut" style="text-align:center;margin:-6px 0 12px">${esc(up(fd(D)))}</p>`;
  else h+=`<p style="text-align:center;margin:-6px 0 12px"><button class="btn sm" data-act="dtoday">Revenir à aujourd'hui</button></p>`;
- h+=inappCarte()+dirtyB()+(INAPP?'':gBarre())+semCarte(D,T);
+ h+=inappCarte()+dirtyB()+(INAPP?'':gBarre())+semCarte(D,T)+rappelCarte(D,T);
  if(!S.taches.length)return h+`<div class="card empty"><b>Pas encore de planning</b>Remplis tes Réglages, puis touche « Générer ».<div class="acts"><button class="btn go" data-tab="reglages">Aller aux réglages</button></div></div>`;
  if(chrono){const ct=S.taches.find(x=>x.id===chrono.id);if(ct)h+=`<div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between"><span>⏱ <b id="chrmini">${chrTxt()}</b> · ${esc(ct.tache)}</span><button class="btn go sm" data-act="chrO">Ouvrir</button></div>`}
  if(jd){const mv=du.filter(t=>t.suite==='reporté'&&!t.fait).length;h+=`<div class="card" style="background:var(--lav)"><b>🌿 Journée allégée</b><p style="margin:4px 0 0">Juste l'essentiel aujourd'hui, et c'est déjà bien. ${mv?mv+' tâche'+(mv>1?'s ont':' a')+' été replacée'+(mv>1?'s':'')+' dans les prochains jours.':''}</p></div>`}
@@ -1037,6 +1046,8 @@ document.addEventListener('click',e=>{
   case'wprev':wk-=7;render();break;case'wnext':wk+=7;render();break;case'wtoday':wk=lundiVu();render();break;
   case'tgl':ouvert=!ouvert;keep();break;
   case'jd':jdure();break;
+  case'rPlus':{const k=b.dataset.k;RP[k].apres=TODAY()+(k==='inst'?4:10);rSave();keep();toast('D\'accord, je te le rappellerai plus tard.');break}
+  case'rNon':{const k=b.dataset.k;RP[k].jamais=true;rSave();keep();toast(k==='inst'?'Super !':'C\'est noté. Pense à faire une sauvegarde de temps en temps (Réglages › Mes données).');break}
   case'semE':semOuvrir(+b.dataset.w);break;
   case'semOui':S.semOk=S.semOk||{};S.semOk[iso(+b.dataset.w)]=true;save();keep();toast('Parfait, on garde ta semaine type.');break;
   case'semPv':semOuvrir(+b.dataset.w-7,true);break;case'semNx':semOuvrir(+b.dataset.w+7,true);break;
@@ -1186,6 +1197,25 @@ function donCache(){$('#don').hidden=true}
 $('#don-go').addEventListener('click',()=>{D.der=TODAY();D.pause=120;dSave();donCache()});
 setTimeout(donMontre,6000);
 
+/* ---------- rappels : installer l'appli, sauvegarder sur Google ---------- */
+const RK='planificator3000:rappels';let RP={inst:{apres:0,jamais:false},goo:{apres:0,jamais:false}};
+try{const o=JSON.parse(localStorage.getItem(RK)||'{}');RP.inst=Object.assign(RP.inst,o.inst||{});RP.goo=Object.assign(RP.goo,o.goo||{})}catch(e){}
+const rSave=()=>{try{localStorage.setItem(RK,JSON.stringify(RP))}catch(e){}};
+const IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+const MOBILE=IOS||ANDR;
+const installee=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+function rappelCarte(Dj,T){
+ if(Dj!==T||!S.taches.length||INAPP||self!==top)return'';
+ const vu=(D&&D.jours?D.jours.length:0)>=2;if(!vu)return'';
+ if(MOBILE&&!installee()&&!RP.inst.jamais&&T>=RP.inst.apres){
+  const txt=IOS?`<p style="margin:4px 0 0">Sur iPhone, Safari peut <b>effacer ton planning</b> si tu n'ouvres pas le site pendant 7 jours. Installée sur ton écran d'accueil, l'appli garde tes données, et elle marche même sans connexion.</p><p style="margin:8px 0 0">Dans Safari, touche le bouton <b>Partager</b> (le carré avec une flèche), puis <b>« Sur l'écran d'accueil »</b>.</p>`
+   :`<p style="margin:4px 0 0">Tu l'ouvres en une touche, comme une vraie appli, et elle marche même sans connexion.</p>${installEvt?'':`<p style="margin:8px 0 0">Dans Chrome, touche <b>⋮</b> en haut à droite, puis <b>« Installer l'application »</b>.</p>`}`;
+  return`<div class="card" style="background:var(--lav)"><b>📲 Installe l'appli sur ton écran d'accueil</b>${txt}<div class="acts">${installEvt?'<button class="btn go" data-act="install">Installer</button>':'<button class="btn go" data-act="rNon" data-k="inst">C\'est fait</button>'}<button class="btn" data-act="rPlus" data-k="inst">Plus tard</button></div></div>`}
+ if(GCLIENT&&!G.on&&!RP.goo.jamais&&T>=RP.goo.apres)
+  return`<div class="card" style="background:var(--lav)"><b>☁️ Mets ton planning à l'abri</b><p style="margin:4px 0 0">Connecte ton compte Google : ton planning est copié dans ton Drive, et tu le retrouves sur tous tes appareils, même si tu changes de téléphone. L'appli n'a pas accès à tes autres fichiers.</p><div class="acts"><button class="btn go" data-act="gcon">Se connecter avec Google</button><button class="btn" data-act="rPlus" data-k="goo">Plus tard</button></div><button class="lnk" style="margin-top:8px;font-size:13px" data-act="rNon" data-k="goo">Non merci, ne plus me le proposer</button></div>`;
+ return''}
+addEventListener('appinstalled',()=>{RP.inst.jamais=true;rSave()});
+
 /* ---------- démarrage ---------- */
 S=load();
 if(!S){S=vierge();tab='bienvenue'}else{const v=vierge();if(!S.heures&&Array.isArray(S.par))S.heures=S.par.map(n=>+n||0);S=Object.assign(v,S);S.dur=Object.assign({},DUR0,S.dur||{})}
@@ -1194,7 +1224,7 @@ const h=location.hash.slice(1);if(V[h])tab=h;
 render();majUndo();
 if(GCLIENT&&G.on)gEtat(G.last?'Dernière synchronisation : '+new Date(G.last).toLocaleString('fr-FR')+'.':'Pas encore synchronisé.');
 /* ---------- appli installable : hors connexion et mises à jour ---------- */
-addEventListener('appinstalled',()=>gc('installee','App installée'));addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(tab==='aide')keep()});
+addEventListener('appinstalled',()=>gc('installee','App installée'));addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(tab==='aide'||tab==='jour')keep()});
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&self===top){
  const montre=w=>{window._swWaiting=w;const b=$('#maj');if(b)b.hidden=false};
  navigator.serviceWorker.register('sw.js').then(reg=>{

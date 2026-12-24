@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
 @font-face{font-family:Montserrat;src:url(montserrat.woff) format("woff");font-weight:100 900;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#f6f1ff,#150b27);--ink:light-dark(#21133b,#f5f0ff);--card:light-dark(#fff,#221540);--mut:light-dark(#6b5b85,#b6a6d8)}
+:root{color-scheme:light dark;--bg:#f6f1ff;--ink:#21133b;--card:#fff;--mut:#6b5b85}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif}
 header{background:#3c1f6a;border-bottom:3px solid #e8358a;color:#fff;padding:22px 18px;border-radius:0 0 26px 26px}
@@ -20,6 +20,9 @@ h2{font-size:19px;margin:0 0 6px;color:#e8358a}
 p,li{margin:6px 0}
 .mut{color:var(--mut);font-size:14px}
 a{color:#e8358a;font-weight:700}
+
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#150b27;--ink:#f5f0ff;--card:#221540;--mut:#b6a6d8}}
+:root[data-theme=dark]{--bg:#150b27;--ink:#f5f0ff;--card:#221540;--mut:#b6a6d8}
 </style>
 </head>
 <body>
